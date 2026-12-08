@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Legacy · Pilates Clássico</title>
-<meta name="description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras e Park Way, centrado nos ensinamentos de Joseph Pilates.">
+<meta name="description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras, centrado nos ensinamentos de Joseph Pilates.">
 <meta name="theme-color" content="#000000">
 <meta name="format-detection" content="telephone=no">
 <link rel="preload" href="brother1816.otf" as="font" type="font/otf" crossorigin>
 <meta property="og:title" content="Legacy · Pilates Clássico">
-<meta property="og:description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras e Park Way, centrado nos ensinamentos de Joseph Pilates.">
+<meta property="og:description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras, centrado nos ensinamentos de Joseph Pilates.">
 <link rel="canonical" href="https://legacypilates.vercel.app/">
 <meta property="og:url" content="https://legacypilates.vercel.app/">
 <meta property="og:type" content="website">
@@ -1513,7 +1513,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
     <div class="about-layout">
       <div class="about-copy">
         <h2>Sobre</h2>
-        <p>A Legacy Pilates atende em <strong>Águas Claras e no Park Way</strong>, com um <strong>acompanhamento personalizado</strong> para cada paciente.</p>
+        <p>A Legacy Pilates atende em <strong>Águas Claras</strong>, com um <strong>acompanhamento personalizado</strong> para cada paciente.</p>
         <p>Nossa prática segue os <strong>ensinamentos de Joseph Pilates</strong> e é conduzida por <strong>fisioterapeutas credenciados</strong>. O plano de exercícios é adaptado às necessidades e aos objetivos de cada paciente.</p>
         <p>Mais do que aulas padronizadas, propomos um trabalho de <strong>reconexão com o corpo</strong>, voltado ao desenvolvimento de maior <strong>independência, confiança e tranquilidade</strong>.</p>
       </div>
@@ -1545,8 +1545,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
     <h2 class="closing-title rv">Venha conhecer o movimento em sua origem.</h2>
     <a class="invite rv" id="contato" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
     <p class="contact rv">
-      <a href="tel:+5561983024859" id="phone-link">(61) 98302-4859</a><br>
-      <a href="mailto:contato@legacy.com.br" id="email-link">contato@legacy.com.br</a>
+      <a href="tel:+5561983024859" id="phone-link">(61) 98302-4859</a>
     </p>
     <p class="contact contact-place rv">
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Atlantis%20Trade%20Center%2C%20R.%209%20Norte%2C%201%20-%20%C3%81guas%20Claras%2C%20Bras%C3%ADlia%20-%20DF%2C%2071908-540" target="_blank" rel="noopener noreferrer">Atlantis Trade Center · R. 9 Norte, 1<br>Águas Claras, Brasília – DF</a><br>
@@ -1574,16 +1573,11 @@ body[data-surface="hero"] .nav{ color:#fff; }
   /* Dados de contato reutilizados da versão anterior. */
   const contact = {
     phoneDisplay: '(61) 98302-4859',
-    phoneDigits: '5561983024859',
-    emailDisplay: 'contato@legacy.com.br',
-    emailAddress: 'contato@legacy.com.br'
+    phoneDigits: '5561983024859'
   };
-  const emailHref = `mailto:${contact.emailAddress}`;
   const whatsappHref = `https://wa.me/${contact.phoneDigits}?text=${encodeURIComponent('Olá! Quero agendar minha primeira consulta na Legacy.')}`;
   $('#phone-link').textContent = contact.phoneDisplay;
   $('#phone-link').href = `tel:+${contact.phoneDigits}`;
-  $('#email-link').textContent = contact.emailDisplay;
-  $('#email-link').href = emailHref;
   $('#whatsapp-link').href = whatsappHref;
   $('#contato').href = whatsappHref;
   $('#hero-cta').href = whatsappHref;
@@ -1601,8 +1595,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
       addressCountry: 'BR'
     },
     sameAs: ['https://www.instagram.com/legacy_pilatesclassico/'],
-    telephone: `+${contact.phoneDigits}`,
-    email: contact.emailAddress
+    telephone: `+${contact.phoneDigits}`
   });
 
   document.documentElement.classList.add('v3-ready');
