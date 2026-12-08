@@ -1320,6 +1320,40 @@ body[data-surface="hero"] .nav{ color:#fff; }
       top:auto; left:-8vw; bottom:calc(8vh - 4svh); width:118vw;
     }
   }
+  /* V8: rolagem sem tremidas.
+     - sem desfoque atrás do menu (backdrop-filter recalcula a cada quadro no iPhone);
+     - vídeo/película fixos saem da composição fora da abertura;
+     - sem will-change em textos (cada um virava uma camada de GPU);
+     - parallax de texto por JS removido (corrigia a posição um quadro atrasado = tremida);
+     - parallax da foto do estúdio feito pelo próprio navegador (scroll-driven animation). */
+  html,body{ overflow-x:clip; }
+  .nav::before{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+  body[data-surface="ink"] .nav::before,
+  body[data-surface="dark"] .nav::before{ background:rgba(0,0,0,.94); }
+  body[data-surface="light"] .nav::before{ background:rgba(255,255,255,.96); }
+  .video-shade{ display:none; }
+  body[data-surface]:not([data-surface="hero"]) .hero-video{
+    visibility:hidden; transition:opacity .55s ease,visibility 0s linear .55s;
+  }
+  body[data-surface]:not([data-surface="hero"]) #hero .cue::after{ animation-play-state:paused; }
+  .rv,.principle h3,.principle p,#pause p,#pauseText,#pauseSmall,.statement .w,.video,.veil,
+  #studio .studio-visual img,.plane{ will-change:auto; }
+  .text-parallax{ translate:none !important; }
+  #studio .studio-visual img{ transform:none; }
+  @supports (animation-timeline: view()){
+    @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (min-width:761px){
+      #studio{ view-timeline-name:--studio; }
+      #studio .studio-visual img{
+        animation:studio-drift linear both;
+        animation-timeline:--studio;
+        animation-range:cover;
+      }
+    }
+  }
+  @keyframes studio-drift{
+    from{ transform:translate3d(0,-10vh,0); }
+    to{ transform:translate3d(0,10vh,0); }
+  }
   .contact-place{ margin-top:clamp(14px,2.4vh,24px); font-size:.82rem; line-height:1.7; }
   @media (max-width:480px){
     #studio .rows{ grid-template-columns:1fr; gap:22px; }
@@ -1704,7 +1738,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
   let textMetrics = [], revealMetrics = [], rootBgSpeed = .88, studioBgSpeed = .88, studioBleed = 0;
   const lastReveal = new Array(reveals.length).fill(-1);
   const lastWord = new Array(manifestoWords.length).fill(-1);
-  let textZeroed = false, studioZeroed = false;
+  let textZeroed = false, liteSettled = false;
   for (const plane of planes) plane.host = plane.element.closest('.principle') || plane.element.closest('section');
 
   function measure() {
@@ -1736,8 +1770,12 @@ body[data-surface="hero"] .nav{ color:#fff; }
     studioBleed = (parseFloat(studioStyle.getPropertyValue('--bg-bleed')) || 0) * vh / 100;
     docH = document.documentElement.scrollHeight;
   }
-  let resizeQueued = false;
+  let resizeQueued = false, lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
+    /* No celular a barra de endereço aparece/some ao rolar e dispara resize:
+       remedir aí faz a página "pular". Só remede quando a largura muda ou a altura muda muito. */
+    if (touch.matches && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+    lastW = innerWidth; lastH = innerHeight;
     if (resizeQueued) return;
     resizeQueued = true;
     requestAnimationFrame(() => { resizeQueued = false; measure(); scheduleFrame(); });
@@ -1827,35 +1865,6 @@ body[data-surface="hero"] .nav{ color:#fff; }
       plane.element.style.transform = `translate3d(0,${plane.value.toFixed(2)}vh,0)`;
     }
 
-    /* Fotografia do estúdio com parallax leve (desktop). */
-    const studioTop = metrics.studio.top - target;
-    if (!reduce && !lite) {
-      if (studioTop + metrics.studio.height > 0 && studioTop < vh) {
-        const d = (studioTop + metrics.studio.height / 2) - vh / 2;
-        const shift = clamp(-(1 - studioBgSpeed) * d, -studioBleed, studioBleed);
-        sec.studio.style.setProperty('--bg-shift', shift.toFixed(1) + 'px');
-        studioZeroed = false;
-      }
-    } else if (!studioZeroed) {
-      sec.studio.style.setProperty('--bg-shift', '0px');
-      studioZeroed = true;
-    }
-
-    /* Texto com deslocamento sutil (desktop). */
-    if (!reduce && !lite) {
-      for (let i = 0; i < textLayers.length; i++) {
-        const m = textMetrics[i];
-        const top = m.top - target;
-        if (top + m.height <= -vh * .1 || top >= vh * 1.1) continue;
-        const d = (top + m.height / 2) - vh / 2;
-        textLayers[i].style.setProperty('--text-shift', (-(1 - rootBgSpeed) * d * m.strength).toFixed(1) + 'px');
-      }
-      textZeroed = false;
-    } else if (!textZeroed) {
-      for (const element of textLayers) element.style.setProperty('--text-shift', '0px');
-      textZeroed = true;
-    }
-
     /* Manifesto: letras acendem conforme a rolagem; só recalcula perto da seção. */
     const man = metrics.manifesto;
     if (target + vh * 1.5 > man.top && target - vh < man.top + man.height) {
@@ -1871,11 +1880,6 @@ body[data-surface="hero"] .nav{ color:#fff; }
         if (value !== lastWord[i]) { lastWord[i] = value; manifestoWords[i].style.opacity = value / 100; }
       }
     }
-    const pause = metrics.pause;
-    const pauseProgress = clamp((sy - pause.top) / Math.max(1, pause.height - vh));
-    const pauseOpacity = reduce ? 1 : .9 + .1 * clamp(Math.sin(pauseProgress * Math.PI) * 1.9);
-    el.pauseText.style.opacity = pauseOpacity.toFixed(3);
-    el.pauseSmall.style.opacity = (reduce ? 1 : .9 + .1 * clamp((pauseOpacity - .6) * 2.5)).toFixed(3);
 
     /* Navegação e WhatsApp surgem assim que o visitante começa a rolar. */
     const visibleUi = target > vh * .18 * .1;
@@ -1887,6 +1891,23 @@ body[data-surface="hero"] .nav{ color:#fff; }
     el.prog.style.opacity = ease(clamp(target / (vh * .35))).toFixed(3);
     el.progFill.style.transform = `scaleY(${clamp(target / Math.max(1, docH - vh)).toFixed(4)})`;
 
+    if (lite) {
+      if (!liteSettled) {
+        for (const { heading, text } of principles) { heading.style.opacity = ''; text.style.opacity = ''; }
+        for (const node of reveals) node.style.opacity = '';
+        el.pauseText.style.opacity = ''; el.pauseSmall.style.opacity = '';
+        lastReveal.fill(-1);
+        liteSettled = true;
+      }
+      if (!settled) scheduleFrame();
+      return;
+    }
+    liteSettled = false;
+    const pause = metrics.pause;
+    const pauseProgress = clamp((sy - pause.top) / Math.max(1, pause.height - vh));
+    const pauseOpacity = reduce ? 1 : .9 + .1 * clamp(Math.sin(pauseProgress * Math.PI) * 1.9);
+    el.pauseText.style.opacity = pauseOpacity.toFixed(3);
+    el.pauseSmall.style.opacity = (reduce ? 1 : .9 + .1 * clamp((pauseOpacity - .6) * 2.5)).toFixed(3);
     for (let i = 0; i < principles.length; i++) {
       const { rule, heading, text } = principles[i];
       const part = principleMetrics[i];
