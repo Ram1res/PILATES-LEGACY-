@@ -1293,6 +1293,29 @@ body[data-surface="hero"] .nav{ color:#fff; }
     /* Tópicos do estúdio: texto maior para leitura no celular. */
     #studio .row p{ font-size:13.5px; line-height:1.6; }
   }
+  /* Manifesto no celular: leitura alinhada à esquerda, desenho abaixo do texto, rolagem mais curta. */
+  @media (max-width:760px){
+    html body #manifesto{ height:160svh !important; }
+    #manifesto .stick{
+      align-items:flex-start; justify-content:center; text-align:left;
+      padding:0 clamp(24px,7vw,36px) 18svh;
+    }
+    #manifesto .mline{
+      align-self:flex-start; transform-origin:left;
+      width:56px; margin-bottom:28px;
+    }
+    #manifesto .statement{
+      width:100%; max-width:24ch;
+      font-size:clamp(22px,6.2vw,28px); line-height:1.4; letter-spacing:-.005em;
+      text-align:left; text-wrap:pretty;
+    }
+    #manifesto .statement-emphasis{ display:inline; }
+    #manifesto .manifesto-ornament{ opacity:.22; }
+    #manifesto .manifesto-ornament svg{
+      top:auto; left:-8vw; bottom:calc(8vh - 4svh); width:118vw;
+    }
+  }
+  .contact-place{ margin-top:clamp(14px,2.4vh,24px); font-size:.82rem; line-height:1.7; }
   @media (max-width:480px){
     #studio .rows{ grid-template-columns:1fr; gap:22px; }
     #studio .row h3{ font-size:18px; }
@@ -1318,7 +1341,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
   <a href="#contato" class="cta">agendar</a>
 </nav>
 <div class="prog" id="prog" aria-hidden="true"><i></i></div>
-<a class="whatsapp" id="whatsapp-link" href="https://wa.me/5561991736126?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer" aria-label="Agendar minha primeira consulta pelo WhatsApp">
+<a class="whatsapp" id="whatsapp-link" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer" aria-label="Agendar minha primeira consulta pelo WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/>
     <path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z"/>
@@ -1376,7 +1399,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
     </g>
   
       </svg>
-      <a class="hero-cta" id="hero-cta" href="https://wa.me/5561991736126?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
+      <a class="hero-cta" id="hero-cta" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
       <div class="tagline" id="tagline">leve ∙ vida</div>
       </div>
       <div class="cue" id="cue"></div>
@@ -1515,19 +1538,17 @@ body[data-surface="hero"] .nav{ color:#fff; }
       </svg>
     </div>
     <h2 class="closing-title rv">Venha conhecer o movimento em sua origem.</h2>
-    <a class="invite rv" id="contato" href="https://wa.me/5561991736126?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
+    <a class="invite rv" id="contato" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
     <p class="contact rv">
-      <a href="tel:+5561991736126" id="phone-link">(61) 99173-6126</a><br>
+      <a href="tel:+5561983024859" id="phone-link">(61) 98302-4859</a><br>
       <a href="mailto:contato@legacy.com.br" id="email-link">contato@legacy.com.br</a>
     </p>
-    <!-- PREENCHER --><!-- Endereço real; este bloco fica oculto até a confirmação.
-    <p>Endereço</p>
-    -->
+    <p class="contact contact-place rv">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Atlantis%20Trade%20Center%2C%20R.%209%20Norte%2C%201%20-%20%C3%81guas%20Claras%2C%20Bras%C3%ADlia%20-%20DF%2C%2071908-540" target="_blank" rel="noopener noreferrer">Atlantis Trade Center · R. 9 Norte, 1<br>Águas Claras, Brasília – DF</a><br>
+      <a href="https://www.instagram.com/legacy_pilatesclassico/" target="_blank" rel="noopener noreferrer">@legacy_pilatesclassico</a>
+    </p>
     <!-- PREENCHER --><!-- Horário real; este bloco fica oculto até a confirmação.
     <p>Horário de funcionamento</p>
-    -->
-    <!-- PREENCHER --><!-- Perfil oficial do Instagram; este bloco fica oculto até a confirmação.
-    <p>Instagram</p>
     -->
     <div class="foot rv">
       <b>LEGACY</b><span>pilates · clássico</span><span>Brasília</span>
@@ -1547,8 +1568,8 @@ body[data-surface="hero"] .nav{ color:#fff; }
 
   /* Dados de contato reutilizados da versão anterior. */
   const contact = {
-    phoneDisplay: '(61) 99173-6126',
-    phoneDigits: '5561991736126',
+    phoneDisplay: '(61) 98302-4859',
+    phoneDigits: '5561983024859',
     emailDisplay: 'contato@legacy.com.br',
     emailAddress: 'contato@legacy.com.br'
   };
@@ -1568,9 +1589,13 @@ body[data-surface="hero"] .nav{ color:#fff; }
     slogan: 'leve ∙ vida',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Atlantis Trade Center, R. 9 Norte, 1 - Águas Claras',
       addressLocality: 'Brasília',
+      addressRegion: 'DF',
+      postalCode: '71908-540',
       addressCountry: 'BR'
     },
+    sameAs: ['https://www.instagram.com/legacy_pilatesclassico/'],
     telephone: `+${contact.phoneDigits}`,
     email: contact.emailAddress
   });
@@ -1604,6 +1629,8 @@ body[data-surface="hero"] .nav{ color:#fff; }
   const statement = $('#statement');
   const statementWalker = document.createTreeWalker(statement, NodeFilter.SHOW_TEXT);
   const statementTextNodes = [];
+  const letterWord = [];
+  let wordCounter = 0;
   while (statementWalker.nextNode()) statementTextNodes.push(statementWalker.currentNode);
   for (const textNode of statementTextNodes) {
     const fragment = document.createDocumentFragment();
@@ -1616,7 +1643,9 @@ body[data-surface="hero"] .nav{ color:#fff; }
           letter.className = 'w';
           letter.textContent = character;
           fragment.append(letter);
+          letterWord.push(wordCounter);
         }
+        wordCounter++;
       }
     }
     textNode.replaceWith(fragment);
@@ -1834,9 +1863,13 @@ body[data-surface="hero"] .nav{ color:#fff; }
     if (target + vh * 1.5 > man.top && target - vh < man.top + man.height) {
       const manifestoTravel = Math.max(1, man.height - vh);
       const manifestoProgress = clamp((sy - man.top) / manifestoTravel);
-      const revealCursor = manifestoProgress * (manifestoWords.length + 2) - 1;
+      /* No celular a frase acende palavra por palavra (sem cortar palavras ao meio). */
+      const byWord = mobile.matches;
+      const units = byWord ? wordCounter : manifestoWords.length;
+      const revealCursor = manifestoProgress * (units + 2) - 1;
       for (let i = 0; i < manifestoWords.length; i++) {
-        const value = Math.round((reduce ? 1 : .22 + .78 * ease(clamp(revealCursor - i))) * 100);
+        const unit = byWord ? letterWord[i] : i;
+        const value = Math.round((reduce ? 1 : .22 + .78 * ease(clamp(revealCursor - unit))) * 100);
         if (value !== lastWord[i]) { lastWord[i] = value; manifestoWords[i].style.opacity = value / 100; }
       }
     }
