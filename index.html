@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Legacy · Pilates Clássico</title>
-<meta name="description" content="Legacy · Pilates Clássico em Brasília. Aulas individuais, duplas e pequenos grupos em aparelhos originais. Leve ∙ vida.">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras e Park Way, centrado nos ensinamentos de Joseph Pilates.">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="brother1816.otf" as="font" type="font/otf" crossorigin>
 <meta property="og:title" content="Legacy · Pilates Clássico">
-<meta property="og:description" content="Legacy · Pilates Clássico em Brasília. Aulas individuais, duplas e pequenos grupos em aparelhos originais. Leve ∙ vida.">
+<meta property="og:description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras e Park Way, centrado nos ensinamentos de Joseph Pilates.">
 <meta property="og:image" content="poster.jpg">
 <meta property="og:image:alt" content="Cena em silhueta ochre do vídeo da Legacy">
 <meta property="og:locale" content="pt_BR">
@@ -176,11 +178,14 @@ main{ position:relative; z-index:2; }
 #closing{ min-height:130vh; padding:24vh var(--pad) 0; display:flex; flex-direction:column; align-items:center; text-align:center; }
 #closing h2{ font-weight:400; font-size:clamp(34px,5.6vw,96px); line-height:1.08; letter-spacing:-.018em; max-width:12em; padding-bottom:.1em; }
 .invite{
-  display:inline-block; margin-top:clamp(48px,9vh,100px); font-size:.8rem; letter-spacing:.42em; padding:0 0 1.1em .42em; position:relative; transition:color .6s ease;
+  display:inline-block; margin-top:clamp(48px,9vh,100px); padding:1.05em 1.5em;
+  background:#8c570c; color:#fff; font-size:.8rem; letter-spacing:.12em;
+  text-align:center; position:relative; transition:color .18s ease,background-color .18s ease;
 }
-.invite::after{ content:""; position:absolute; left:.42em; right:0; bottom:0; height:1px; background:var(--ochre); transform-origin:center; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
-.invite:hover{ color:var(--ochre-hi); }
-.invite:hover::after{ transform:scaleX(.55); }
+.invite::after{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  .invite:hover{ color:#fff; background:#6e4309; }
+}
 .contact{ margin-top:clamp(28px,5vh,54px); color:rgba(255,255,255,.72); font-size:.9rem; line-height:2; }
 .contact a{ color:inherit; }
 .whatsapp{
@@ -211,6 +216,7 @@ main{ position:relative; z-index:2; }
 }
 @media (max-width:380px){
   .nav{ padding-inline:18px; font-size:.62rem; }
+  #hero .hero-cta{ padding:10px 12px; letter-spacing:.1em; }
 }
 @media (prefers-reduced-motion:reduce){
   .grain{ display:none; animation:none; }
@@ -327,7 +333,7 @@ body[data-surface="deep-ochre"] :focus-visible{ outline-color:var(--plano-branco
 .plane:not(.hero-plane){
   top:-8vh; height:calc(100% + 16vh); min-height:40vh;
 }
-.plane:not(.hero-plane):not(.edge-plane):not(.manifesto-ornament):not(.closing-ornament){
+.plane:not(.hero-plane):not(.edge-plane):not(.manifesto-ornament):not(.closing-ornament):not(.about-ornament){
   background-image:linear-gradient(135deg,rgba(192,120,18,.07),transparent 64%);
 }
 .plane.edge-plane{
@@ -452,11 +458,11 @@ body[data-surface="video"] .hero-video{ opacity:1; }
 #hero .hero-signature{ pointer-events:none; }
 #hero .hero-cta{
   display:inline-block; pointer-events:auto; margin-top:clamp(26px,4vh,42px);
-  padding:12px 18px; border:1px solid var(--ochre); background:var(--ochre); color:#fff;
-  font-size:.62rem; line-height:1.4; letter-spacing:.18em; text-align:center;
+  padding:12px 18px; border:1px solid #8c570c; background:#8c570c; color:#fff;
+  font-size:.7rem; line-height:1.4; letter-spacing:.14em; text-align:center;
   text-transform:uppercase; transition:none;
 }
-#hero .hero-cta:hover{ background:var(--ochre); border-color:var(--ochre); color:#fff; }
+#hero .hero-cta:hover{ background:#8c570c; border-color:#8c570c; color:#fff; }
 #principles{ background:var(--plano-ochre); }
 #principles .principles-heading{ display:none; }
 #principles .principle,
@@ -478,8 +484,8 @@ body[data-surface="video"] .hero-video{ opacity:1; }
 body[data-surface="video"] .nav{ color:var(--plano-branco); }
 body[data-surface="video"] .nav a:hover{ color:var(--plano-branco); }
 body[data-surface="video"] .whatsapp{ color:var(--plano-branco); border-color:var(--plano-branco); }
-body[data-surface="closing"] .nav,
-body[data-surface="closing"] .whatsapp{ color:var(--plano-branco); border-color:var(--plano-branco); }
+body[data-surface="dark"] .nav,
+body[data-surface="dark"] .whatsapp{ color:var(--plano-branco); border-color:var(--plano-branco); }
 @media (max-width:760px){
   .hero-stage > .hero-panel.hero-panel--deep{ width:57%; height:24%; }
   .hero-stage > .hero-panel.hero-panel--ochre{ width:44%; }
@@ -592,11 +598,10 @@ html,body{ background:#fff; color:var(--ink); }
 
 #pause{
   height:96vh;
-  background:var(--plano-cream);
+  background:#fff;
   color:var(--ink);
 }
-#pause .pause-plane{ background:rgba(192,120,18,.08); }
-#pause .pause-plane--slow{ background:rgba(192,120,18,.12); }
+#pause .pause-plane{ display:none; }
 #pauseText{ color:var(--ink); }
 #pauseSmall{ color:#8c570c; }
 
@@ -615,7 +620,12 @@ html,body{ background:#fff; color:var(--ink); }
   padding-top:clamp(96px,16vh,160px);
   background:#fff;
   color:var(--ink);
+  transition:background-color .6s ease,color .6s ease;
 }
+#closing .closing-title,
+#closing .contact,
+#closing .foot,
+#closing .foot b{ transition:color .6s ease; }
 #closing .closing-ornament{
   display:block;
   color:var(--ochre);
@@ -627,24 +637,72 @@ html,body{ background:#fff; color:var(--ink); }
   width:min(88vw,1120px);
 }
 #closing .closing-title{ color:var(--ink); }
-#closing .invite{ color:var(--ink); }
+#closing .invite{ color:#fff; background:#8c570c; border:1px solid #8c570c; }
 #closing .contact{ color:#51483e; }
 #closing .foot{ color:#51483e; }
 #closing .foot b{ color:var(--ink); }
 
-body[data-surface="light"] .nav,
-body[data-surface="closing"] .nav{ color:var(--ink); }
-body[data-surface="light"] .nav a:hover,
-body[data-surface="closing"] .nav a:hover{ color:#8c570c; }
-body[data-surface="light"] .whatsapp,
-body[data-surface="closing"] .whatsapp{
+html,body,main,#pause,#studio,#about,#closing{
+  transition:background-color .6s ease,color .6s ease;
+}
+html[data-surface="dark"],
+body[data-surface="dark"],
+body[data-surface="dark"] main{ background:#000; color:var(--white); }
+
+body[data-surface="dark"] #about{
+  background:#000;
+  color:var(--white);
+}
+body[data-surface="dark"] #pause,
+body[data-surface="dark"] #studio{
+  background:#000;
+  color:var(--white);
+}
+body[data-surface="dark"] #pauseText{ color:var(--white); }
+body[data-surface="dark"] #about h2{ color:var(--ochre); }
+body[data-surface="dark"] #about .about-copy p,
+body[data-surface="dark"] #about .about-portrait figcaption,
+body[data-surface="dark"] #about .about-portrait figcaption strong{ color:var(--white); }
+body[data-surface="dark"] #about .about-photo-placeholder{
+  border-color:rgba(255,255,255,.24);
+  background:#17130f;
+  color:var(--ochre);
+}
+
+body[data-surface="dark"] #closing{
+  background:#000;
+  color:var(--white);
+}
+body[data-surface="dark"] #closing .closing-title,
+body[data-surface="dark"] #closing .contact,
+body[data-surface="dark"] #closing .foot,
+body[data-surface="dark"] #closing .foot b{ color:var(--white); }
+@media (hover:hover) and (pointer:fine){
+  #closing .invite:hover{ color:#fff; background:#6e4309; border-color:#6e4309; }
+}
+#closing .invite:focus-visible{ outline:2px solid #000; outline-offset:4px; }
+body[data-surface="dark"] #closing .invite:focus-visible{ outline-color:#fff; }
+
+body[data-surface="light"] .nav{ color:var(--ink); }
+body[data-surface="dark"] .nav{ color:var(--white); }
+body[data-surface="light"] .nav a:hover{ color:#8c570c; }
+body[data-surface="dark"] .nav a:hover{ color:var(--ochre); }
+body[data-surface="light"] .whatsapp{
   color:var(--ink);
   border-color:var(--ink);
   background:rgba(255,255,255,.94);
 }
-body[data-surface="light"] .whatsapp:hover,
-body[data-surface="closing"] .whatsapp:hover{
+body[data-surface="dark"] .whatsapp{
+  color:var(--white);
+  border-color:var(--white);
+  background:rgba(0,0,0,.94);
+}
+body[data-surface="light"] .whatsapp:hover{
   color:#fff;
+  background:var(--ochre);
+}
+body[data-surface="dark"] .whatsapp:hover{
+  color:var(--ink);
   background:var(--ochre);
 }
 
@@ -1029,7 +1087,17 @@ body[data-surface="hero"] .nav{ color:#fff; }
     min-height:300px;
     background:#fff !important;
     color:#292522 !important;
-    border-bottom:1px solid #e7e1dc;
+  }
+  #principles::after{
+    content:"";
+    position:absolute;
+    z-index:3;
+    right:0;
+    bottom:0;
+    left:0;
+    height:clamp(28px,6vh,60px);
+    pointer-events:none;
+    background:linear-gradient(to bottom,transparent,#fff);
   }
   #principles .principles-heading{ display:none !important; }
   #principles .principle,
@@ -1064,17 +1132,184 @@ body[data-surface="hero"] .nav{ color:#fff; }
     #manifesto{ height:200svh !important; }
   }
   #manifesto,#principles,.principle{ overflow:visible !important; }
+  #manifesto{ overflow-x:clip !important; }
   #manifesto .stick{ overflow:visible !important; }
   #manifesto .text-parallax,#principles .text-parallax{ translate:none !important; }
+  #about{
+    position:relative;
+    z-index:2;
+    padding:clamp(72px,10vh,128px) var(--pad) 24px;
+    background:#fff;
+    color:#292522;
+    isolation:isolate;
+    overflow:hidden;
+  }
+  #about .about-ornament{
+    z-index:0;
+    top:0;
+    right:-12vw;
+    left:auto;
+    width:min(56vw,680px);
+    height:100%;
+    min-height:0;
+    color:#8c570c;
+    opacity:.12;
+  }
+  #about .about-ornament svg{
+    position:absolute;
+    top:-4%;
+    right:0;
+    width:100%;
+    height:auto;
+  }
+  #about .about-layout{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);
+    align-items:center;
+    gap:clamp(48px,8vw,112px);
+    max-width:1120px;
+    margin-inline:auto;
+  }
+  #about .about-copy{ max-width:72ch; }
+  #about h2{
+    margin-bottom:clamp(28px,5vh,48px);
+    color:#8c570c;
+    font-size:clamp(34px,5vw,64px);
+    font-weight:400;
+    line-height:1.1;
+  }
+  #about .about-copy p{
+    margin-top:clamp(18px,2.4vh,24px);
+    color:#37312d;
+    line-height:1.75;
+  }
+  #about .about-copy p:first-of-type{ margin-top:0; }
+  #about .about-portrait{
+    width:min(100%,300px);
+    margin:0;
+  }
+  #about .about-photo-placeholder{
+    display:grid;
+    place-items:center;
+    aspect-ratio:4/5;
+    padding:24px;
+    border:1px solid rgba(140,87,12,.24);
+    background:var(--plano-cream);
+    color:#8c570c;
+    text-align:center;
+    font-size:.8rem;
+    letter-spacing:.12em;
+  }
+  #about .about-portrait figcaption{
+    display:grid;
+    gap:4px;
+    margin-top:14px;
+    color:#51483e;
+    font-size:.9rem;
+    line-height:1.5;
+  }
+  #about .about-portrait figcaption strong{ color:#211d18; font-size:1rem; }
+  @media(max-width:760px){
+    #about{ padding:72px clamp(22px,7vw,36px) 20px; }
+    #about h2{ font-size:clamp(34px,10vw,48px); }
+    #about .about-ornament{ right:-12%; width:min(80vw,320px); opacity:.06; }
+    #about .about-ornament svg{ top:8%; }
+    #about .about-layout{ grid-template-columns:1fr; gap:36px; }
+    #about .about-copy{ max-width:none; }
+    #about .about-portrait{ width:min(100%,280px); justify-self:center; }
+  }
+  #pauseText,#pauseSmall,
+  #about h2,#about .about-copy p,
+  #about .about-portrait figcaption,
+  #about .about-portrait figcaption strong{ transition:color .6s ease; }
+  #about .about-photo-placeholder{
+    transition:background-color .6s ease,border-color .6s ease,color .6s ease;
+  }
+
+  /* V7: correções de usabilidade, toque e mobile. */
+  #hero{ height:100vh; height:100svh; }
+  /* Transição de "color" em contêineres grandes é herdada por todo o texto e
+     força recálculo de estilo da página inteira a cada quadro: anima só o fundo. */
+  html,body,main,#pause,#studio,#about,#closing{ transition:background-color .6s ease; }
+  /* As letras do manifesto já são suavizadas pelo JS; a transição CSS por letra só dobrava o trabalho. */
+  #manifesto .statement .w{ transition:none !important; }
+  a,button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+
+  /* Menu com fundo próprio: não se sobrepõe ao texto e mantém contraste em qualquer seção. */
+  .nav{
+    padding:max(clamp(14px,2vw,28px),env(safe-area-inset-top)) max(clamp(20px,3.4vw,56px),env(safe-area-inset-right)) clamp(14px,2vw,28px) max(clamp(20px,3.4vw,56px),env(safe-area-inset-left));
+    transition:opacity .4s ease,visibility .4s ease,color .4s ease;
+  }
+  .nav::before{
+    content:""; position:absolute; inset:0; z-index:-1; opacity:0;
+    background:rgba(0,0,0,.82);
+    -webkit-backdrop-filter:saturate(1.2) blur(12px); backdrop-filter:saturate(1.2) blur(12px);
+    transition:opacity .4s ease,background-color .4s ease;
+  }
+  body[data-surface="ink"] .nav::before,
+  body[data-surface="dark"] .nav::before{ opacity:1; background:rgba(0,0,0,.82); }
+  body[data-surface="light"] .nav::before{ opacity:1; background:rgba(255,255,255,.88); }
+  .nav a{ display:inline-flex; align-items:center; min-height:44px; padding-inline:4px; margin-inline:-4px; }
+  #contato{ scroll-margin-block:35vh; }
+
+  /* Botão flutuante respeita a área segura do iPhone e some perto do botão final. */
+  .whatsapp{
+    right:max(clamp(16px,3vw,36px),env(safe-area-inset-right));
+    bottom:max(clamp(16px,3vw,36px),calc(env(safe-area-inset-bottom) + 12px));
+    transition:color .25s ease,background .25s ease,border-color .25s ease,opacity .3s ease,visibility .3s ease,transform .2s ease;
+  }
+  .whatsapp.is-visible.near-cta{ visibility:hidden; opacity:0; pointer-events:none; }
+  .whatsapp:active,.invite:active,#hero .hero-cta:active{ transform:scale(.97); }
+  #hero .hero-cta,.invite{ transition:transform .15s ease,background-color .18s ease; }
+
+  /* Links de contato com área de toque confortável. */
+  .contact a{ display:inline-block; padding-block:6px; }
+
+  /* Sem "hover grudado" em telas de toque. */
+  @media (hover:none){
+    #studio .row:hover h3{ color:rgba(255,255,255,.92); }
+    #studio .row:hover p{ color:rgba(255,255,255,.78); }
+    body[data-surface] .nav a:hover{ color:inherit; }
+    body[data-surface="light"] .whatsapp:hover{ color:var(--ink); background:rgba(255,255,255,.94); }
+    body[data-surface="dark"] .whatsapp:hover,
+    body[data-surface="ink"] .whatsapp:hover,
+    body[data-surface="hero"] .whatsapp:hover{ color:var(--white); background:rgba(0,0,0,.94); }
+  }
+
+  @media (max-width:760px){
+    .nav{ font-size:.66rem; letter-spacing:.5em; }
+    #hero .hero-cta{ padding:14px 20px; }
+    .invite{ width:min(100%,340px); padding:1.15em 1.2em; font-size:.78rem; }
+    .contact{ font-size:1rem; }
+
+    /* Rodapé empilhado e centralizado em vez de quebrar em duas linhas desalinhadas. */
+    #closing .foot{
+      flex-direction:column; justify-content:center; gap:10px; text-align:center;
+      padding-bottom:max(clamp(48px,7vh,72px),calc(env(safe-area-inset-bottom) + 88px));
+    }
+
+    /* Tópicos do estúdio: texto maior para leitura no celular. */
+    #studio .row p{ font-size:13.5px; line-height:1.6; }
+  }
+  @media (max-width:480px){
+    #studio .rows{ grid-template-columns:1fr; gap:22px; }
+    #studio .row h3{ font-size:18px; }
+    #studio .row p{ font-size:14.5px; max-width:36ch; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .whatsapp,.invite,#hero .hero-cta{ transition:none; }
+    .whatsapp:active,.invite:active,#hero .hero-cta:active{ transform:none; }
+  }
   </style>
 </head>
 <body>
 
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<video class="hero-video" id="hero-video" poster="poster.jpg" muted autoplay playsinline loop preload="auto" aria-hidden="true">
-  <source src="firefly-fixed-20261029.mp4" data-default-src="intro-720p.mp4" type="video/mp4" media="(max-width:760px)">
-  <source src="firefly-fixed-20261029.mp4" data-default-src="intro.mp4" type="video/mp4">
+<video class="hero-video" id="hero-video" poster="poster.jpg" muted autoplay playsinline loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true">
+  <source src="firefly-fixed-20261029.mp4" type="video/mp4">
 </video>
 <div class="video-shade" aria-hidden="true"></div>
 
@@ -1083,7 +1318,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
   <a href="#contato" class="cta">agendar</a>
 </nav>
 <div class="prog" id="prog" aria-hidden="true"><i></i></div>
-<a class="whatsapp" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Agendar uma aula experimental pelo WhatsApp">
+<a class="whatsapp" id="whatsapp-link" href="https://wa.me/5561991736126?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer" aria-label="Agendar minha primeira consulta pelo WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/>
     <path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z"/>
@@ -1141,7 +1376,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
     </g>
   
       </svg>
-      <a class="hero-cta" href="#contato">agendar uma aula experimental</a>
+      <a class="hero-cta" id="hero-cta" href="https://wa.me/5561991736126?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
       <div class="tagline" id="tagline">leve ∙ vida</div>
       </div>
       <div class="cue" id="cue"></div>
@@ -1168,7 +1403,8 @@ body[data-surface="hero"] .nav{ color:#fff; }
       </div>
       <div class="plane rail" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
       <div class="mline" id="mline"></div>
-      <p class="statement manifesto-text" id="statement">Antes de ser método, foi uma convicção: o corpo inteiro, em movimento preciso, é capaz de se reencontrar. Na Legacy, <strong class="statement-emphasis">preservamos o Pilates como foi concebido</strong>, sem pressa, sem atalhos, sem ruído.</p>
+      <p class="sr-only">Na Legacy, preservamos o Pilates como foi concebido: sem pressa, sem atalhos, sem ruído. Com fisioterapeutas especializados, transformamos vidas através do movimento.</p>
+      <p class="statement manifesto-text" id="statement" aria-hidden="true">Na Legacy, <strong class="statement-emphasis">preservamos o Pilates como foi concebido</strong>: sem pressa, sem atalhos, sem ruído. Com fisioterapeutas especializados, transformamos vidas através do movimento.</p>
     </div>
   </section>
 
@@ -1204,21 +1440,59 @@ body[data-surface="hero"] .nav{ color:#fff; }
     <div class="plane pause-plane" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true"></div>
     <div class="plane pause-plane pause-plane--slow" data-rhythm="MEDIO" data-speed="0.6" data-lag="5" aria-hidden="true"></div>
     <div class="stick">
-      <p id="pauseText">Há uma leveza que nasce quando o corpo encontra seu ritmo.</p>
+      <p id="pauseText">A leveza nasce quando o corpo encontra seu ritmo.</p>
       <small id="pauseSmall">leve ∙ vida</small>
     </div>
   </section>
 
   <section id="studio">
     <div class="studio-visual" aria-hidden="true">
-      <img src="studio-pilates-2x.png" alt="">
+      <img
+        src="studio-reformer.jpg"
+        srcset="studio-reformer-mobile.jpg 780w, studio-reformer.jpg 1376w"
+        sizes="100vw"
+        width="1376"
+        height="768"
+        loading="lazy"
+        decoding="async"
+        alt="">
     </div>
     <h2 class="rv">Um espaço onde cada detalhe serve <strong>ao movimento</strong>.</h2>
     <div class="rows">
-      <div class="row rv"><h3>Aulas individuais</h3><p>Atenção integral do instrutor, com uma progressão desenhada para o seu corpo e o seu tempo.</p></div>
+      <div class="row rv"><h3>Acompanhamento individual</h3><p>Atenção integral do instrutor, com uma progressão desenhada para o seu corpo e o seu tempo.</p></div>
       <div class="row rv"><h3>Duplas e pequenos grupos</h3><p>No máximo três pessoas por sala, para que nenhum detalhe se perca pelo caminho.</p></div>
       <div class="row rv"><h3>Aparelhos originais</h3><p>Reformer, Cadillac, Chair e Barrel, em madeira e molas fiéis ao projeto de Joseph Pilates.</p></div>
-      <div class="row rv"><h3>Aula experimental</h3><p>Uma primeira conversa, sem pressa, para ouvir antes de propor qualquer movimento.</p></div>
+      <div class="row rv"><h3>Primeira consulta</h3><p>Uma primeira conversa, sem pressa, para ouvir antes de propor qualquer movimento.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="plane about-ornament" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" role="presentation">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M92 648h1018M138 610h927M194 574h815"/>
+          <path d="M168 648v54m864-54v54M128 702h949"/>
+          <path d="M250 574v36m690-36v36M282 610v38m624-38v38"/>
+          <path d="M224 574l-58-88m810 88 58-88"/>
+          <path d="M165 486h116m696 0h116M281 486v-22m696 22v-22"/>
+          <path d="M468 574v-64m260 64v-64M468 510h260"/>
+          <path d="M520 510l-36-72m232 72 36-72M484 438h268"/>
+          <path d="M562 610v38m72-38v38m-72-38h72"/>
+          <path d="M340 648l-28 54m546-54 28 54"/>
+        </g>
+      </svg>
+    </div>
+    <div class="about-layout">
+      <div class="about-copy">
+        <h2>Sobre</h2>
+        <p>A Legacy Pilates atende em <strong>Águas Claras e no Park Way</strong>, com um <strong>acompanhamento personalizado</strong> para cada paciente.</p>
+        <p>Nossa prática segue os <strong>ensinamentos de Joseph Pilates</strong> e é conduzida por <strong>fisioterapeutas credenciados</strong>. O plano de exercícios é adaptado às necessidades e aos objetivos de cada paciente.</p>
+        <p>Mais do que aulas padronizadas, propomos um trabalho de <strong>reconexão com o corpo</strong>, voltado ao desenvolvimento de maior <strong>independência, confiança e tranquilidade</strong>.</p>
+      </div>
+      <figure class="about-portrait">
+        <div class="about-photo-placeholder" role="img" aria-label="Espaço reservado para a foto de Carol Carvalho">Foto de Carol Carvalho</div>
+        <figcaption><strong>Carol Carvalho</strong><span>Instrutora-chefe da Legacy Pilates</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1241,9 +1515,9 @@ body[data-surface="hero"] .nav{ color:#fff; }
       </svg>
     </div>
     <h2 class="closing-title rv">Venha conhecer o movimento em sua origem.</h2>
-    <a class="invite rv" id="contato" href="mailto:contato@legacy.com.br">agendar uma aula experimental</a>
+    <a class="invite rv" id="contato" href="https://wa.me/5561991736126?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
     <p class="contact rv">
-      <a href="tel:+5561999999999" id="phone-link">61 99999-9999</a><br>
+      <a href="tel:+5561991736126" id="phone-link">(61) 99173-6126</a><br>
       <a href="mailto:contato@legacy.com.br" id="email-link">contato@legacy.com.br</a>
     </p>
     <!-- PREENCHER --><!-- Endereço real; este bloco fica oculto até a confirmação.
@@ -1273,19 +1547,20 @@ body[data-surface="hero"] .nav{ color:#fff; }
 
   /* Dados de contato reutilizados da versão anterior. */
   const contact = {
-    phoneDisplay: '61 99999-9999',
-    phoneDigits: '5561999999999',
+    phoneDisplay: '(61) 99173-6126',
+    phoneDigits: '5561991736126',
     emailDisplay: 'contato@legacy.com.br',
     emailAddress: 'contato@legacy.com.br'
   };
   const emailHref = `mailto:${contact.emailAddress}`;
-  const whatsappHref = `https://wa.me/${contact.phoneDigits}?text=${encodeURIComponent('Olá! Quero agendar uma aula experimental na Legacy.')}`;
+  const whatsappHref = `https://wa.me/${contact.phoneDigits}?text=${encodeURIComponent('Olá! Quero agendar minha primeira consulta na Legacy.')}`;
   $('#phone-link').textContent = contact.phoneDisplay;
   $('#phone-link').href = `tel:+${contact.phoneDigits}`;
   $('#email-link').textContent = contact.emailDisplay;
   $('#email-link').href = emailHref;
   $('#whatsapp-link').href = whatsappHref;
   $('#contato').href = whatsappHref;
+  $('#hero-cta').href = whatsappHref;
   $('#business-schema').textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'HealthAndBeautyBusiness',
@@ -1308,7 +1583,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
     MEDIO: { speed: .6, lag: 5 },
     RAPIDO: { speed: 1.15, lag: 9 }
   };
-  const planes = $$('.plane[data-rhythm]').filter(element => element.closest('#hero,#manifesto,#principles,#pause')).map(element => {
+  const planes = $$('.plane[data-rhythm]').filter(element => element.closest('#hero,#manifesto,#principles,#pause,#about')).map(element => {
     const rhythm = RITMOS[element.dataset.rhythm];
     const speed = Number(element.dataset.speed);
     const lag = Number(element.dataset.lag);
@@ -1373,11 +1648,9 @@ body[data-surface="hero"] .nav{ color:#fff; }
     nav: $('#nav'), whatsapp: $('#whatsapp-link'), prog: $('#prog'), progFill: $('#prog i'),
     pauseText: $('#pauseText'), pauseSmall: $('#pauseSmall')
   };
-  const heroVideoSources = $$('source', el.heroVideo);
-  let firstScreenVideoActive = true;
   const sec = {
     hero: $('#hero'), manifesto: $('#manifesto'), principles: $('#principles'),
-    pause: $('#pause'), studio: $('#studio'), closing: $('#closing')
+    pause: $('#pause'), studio: $('#studio'), about: $('#about'), closing: $('#closing')
   };
   const principles = $$('.principle').map(root => ({
     root, rule: $('.rule', root), heading: $('h3', root), text: $('p', root)
@@ -1386,16 +1659,31 @@ body[data-surface="hero"] .nav{ color:#fff; }
   const textSelector = 'h1:not(.sr-only),h2:not(.sr-only),h3,h4,h5,h6,p,small,a,button,li,.foot,.hero-signature';
   const textLayers = $$(textSelector).filter(element =>
     !element.parentElement?.closest(textSelector) &&
-    !element.closest('.nav,.whatsapp,.skip-link,#manifesto,#principles')
+    !element.closest('.nav,.whatsapp,.skip-link,#manifesto,#principles,#about')
   );
   for (const element of textLayers) element.classList.add('text-parallax');
   const textShifts = new WeakMap();
 
-  /* v3: os planos guardam posição própria e cada resize refaz as métricas. */
+  /* V7: métricas medidas uma vez (resize/load/fontes) e reaproveitadas a cada quadro,
+     para o rAF nunca alternar leitura e escrita de layout. */
   const mobile = matchMedia('(max-width: 760px)');
+  const touch = matchMedia('(hover: none), (pointer: coarse)');
+  /* No celular a rolagem é nativa: parallax via JS gera tremor (o scroll roda fora da thread principal). */
+  const isLite = () => mobile.matches || touch.matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (saveData) { el.heroVideo.removeAttribute('autoplay'); el.heroVideo.preload = 'none'; }
+
   let vh = innerHeight, docH = 0, metrics = {}, principleMetrics = [];
+  let textMetrics = [], revealMetrics = [], rootBgSpeed = .88, studioBgSpeed = .88, studioBleed = 0;
+  const lastReveal = new Array(reveals.length).fill(-1);
+  const lastWord = new Array(manifestoWords.length).fill(-1);
+  let textZeroed = false, studioZeroed = false;
+  for (const plane of planes) plane.host = plane.element.closest('.principle') || plane.element.closest('section');
+
   function measure() {
     vh = innerHeight;
+    for (const element of textLayers) element.style.setProperty('--text-shift', '0px');
+    textZeroed = true;
     for (const [name, section] of Object.entries(sec)) {
       const rect = section.getBoundingClientRect();
       metrics[name] = { top: rect.top + scrollY, height: rect.height };
@@ -1404,12 +1692,39 @@ body[data-surface="hero"] .nav{ color:#fff; }
       const rect = root.getBoundingClientRect();
       return { top: rect.top + scrollY, height: rect.height };
     });
+    for (const plane of planes) {
+      const rect = plane.host.getBoundingClientRect();
+      plane.top = rect.top + scrollY;
+      plane.height = rect.height;
+      plane.hidden = plane.element.getClientRects().length === 0;
+    }
+    textMetrics = textLayers.map(element => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top + scrollY, height: rect.height, strength: element.matches('#studio h2') ? 1.5 : 1 };
+    });
+    revealMetrics = reveals.map(node => node.getBoundingClientRect().top + scrollY);
+    rootBgSpeed = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bg-speed')) || .88;
+    const studioStyle = getComputedStyle(sec.studio);
+    studioBgSpeed = parseFloat(studioStyle.getPropertyValue('--bg-speed')) || .88;
+    studioBleed = (parseFloat(studioStyle.getPropertyValue('--bg-bleed')) || 0) * vh / 100;
     docH = document.documentElement.scrollHeight;
   }
-  addEventListener('resize', measure);
-  addEventListener('load', measure);
-  if (document.fonts?.ready) document.fonts.ready.then(measure);
+  let resizeQueued = false;
+  addEventListener('resize', () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => { resizeQueued = false; measure(); scheduleFrame(); });
+  }, { passive: true });
+  addEventListener('load', () => { measure(); scheduleFrame(); }, { once: true });
+  if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); scheduleFrame(); });
   measure();
+
+  /* Esconde o botão flutuante quando o botão de agendamento final está na tela. */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      for (const entry of entries) el.whatsapp.classList.toggle('near-cta', entry.isIntersecting);
+    }, { rootMargin: '0px 0px -10% 0px' }).observe($('#contato'));
+  }
 
   /* v3: entrada rápida e assentamento lento imitam o ritmo da respiração. */
   const breathe = (current, target, lag, dt) => {
@@ -1417,6 +1732,7 @@ body[data-surface="hero"] .nav{ color:#fff; }
     return current + (target - current) * (1 - Math.exp(-lag * direction * dt));
   };
   function setPlayback(video, active) {
+    if (saveData) return;
     if (!active && !video.paused) {
       video.pause();
       return;
@@ -1438,105 +1754,108 @@ body[data-surface="hero"] .nav{ color:#fff; }
       }
     }
   }
-  function setFirstScreenVideo(active) {
-    if (active === firstScreenVideoActive) return;
-    for (const source of heroVideoSources) {
-      const nextSrc = active ? 'firefly-fixed-20261029.mp4' : source.dataset.defaultSrc;
-      if (!nextSrc) throw new Error('Fonte original do vídeo não encontrada.');
-      source.src = nextSrc;
-    }
-    firstScreenVideoActive = active;
-    playbackFailed.delete(el.heroVideo);
-    el.heroVideo.load();
-  }
   function surfaceAt(y) {
     const center = y + vh / 2;
     if (center < metrics.manifesto.top) return 'hero';
     if (center < metrics.manifesto.top + metrics.manifesto.height) return 'ink';
-    if (center >= metrics.principles.top && center < metrics.studio.top) return 'video';
-    if (center >= metrics.studio.top && center < metrics.closing.top) return 'video';
-    return center >= metrics.closing.top ? 'closing' : 'light';
+    if (center >= metrics.principles.top && center < metrics.studio.top) return 'light';
+    if (center >= metrics.studio.top && center < metrics.closing.top) return 'dark';
+    return 'light';
   }
 
-  /* v3: requestAnimationFrame coordena as camadas e a reprodução dos vídeos. */
-  let sy = scrollY, last = performance.now();
+  /* requestAnimationFrame coordena as camadas; o laço para sozinho quando tudo assenta. */
+  let sy = scrollY, last = performance.now(), frameId = null;
+
+  function scheduleFrame() {
+    if (frameId === null && !document.hidden) frameId = requestAnimationFrame(frame);
+  }
 
   function frame(now) {
+    frameId = null;
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     const target = scrollY;
     sy = reduce ? target : sy + (target - sy) * (1 - Math.exp(-dt * 6.5));
-    if (Math.abs(target - sy) < .05) sy = target;
+    let settled = Math.abs(target - sy) < .05;
+    if (settled) sy = target;
+    const lite = isLite();
 
-    /* A fonte da abertura continua sob o manifesto e reaparece nos princípios. */
-    setFirstScreenVideo(target < metrics.pause.top);
-    setPlayback(el.heroVideo, !reduce && target < metrics.closing.top);
+    /* O vídeo só roda enquanto o palco da abertura permanece visível. */
+    setPlayback(el.heroVideo, !reduce && target < metrics.manifesto.top);
 
-    /* v3: os planos têm inércia própria e deslocamento limitado a 12vh. */
+    /* Planos com inércia própria (só em desktop; ocultos são ignorados). */
     const maxShift = mobile.matches ? 4 : 12;
     for (const plane of planes) {
-      const section = plane.element.closest('.principle') || plane.element.closest('section');
-      const rect = section.getBoundingClientRect();
-      const visible = rect.bottom > -vh * .2 && rect.top < vh * 1.2;
-      if (!visible || reduce) {
-        plane.element.style.transform = 'translate3d(0,0,0)';
+      if (plane.hidden) continue;
+      const top = plane.top - target;
+      const visible = top + plane.height > -vh * .2 && top < vh * 1.2;
+      if (!visible || reduce || lite) {
+        if (plane.value !== 0) { plane.value = 0; plane.element.style.transform = ''; }
         continue;
       }
-      const sectionTop = rect.top + sy;
-      const progress = clamp((sy - sectionTop + vh) / (rect.height + vh));
+      const progress = clamp((target - plane.top + vh) / (plane.height + vh));
       const targetShift = clamp((progress - .5) * 2 * maxShift * plane.speed, -maxShift, maxShift);
       plane.value = breathe(plane.value, targetShift, plane.lag, dt);
+      if (Math.abs(plane.value - targetShift) > .01) settled = false;
       plane.element.style.transform = `translate3d(0,${plane.value.toFixed(2)}vh,0)`;
     }
 
-    const studioRect = sec.studio.getBoundingClientRect();
-    if (!reduce && studioRect.bottom > 0 && studioRect.top < vh) {
-      const studioStyle = getComputedStyle(sec.studio);
-      const bgSpeed = parseFloat(studioStyle.getPropertyValue('--bg-speed'));
-      const bleedPx = parseFloat(studioStyle.getPropertyValue('--bg-bleed')) * vh / 100;
-      const d = (studioRect.top + studioRect.height / 2) - vh / 2;
-      const shift = clamp(-(1 - bgSpeed) * d, -bleedPx, bleedPx);
-      sec.studio.style.setProperty('--bg-shift', shift + 'px');
+    /* Fotografia do estúdio com parallax leve (desktop). */
+    const studioTop = metrics.studio.top - target;
+    if (!reduce && !lite) {
+      if (studioTop + metrics.studio.height > 0 && studioTop < vh) {
+        const d = (studioTop + metrics.studio.height / 2) - vh / 2;
+        const shift = clamp(-(1 - studioBgSpeed) * d, -studioBleed, studioBleed);
+        sec.studio.style.setProperty('--bg-shift', shift.toFixed(1) + 'px');
+        studioZeroed = false;
+      }
+    } else if (!studioZeroed) {
+      sec.studio.style.setProperty('--bg-shift', '0px');
+      studioZeroed = true;
     }
 
-    if (!reduce) {
-      const bgSpeed = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bg-speed'));
-      for (const element of textLayers) {
-        const rect = element.getBoundingClientRect();
-        if (rect.bottom <= 0 || rect.top >= vh) continue;
-        const previousShift = textShifts.get(element) || 0;
-        const d = (rect.top - previousShift + rect.height / 2) - vh / 2;
-        const textStrength = element.matches('#studio h2') ? 1.5 : 1;
-        const shift = -(1 - bgSpeed) * d * textStrength;
-        element.style.setProperty('--text-shift', shift + 'px');
-        textShifts.set(element, shift);
+    /* Texto com deslocamento sutil (desktop). */
+    if (!reduce && !lite) {
+      for (let i = 0; i < textLayers.length; i++) {
+        const m = textMetrics[i];
+        const top = m.top - target;
+        if (top + m.height <= -vh * .1 || top >= vh * 1.1) continue;
+        const d = (top + m.height / 2) - vh / 2;
+        textLayers[i].style.setProperty('--text-shift', (-(1 - rootBgSpeed) * d * m.strength).toFixed(1) + 'px');
+      }
+      textZeroed = false;
+    } else if (!textZeroed) {
+      for (const element of textLayers) element.style.setProperty('--text-shift', '0px');
+      textZeroed = true;
+    }
+
+    /* Manifesto: letras acendem conforme a rolagem; só recalcula perto da seção. */
+    const man = metrics.manifesto;
+    if (target + vh * 1.5 > man.top && target - vh < man.top + man.height) {
+      const manifestoTravel = Math.max(1, man.height - vh);
+      const manifestoProgress = clamp((sy - man.top) / manifestoTravel);
+      const revealCursor = manifestoProgress * (manifestoWords.length + 2) - 1;
+      for (let i = 0; i < manifestoWords.length; i++) {
+        const value = Math.round((reduce ? 1 : .22 + .78 * ease(clamp(revealCursor - i))) * 100);
+        if (value !== lastWord[i]) { lastWord[i] = value; manifestoWords[i].style.opacity = value / 100; }
       }
     }
-
-    /* O vídeo original acompanha o conteúdo até o fundo preto do encerramento. */
     const pause = metrics.pause;
-    const manifestoTravel = Math.max(1, metrics.manifesto.height - vh);
-    const manifestoProgress = clamp((sy - metrics.manifesto.top) / manifestoTravel);
-    const revealCursor = manifestoProgress * (manifestoWords.length + 2) - 1;
-    manifestoWords.forEach((word, index) => {
-      const wordProgress = reduce ? 1 : ease(clamp(revealCursor - index));
-      word.style.opacity = (.22 + .78 * wordProgress).toFixed(3);
-    });
     const pauseProgress = clamp((sy - pause.top) / Math.max(1, pause.height - vh));
     const pauseOpacity = reduce ? 1 : .9 + .1 * clamp(Math.sin(pauseProgress * Math.PI) * 1.9);
     el.pauseText.style.opacity = pauseOpacity.toFixed(3);
     el.pauseSmall.style.opacity = (reduce ? 1 : .9 + .1 * clamp((pauseOpacity - .6) * 2.5)).toFixed(3);
 
     /* Navegação e WhatsApp surgem assim que o visitante começa a rolar. */
-    const navO = ease(clamp(target / (vh * .18)));
-    el.nav.classList.toggle('is-visible', navO > .01);
-    el.whatsapp.classList.toggle('is-visible', navO > .01);
+    const visibleUi = target > vh * .18 * .1;
+    el.nav.classList.toggle('is-visible', visibleUi);
+    el.whatsapp.classList.toggle('is-visible', visibleUi);
     const surface = surfaceAt(target);
     if (document.body.dataset.surface !== surface) document.body.dataset.surface = surface;
+    if (document.documentElement.dataset.surface !== surface) document.documentElement.dataset.surface = surface;
     el.prog.style.opacity = ease(clamp(target / (vh * .35))).toFixed(3);
-    el.progFill.style.transform = `scaleY(${clamp(target / (docH - vh)).toFixed(4)})`;
+    el.progFill.style.transform = `scaleY(${clamp(target / Math.max(1, docH - vh)).toFixed(4)})`;
 
-    /* v3: títulos estáveis; só a linha de cada princípio se revela. */
     for (let i = 0; i < principles.length; i++) {
       const { rule, heading, text } = principles[i];
       const part = principleMetrics[i];
@@ -1548,15 +1867,24 @@ body[data-surface="hero"] .nav{ color:#fff; }
       rule.style.transform = `scaleX(${ease(clamp((vh * .88 - top) / (vh * .38))).toFixed(3)})`;
     }
 
-    /* v3: o conteúdo aparece por opacidade, sem deslocamento tipográfico. */
-    for (const node of reveals) {
-      const rect = node.getBoundingClientRect();
-      const opacity = ease(clamp((vh * .93 - rect.top) / (vh * .26)));
-      node.style.opacity = (.8 + .2 * opacity).toFixed(3);
+    /* Conteúdo aparece por opacidade, sem deslocamento tipográfico. */
+    for (let i = 0; i < reveals.length; i++) {
+      const top = revealMetrics[i] - target;
+      const value = Math.round((.8 + .2 * ease(clamp((vh * .93 - top) / (vh * .26)))) * 100);
+      if (value !== lastReveal[i]) { lastReveal[i] = value; reveals[i].style.opacity = value / 100; }
     }
-    requestAnimationFrame(frame);
+    if (!settled) scheduleFrame();
   }
-  requestAnimationFrame(frame);
+  addEventListener('scroll', scheduleFrame, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && frameId !== null) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+    } else {
+      scheduleFrame();
+    }
+  });
+  scheduleFrame();
 })();
 </script>
 </body>
