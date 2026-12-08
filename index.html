@@ -1354,6 +1354,12 @@ body[data-surface="hero"] .nav{ color:#fff; }
     from{ transform:translate3d(0,-10vh,0); }
     to{ transform:translate3d(0,10vh,0); }
   }
+  /* Retrato da Carol: P&B, no mesmo formato 4:5 do quadro anterior. */
+  #about .about-photo{
+    display:block; width:100%; height:auto; aspect-ratio:4/5;
+    object-fit:cover; object-position:center 30%;
+    background:#17130f;
+  }
   .contact-place{ margin-top:clamp(14px,2.4vh,24px); font-size:.82rem; line-height:1.7; }
   @media (max-width:480px){
     #studio .rows{ grid-template-columns:1fr; gap:22px; }
@@ -1552,7 +1558,13 @@ body[data-surface="hero"] .nav{ color:#fff; }
         <p>Mais do que aulas padronizadas, propomos um trabalho de <strong>reconexão com o corpo</strong>, voltado ao desenvolvimento de maior <strong>independência, confiança e tranquilidade</strong>.</p>
       </div>
       <figure class="about-portrait">
-        <div class="about-photo-placeholder" role="img" aria-label="Espaço reservado para a foto de Carol Carvalho">Foto de Carol Carvalho</div>
+        <img class="about-photo"
+          src="carol-carvalho-640.jpg"
+          srcset="carol-carvalho-640.jpg 640w, carol-carvalho-960.jpg 960w"
+          sizes="(max-width:760px) min(280px, 86vw), 300px"
+          width="640" height="857"
+          loading="lazy" decoding="async"
+          alt="Retrato de Carol Carvalho, instrutora-chefe da Legacy Pilates, sorrindo">
         <figcaption><strong>Carol Carvalho</strong><span>Instrutora-chefe da Legacy Pilates</span></figcaption>
       </figure>
     </div>
