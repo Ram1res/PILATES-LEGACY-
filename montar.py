@@ -19,7 +19,7 @@ RAIZ = Path(__file__).resolve().parent
 WHATS = "5561991736126"
 WHATS_EXIBICAO = "(61) 99173-6126"
 MSG_PADRAO = "Olá! Quero agendar minha avaliação na Legacy."
-SITE = "https://legacypilates.vercel.app/"  # endereço oficial (canonical e imagem de compartilhamento)
+SITE = "https://legacypilatesclassico.com/"  # endereço oficial (canonical e imagem de compartilhamento)
 
 PAGINAS = [
     ("index", "Início"),
