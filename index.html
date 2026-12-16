@@ -3,1953 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Legacy · Pilates Clássico</title>
-<meta name="description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras, centrado nos ensinamentos de Joseph Pilates.">
-<meta name="theme-color" content="#000000">
+<title>Legacy · Pilates Clássico em Brasília</title>
+<meta name="description" content="Pilates clássico conduzido por fisioterapeutas em Águas Claras e no Park Way. Aparelhos nas medidas originais de Joseph Pilates, planos de saúde conveniados. Agende sua avaliação.">
+<meta name="theme-color" content="#050403">
 <meta name="format-detection" content="telephone=no">
-<link rel="preload" href="brother1816.otf" as="font" type="font/otf" crossorigin>
-<meta property="og:title" content="Legacy · Pilates Clássico">
-<meta property="og:description" content="Legacy · Pilates Clássico em Brasília com fisioterapeutas especializados. Acompanhamento personalizado em Águas Claras, centrado nos ensinamentos de Joseph Pilates.">
-<link rel="canonical" href="https://legacypilates.vercel.app/">
-<meta property="og:url" content="https://legacypilates.vercel.app/">
+<meta property="og:title" content="Legacy · Pilates Clássico em Brasília">
+<meta property="og:description" content="Pilates clássico conduzido por fisioterapeutas em Águas Claras e no Park Way. Aparelhos nas medidas originais de Joseph Pilates, planos de saúde conveniados. Agende sua avaliação.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://legacypilates.vercel.app/poster.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://legacypilates.vercel.app/">
+<meta property="og:image" content="https://legacypilates.vercel.app/assets/poster.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Cena em silhueta ochre do vídeo da Legacy">
-<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script type="application/ld+json" id="business-schema"></script>
-<style>
-@font-face{ font-family:"Brother 1816"; src:url("brother1816.otf") format("opentype"); font-style:normal; font-weight:400; font-display:swap; }
-
-:root{
-  /* Manual da marca: Brother 1816 Book e laranja Legacy. */
-  --ink:#000000;
-  --ochre:#c07812;
-  --ochre-hi:var(--ochre);
-  --white:#ffffff;
-  --plano-tinta:var(--ink);
-  --plano-ochre:var(--ochre);
-  --plano-ochre-fundo:#3d2708; /* derivado do ochre do manual */
-  --plano-branco:var(--white);
-  --lw:clamp(150px,13vw,220px);
-  --pad:clamp(24px,9vw,160px);
-  --font:"Brother 1816","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --bg-speed:.88;
-  --bg-bleed:14vh;
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-html{ background:var(--ink); scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-body{
-  background:var(--ink); color:var(--white); font-family:var(--font);
-  font-size:clamp(15px,1.05vw,17px); line-height:1.7; letter-spacing:.012em;
-  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-a{ color:inherit; text-decoration:none; }
-:focus-visible{ outline:1px solid var(--ochre); outline-offset:4px; }
-/* v2: acesso por teclado com salto direto para o conteúdo. */
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
-  clip:rect(0,0,0,0); white-space:nowrap; border:0;
-}
-.skip-link{
-  position:fixed; z-index:100; top:12px; left:12px; padding:10px 14px;
-  background:var(--ink); color:var(--white); transform:translateY(-160%);
-}
-.skip-link:focus{ transform:translateY(0); }
-::selection{ background:var(--ochre); color:var(--ink); }
-
-/* ---------- Fundo fixo: vídeo + véu + grão ---------- */
-.bg{ position:fixed; inset:0; z-index:0; overflow:hidden; background:var(--ink); }
-.video{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  transform:scale(1.10); filter:brightness(.92) contrast(1.06) saturate(1.04); will-change:transform;
-}
-.vignette{ display:none; }
-.veil{ position:absolute; inset:0; background:var(--ink); opacity:0; will-change:opacity; }
-.grain{
-  display:none;
-}
-
-main{ position:relative; z-index:2; }
-.stick{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
-
-/* ---------- Navegação mínima ---------- */
-.nav{
-  position:fixed; z-index:40; left:0; right:0; top:0; visibility:hidden;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:clamp(20px,2.6vw,40px) clamp(24px,3.4vw,56px);
-  font-size:.7rem; letter-spacing:.62em; opacity:0; pointer-events:none;
-  transition:opacity .4s ease,visibility .4s ease;
-}
-.nav.is-visible{ visibility:visible; opacity:1; pointer-events:auto; }
-.nav a{ transition:color .5s ease; }
-.nav a:hover{ color:var(--ochre-hi); }
-.nav .cta{ letter-spacing:.38em; }
-.prog{ position:fixed; z-index:40; right:clamp(14px,2vw,30px); top:50%; width:1px; height:14vh; margin-top:-7vh;
-  background:rgba(255,255,255,.14); opacity:0; }
-.prog i{ position:absolute; left:0; top:0; width:100%; height:100%; background:var(--ochre); transform-origin:top; transform:scaleY(0); }
-
-/* v2: tela inicial sem overlays; assinatura central com fade somente de opacidade. */
-/* ---------- Hero ---------- */
-#hero{ height:100vh; }
-.hero-signature{
-  position:absolute; z-index:2; left:50%; top:50%; display:flex; flex-direction:column;
-  align-items:center; transform:translate(-50%,-50%); opacity:0; isolation:isolate;
-}
-.hero-signature::before{
-  content:""; position:absolute; z-index:-1; inset:-24px -30px;
-  background:var(--ink);
-}
-.logo{
-  display:block; position:relative; width:var(--lw); height:auto;
-  overflow:visible; pointer-events:none;
-}
-.logo path,.logo rect{
-  fill:var(--ochre); fill-opacity:1; stroke:none;
-}
-
-.tagline{
-  position:relative; margin-top:clamp(24px,3.5vh,38px);
-  transform:none; white-space:nowrap; opacity:1; text-align:center;
-  font-size:.68rem; letter-spacing:.42em; color:var(--ochre);
-}
-.cue{
-  position:absolute; z-index:2; left:50%; bottom:clamp(22px,4vh,44px);
-  width:2px; height:clamp(36px,7vh,64px); overflow:hidden;
-  transform:translateX(-50%); background:rgba(192,120,18,.55); opacity:0;
-}
-.cue::after{
-  content:""; position:absolute; left:0; top:0; width:100%; height:100%;
-  transform:translate3d(0,-100%,0);
-  background:var(--ochre); animation:cue 2.6s cubic-bezier(.6,0,.2,1) infinite;
-}
-@keyframes cue{
-  0%{transform:translate3d(0,-100%,0)}
-  60%,100%{transform:translate3d(0,100%,0)}
-}
-.whatsapp{ visibility:hidden; opacity:0; pointer-events:none; }
-.whatsapp.is-visible{ visibility:visible; opacity:1; pointer-events:auto; }
-
-/* ---------- Manifesto ---------- */
-#manifesto{ height:220vh; }
-#manifesto .stick{ display:flex; flex-direction:column; justify-content:center; padding:0 var(--pad); }
-.mline{ width:clamp(48px,7vw,112px); height:1px; background:var(--ochre); transform-origin:left; transform:scaleX(0); margin-bottom:clamp(28px,5vh,60px); }
-.statement{ font-size:clamp(27px,4.15vw,68px); line-height:1.2; max-width:19em; letter-spacing:-.006em; font-weight:400; }
-.statement .w{ opacity:1; transition:none; }
-
-/* v2: princípios oficiais e textura vetorial sutil do reformer. */
-/* ---------- Princípios ---------- */
-#principles{ position:relative; padding:34vh var(--pad) 26vh; }
-.principles-heading{ position:absolute; }
-.principle{
-  position:relative; z-index:1; min-height:80vh; padding-top:5vh;
-  display:grid; grid-template-columns:1fr 1fr; gap:6vw; align-content:center; align-items:end;
-}
-.rule{ position:absolute; left:0; top:0; width:100%; height:1px; background:rgba(192,120,18,.55); transform-origin:left; transform:scaleX(0); }
-.principle h3{
-  font-weight:400; font-size:clamp(42px,7.8vw,140px); line-height:1.02; letter-spacing:-.02em;
-  padding-bottom:.08em; will-change:opacity;
-}
-.principle p{ max-width:24em; font-size:clamp(15px,1.2vw,19px); line-height:1.8; color:rgba(255,255,255,.72); padding-bottom:1.4vw; will-change:opacity; }
-.principle.alt h3{ order:2; justify-self:end; text-align:right; }
-.principle.alt p{ order:1; }
-.principle h3,.closing-title{ color:var(--ochre); }
-
-/* v2: pausa e citação curta, sem ampliar a duração do scroll. */
-/* ---------- Pausa ---------- */
-#pause{ height:150vh; }
-#pause .stick{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 var(--pad); }
-#pause p{ font-size:clamp(26px,3.7vw,60px); line-height:1.24; max-width:15em; letter-spacing:-.004em; opacity:0; will-change:opacity; }
-#pause small{ display:block; margin-top:clamp(26px,5vh,56px); font-size:.72rem; letter-spacing:.7em; padding-left:.7em; color:var(--ochre-hi); opacity:0; }
-/* ---------- Estúdio ---------- */
-#studio{ padding:26vh var(--pad) 20vh; }
-#studio h2{ font-weight:400; font-size:clamp(30px,4.5vw,74px); line-height:1.16; letter-spacing:-.01em; max-width:15em; margin-bottom:clamp(80px,16vh,180px); }
-.rows{ border-bottom:1px solid rgba(255,255,255,.14); }
-.row{
-  display:grid; grid-template-columns:1fr 1.15fr; gap:6vw; align-items:baseline;
-  padding:clamp(34px,6vh,64px) 0; border-top:1px solid rgba(255,255,255,.14);
-}
-.row h3{ font-weight:400; font-size:clamp(21px,2.2vw,35px); letter-spacing:-.005em; line-height:1.25; transition:color .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
-.row p{ color:rgba(255,255,255,.72); max-width:30em; line-height:1.8; }
-.row:hover h3{ color:var(--ochre-hi); transform:translateX(10px); }
-
-/* v2: contato acessível, WhatsApp principal e placeholders centralizados no script. */
-/* ---------- Encerramento ---------- */
-#closing{ min-height:130vh; padding:24vh var(--pad) 0; display:flex; flex-direction:column; align-items:center; text-align:center; }
-#closing h2{ font-weight:400; font-size:clamp(34px,5.6vw,96px); line-height:1.08; letter-spacing:-.018em; max-width:12em; padding-bottom:.1em; }
-.invite{
-  display:inline-block; margin-top:clamp(48px,9vh,100px); padding:1.05em 1.5em;
-  background:#8c570c; color:#fff; font-size:.8rem; letter-spacing:.12em;
-  text-align:center; position:relative; transition:color .18s ease,background-color .18s ease;
-}
-.invite::after{ display:none; }
-@media (hover:hover) and (pointer:fine){
-  .invite:hover{ color:#fff; background:#6e4309; }
-}
-.contact{ margin-top:clamp(28px,5vh,54px); color:rgba(255,255,255,.72); font-size:.9rem; line-height:2; }
-.contact a{ color:inherit; }
-.whatsapp{
-  position:fixed; z-index:45; right:clamp(18px,3vw,36px); bottom:clamp(18px,3vw,36px);
-  display:grid; place-items:center; width:54px; height:54px; border:1px solid var(--white);
-  border-radius:50%; color:var(--white); background:rgba(0,0,0,.88); transition:color .25s ease,background .25s ease;
-}
-.whatsapp:hover{ color:var(--ink); background:var(--ochre); }
-.whatsapp svg{ width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
-.foot{
-  margin-top:auto; width:100%; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
-  padding:clamp(60px,14vh,140px) 0 clamp(48px,7vh,72px); font-size:.7rem; letter-spacing:.3em; color:rgba(255,255,255,.72);
-}
-.foot b{ font-weight:400; letter-spacing:.62em; color:var(--white); }
-
-.rv{ opacity:0; will-change:opacity; }
-
-@media (max-width:760px){
-  :root{ --lw:clamp(150px,40vw,180px); }
-  .principle{ grid-template-columns:1fr; gap:28px; min-height:72vh; align-content:center; }
-  .principle.alt h3{ order:0; justify-self:start; text-align:left; }
-  .principle.alt p{ order:0; }
-  .row{ grid-template-columns:1fr; gap:12px; }
-  .prog{ display:none; }
-  .nav .cta{ letter-spacing:.28em; }
-  .tagline{ letter-spacing:.28em; font-size:.58rem; }
-  .grain{ display:none; }
-}
-@media (max-width:380px){
-  .nav{ padding-inline:18px; font-size:.62rem; }
-  #hero .hero-cta{ padding:10px 12px; letter-spacing:.1em; }
-}
-@media (prefers-reduced-motion:reduce){
-  .grain{ display:none; animation:none; }
-  html{ scroll-behavior:auto; }
-  .nav a,.whatsapp,.invite,.invite::after{ transition:none; }
-}
-.static .w,.static .rv,.static .principle h3,.static .principle p,.static .rule,.static .mline,.static #pause p,.static #pause small{
-  opacity:1 !important; transform:none !important; filter:none !important;
-}
-
-/* v3: os planos chapados substituem o vídeo de fundo permanente. */
-.bg,.grain{ display:none; }
-.scene-video{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  transform:scale(1.08); filter:brightness(.92) contrast(1.06) saturate(1.04);
-}
-.plane{
-  position:absolute; z-index:0; top:-12vh; right:0; bottom:auto; left:0;
-  height:calc(100% + 24vh); pointer-events:none; will-change:transform;
-}
-.hero-stage{ position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:var(--plano-tinta); }
-.hero-video{ z-index:0; }
-.hero-signature{ z-index:2; }
-.cue{ z-index:2; }
-
-/* v3: manifesto em tinta com o reformer ao fundo e o trilho em primeiro plano. */
-#manifesto{ position:relative; height:220vh; background:var(--plano-tinta); color:var(--plano-branco); }
-#manifesto .stick{ position:sticky; isolation:isolate; }
-.manifesto-text{ position:relative; z-index:2; }
-.manifesto-ornament{ color:var(--plano-ochre); opacity:.3; }
-.manifesto-ornament svg,.closing-ornament svg{ position:absolute; width:min(112vw,1500px); height:auto; }
-.manifesto-ornament svg{ left:24%; top:4%; }
-.rail{
-  z-index:1; top:50%; right:-6vw; left:-6vw; width:auto; height:1px;
-  background:var(--plano-ochre); opacity:.78;
-}
-
-/* v3: cada princípio ocupa um plano cromático próprio. */
-#principles{ position:relative; padding:34vh var(--pad) 26vh; background:var(--plano-ochre); }
-.principles-heading{ display:none; }
-.principle{ isolation:isolate; overflow:hidden; background:var(--plano-ochre); }
-.principle .plane{ z-index:-1; }
-.principle > :not(.plane){ position:relative; z-index:1; }
-.principle h3,.principle p{ color:var(--plano-tinta); }
-.principle.breath .plane{ background:var(--plano-ochre); }
-.principle.breath h3,.principle.breath p{ color:var(--plano-tinta); }
-.principle.breath .rule{ background:rgba(0,0,0,.35); }
-.principle.consciousness .plane{ background:var(--plano-ochre); }
-.principle.concentration .plane{ background:var(--plano-ochre-fundo); }
-
-/* v3: pausa para leitura sobre o vídeo contínuo. */
-#pause{ position:relative; height:150vh; background:var(--plano-ochre-fundo); color:var(--plano-branco); }
-#pause .stick{ position:sticky; isolation:isolate; }
-#pauseText,#pauseSmall{ position:relative; z-index:1; color:var(--plano-branco); }
-#pauseText{ opacity:0; }
-#pauseSmall{ opacity:0; }
-
-/* v3: estúdio claro e fechamento escuro preservam o contraste da marca. */
-#studio{ position:relative; isolation:isolate; overflow:hidden; background:var(--plano-branco); color:var(--plano-tinta); }
-#studio .plane{ z-index:-1; background:var(--plano-branco); }
-#studio h2,#studio h3,#studio p{ color:var(--plano-tinta); }
-#studio .rows{ border-color:rgba(0,0,0,.28); }
-#studio .row{ border-color:rgba(0,0,0,.28); }
-#studio .row h3{ transition:color .4s ease; }
-#studio .row:hover h3{ color:var(--plano-ochre-fundo); transform:none; }
-#closing{ position:relative; isolation:isolate; overflow:hidden; background:var(--plano-tinta); color:var(--plano-branco); }
-#closing > :not(.plane){ position:relative; z-index:1; }
-#closing .plane{ z-index:-1; color:var(--plano-ochre); opacity:.3; }
-.closing-ornament svg{ right:-35%; bottom:-14%; }
-#closing .closing-title{ color:var(--plano-ochre); }
-#closing .foot{ color:var(--plano-ochre); }
-#closing .foot b{ color:var(--plano-ochre); }
-
-/* v3: navegação e ação fixa acompanham o contraste do plano ativo. */
-.nav{ z-index:40; }
-body[data-surface="video"] .nav{ color:var(--plano-ochre); }
-body[data-surface="ink"] .nav{ color:var(--plano-ochre); }
-body[data-surface="ochre"] .nav,
-body[data-surface="cream"] .nav{ color:var(--plano-tinta); }
-body[data-surface="deep-ochre"] .nav{ color:var(--plano-branco); }
-body[data-surface="ochre"] .nav a:hover,
-body[data-surface="cream"] .nav a:hover{ color:var(--plano-tinta); }
-body[data-surface="video"] .whatsapp,
-body[data-surface="ink"] .whatsapp,
-body[data-surface="deep-ochre"] .whatsapp{ color:var(--white); border-color:var(--white); background:rgba(0,0,0,.88); }
-body[data-surface="ochre"] .whatsapp,
-body[data-surface="cream"] .whatsapp{ color:var(--plano-tinta); border-color:var(--plano-tinta); background:rgba(255,255,255,.92); }
-body[data-surface="ochre"] .whatsapp:hover,
-body[data-surface="deep-ochre"] .whatsapp:hover,
-body[data-surface="cream"] .whatsapp:hover{ color:var(--plano-branco); background:var(--plano-tinta); }
-body[data-surface="ochre"] :focus-visible,
-body[data-surface="cream"] :focus-visible{ outline-color:var(--plano-tinta); }
-body[data-surface="deep-ochre"] :focus-visible{ outline-color:var(--plano-branco); }
-.rv{ will-change:opacity; }
-
-@media (max-width:760px){
-  /* v3: mobile limita o parallax a dois planos visíveis. */
-  .plane{ top:-4vh; height:calc(100% + 8vh); }
-  .manifesto-ornament svg{ left:2%; top:20%; width:150vw; }
-  .closing-ornament svg{ right:-75%; bottom:-4%; width:150vw; }
-}
-@media (prefers-reduced-motion:reduce){
-  /* v3: sem transições, parallax ou reprodução; os vídeos mostram o poster local. */
-  .scene-video{ transform:none; }
-  .cue::after{ transform:none; animation:none; }
-  .plane,.rail{ will-change:auto; }
-  .nav,.row h3,.row p,.invite,.invite::after,.whatsapp{
-    transition:none !important;
-  }
-}
-
-/* Planos por capítulo. A superfície existente permanece como plano lento. */
-#manifesto,#principles,#pause,#studio,#closing{ overflow:hidden; }
-.plane:not(.hero-plane){
-  top:-8vh; height:calc(100% + 16vh); min-height:40vh;
-}
-.plane:not(.hero-plane):not(.edge-plane):not(.manifesto-ornament):not(.closing-ornament):not(.about-ornament){
-  background-image:linear-gradient(135deg,rgba(192,120,18,.07),transparent 64%);
-}
-.plane.edge-plane{
-  z-index:0; border:1px solid rgba(255,255,255,.2); opacity:1;
-  background:linear-gradient(180deg,rgba(255,255,255,.2) 0 1px,transparent 1px calc(100% - 1px),rgba(255,255,255,.2) calc(100% - 1px));
-}
-.plane.motion-plane{ z-index:0; opacity:1; border:1px solid rgba(255,255,255,.2); background-image:linear-gradient(135deg,rgba(192,120,18,.07),transparent 64%); }
-.principle{ background:var(--plano-ochre); }
-.principle.breath{ background:var(--plano-ochre); }
-.principle.concentration{ background:var(--plano-ochre); }
-.principle .plane{ z-index:0; }
-.principle.breath .edge-plane{ border-color:rgba(0,0,0,.2); background:linear-gradient(180deg,rgba(0,0,0,.2) 0 1px,transparent 1px calc(100% - 1px),rgba(0,0,0,.2) calc(100% - 1px)); }
-.principle.consciousness .edge-plane,.principle.concentration .edge-plane{ background:linear-gradient(180deg,rgba(255,255,255,.2) 0 1px,transparent 1px calc(100% - 1px),rgba(255,255,255,.2) calc(100% - 1px)); }
-#studio .edge-plane{ z-index:0; }
-#studio .edge-plane{ border-color:rgba(140,87,12,.2); background:linear-gradient(180deg,rgba(140,87,12,.2) 0 1px,transparent 1px calc(100% - 1px),rgba(140,87,12,.2) calc(100% - 1px)); }
-#closing .edge-plane{ opacity:1; }
-#closing .motion-plane{ opacity:1; }
-#pause .motion-plane,#studio .motion-plane,#closing .motion-plane{ z-index:0; }
-.consciousness h3,.concentration h3,#closing .closing-title{ color:#000; }
-#studio h2,#studio .row h3{ color:#8c570c; }
-#studio .row p{ color:var(--plano-tinta); }
-.principle p,#pauseText,#pauseSmall,#closing .contact,#closing .foot{ color:inherit; opacity:1; }
-#closing .invite{ color:var(--plano-branco); }
-#closing .foot,#closing .foot b{ color:var(--plano-branco); }
-body[data-surface="video"] .nav,
-body[data-surface="ink"] .nav,
-body[data-surface="deep-ochre"] .nav{ color:var(--plano-branco); }
-body[data-surface="ochre"] .nav,
-body[data-surface="cream"] .nav{ color:var(--plano-tinta); }
-body[data-surface="ink"] .nav a:hover,
-body[data-surface="deep-ochre"] .nav a:hover{ color:#e6a550; }
-body[data-surface="video"] .nav a:hover,
-body[data-surface="ochre"] .nav a:hover,
-body[data-surface="cream"] .nav a:hover{ color:var(--plano-tinta); }
-body[data-surface="ink"] .whatsapp{ color:#fff; border-color:#fff; }
-body[data-surface="ochre"] .whatsapp{ color:#000; border-color:#000; }
-@media(max-width:760px){
-  .plane:not(.hero-plane){ top:-8vh; height:calc(100% + 16vh); min-height:40vh; }
-  .plane.edge-plane, .plane[data-rhythm="RAPIDO"]:not(.hero-plane){ display:none; }
-}
-@media(prefers-reduced-motion:reduce){
-  .plane:not(.hero-plane){ transform:none !important; will-change:auto; }
-  .plane.edge-plane{ display:none; }
-}
-
-/* O vídeo original fica fixo atrás das duas seções finais de conteúdo. */
-.hero-video{
-  position:fixed; inset:0; z-index:0; width:100%; height:100%; object-fit:cover;
-  opacity:0; transform:none; filter:none; transition:opacity .55s ease;
-}
-body[data-surface="video"] .hero-video{ opacity:1; }
-.video-shade{
-  position:fixed; z-index:1; inset:0; pointer-events:none; background:rgba(0,0,0,.58);
-}
-#hero,#manifesto,#principles,#pause{ position:relative; isolation:isolate; }
-#hero{ background:var(--ink); }
-.hero-stage{ position:sticky; isolation:isolate; background:var(--ink); }
-.hero-stage > .hero-panel{ top:auto; bottom:auto; left:auto; right:auto; height:auto; }
-.hero-stage > .hero-panel.hero-panel--deep{
-  top:12%; left:-8%; width:44%; height:30%; background:var(--plano-ochre-fundo);
-}
-.hero-stage > .hero-panel.hero-panel--ochre{
-  right:-7%; bottom:8%; width:34%; height:15%; background:var(--ochre);
-}
-#hero .hero-signature{ opacity:1; }
-.logo path,.logo rect{ fill:var(--plano-branco); }
-.tagline{ color:var(--plano-branco); }
-
-#manifesto{ background:var(--ink); color:var(--plano-branco); }
-#manifesto .manifesto-ornament{ z-index:0; color:var(--ochre); opacity:.24; }
-#manifesto .manifesto-text{ color:var(--plano-branco); }
-
-#principles{ background:var(--plano-ochre); }
-.principle,.principle.breath,.principle.consciousness,.principle.concentration{
-  isolation:isolate; background:var(--plano-ochre); color:var(--plano-tinta);
-}
-.principle > :not(.plane){ position:relative; z-index:2; }
-.principle h3,.principle.breath h3,.principle p,.principle.breath p{
-  color:var(--plano-tinta);
-}
-.principle .motion-plane{
-  top:5%; right:auto; bottom:auto; left:-12%; width:53%; height:38%;
-  background:var(--plano-ochre-fundo);
-}
-.principle .medium-plane,.principle .plane:not(.motion-plane):not(.medium-plane):not(.edge-plane){
-  top:auto; right:-9%; bottom:0; left:auto; width:43%; height:35%;
-  background:#241708;
-}
-#principles .principle .motion-plane{ background:var(--plano-ochre-fundo); }
-#principles .principle .medium-plane{ background:#241708; }
-#principles .principle .plane:not(.motion-plane):not(.medium-plane):not(.edge-plane){ background:#321f08; }
-.principle .edge-plane{
-  top:0; right:6%; bottom:auto; left:auto; width:1px; height:100%;
-  background:var(--ochre); opacity:.75;
-}
-#principles .principle .edge-plane{
-  display:block; width:clamp(4px,.75vw,10px); border:0; background:var(--ochre);
-}
-#manifesto .rail{ display:block; }
-
-#pause{ background:var(--plano-ochre-fundo); color:var(--plano-branco); }
-#pause .pause-plane{
-  top:12%; right:auto; bottom:auto; left:-12%; width:54%; height:42%;
-  background:#241708;
-}
-#pause .pause-plane--slow{
-  top:auto; right:-8%; bottom:0; left:auto; width:45%; height:32%;
-  background:#57380d;
-}
-#pause .stick{ position:sticky; z-index:2; isolation:isolate; }
-#pauseText,#pauseSmall{ color:var(--plano-branco); }
-
-#studio{
-  background:transparent; color:var(--plano-branco); isolation:isolate;
-}
-#studio .plane,#closing .plane{ display:none; }
-#studio .rows,#studio .row{ border-color:rgba(255,255,255,.28); }
-#studio h2,#studio h3,#studio p,#studio .row p{ color:var(--plano-branco); }
-#studio .row h3,#studio .row:hover h3{ color:var(--plano-branco); }
-.hero-signature::before{ display:none; }
-.cue::after{ background:var(--plano-branco); }
-#hero .hero-signature{ pointer-events:none; }
-#hero .hero-cta{
-  display:inline-block; pointer-events:auto; margin-top:clamp(26px,4vh,42px);
-  padding:12px 18px; border:1px solid #8c570c; background:#8c570c; color:#fff;
-  font-size:.7rem; line-height:1.4; letter-spacing:.14em; text-align:center;
-  text-transform:uppercase; transition:none;
-}
-#hero .hero-cta:hover{ background:#8c570c; border-color:#8c570c; color:#fff; }
-#principles{ background:var(--plano-ochre); }
-#principles .principles-heading{ display:none; }
-#principles .principle,
-#principles .principle.breath,
-#principles .principle.consciousness,
-#principles .principle.concentration{ background:var(--plano-ochre); backdrop-filter:none; }
-.principle h3,.principle.breath h3{ font-weight:700; }
-#principles .principle .rule{ display:none; }
-#principles .principle h3,
-#principles .principle.breath h3{
-  font-size:clamp(8px,.65vw,10px);
-  line-height:1.3;
-  letter-spacing:.24em;
-  text-transform:uppercase;
-}
-#manifesto,#principles,.principle{ overflow:visible; }
-#manifesto .stick{ overflow:visible; }
-#closing{ position:relative; z-index:2; background:var(--ink); color:var(--plano-branco); }
-body[data-surface="video"] .nav{ color:var(--plano-branco); }
-body[data-surface="video"] .nav a:hover{ color:var(--plano-branco); }
-body[data-surface="video"] .whatsapp{ color:var(--plano-branco); border-color:var(--plano-branco); }
-body[data-surface="dark"] .nav,
-body[data-surface="dark"] .whatsapp{ color:var(--plano-branco); border-color:var(--plano-branco); }
-@media (max-width:760px){
-  .hero-stage > .hero-panel.hero-panel--deep{ width:57%; height:24%; }
-  .hero-stage > .hero-panel.hero-panel--ochre{ width:44%; }
-  .principle .motion-plane{ width:68%; }
-  .principle .medium-plane,.principle .plane:not(.motion-plane):not(.medium-plane):not(.edge-plane){ width:55%; }
-  #pause .pause-plane{ width:68%; }
-  #pause .pause-plane--slow{ width:58%; }
-}
-
-/* Identidade Legacy: luz, dourado e movimento como fio condutor. */
-:root{
-  --ink:#211d18;
-  --ochre:#c07812;
-  --plano-tinta:var(--ink);
-  --plano-ochre:var(--ochre);
-  --plano-branco:#ffffff;
-  --plano-cream:#fbf8f2;
-}
-html,body{ background:#fff; color:var(--ink); }
-::selection{ background:var(--ochre); color:#fff; }
-
-.video-shade{ background:rgba(24,19,14,.48); }
-#hero,.hero-stage{ background:transparent; }
-.hero-stage > .hero-panel.hero-panel--deep{
-  background:rgba(192,120,18,.2);
-  border:1px solid rgba(255,255,255,.24);
-}
-.hero-stage > .hero-panel.hero-panel--ochre{ background:rgba(192,120,18,.42); }
-.hero-signature::before{
-  display:block;
-  inset:clamp(-28px,-3vw,-18px) clamp(-38px,-4vw,-24px);
-  border:1px solid rgba(255,255,255,.28);
-  background:rgba(24,19,14,.2);
-}
-.logo path,.logo rect{ fill:var(--ochre); }
-.tagline{ color:#fff; }
-
-#manifesto .manifesto-ornament{ color:var(--ochre); }
-#manifesto .rail{ background:var(--ochre); opacity:.62; }
-#manifesto .mline{ background:var(--ochre); }
-
-#principles{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  column-gap:clamp(24px,4vw,64px);
-  row-gap:clamp(28px,5vh,52px);
-  padding:clamp(72px,10vh,112px) var(--pad);
-  background:#fff;
-  color:var(--ink);
-}
-#principles .principles-heading{
-  position:relative;
-  grid-column:1/-1;
-  width:auto;
-  height:auto;
-  margin:0;
-  overflow:visible;
-  clip:auto;
-  white-space:normal;
-  font-size:clamp(30px,4vw,58px);
-  line-height:1.08;
-  font-weight:400;
-  color:var(--ink);
-}
-#principles .principle,
-#principles .principle.breath,
-#principles .principle.consciousness,
-#principles .principle.concentration{
-  min-height:0;
-  padding:clamp(20px,3vh,32px) 0 0;
-  display:flex;
-  flex-direction:column;
-  align-content:initial;
-  align-items:flex-start;
-  gap:clamp(16px,2.4vh,24px);
-  background:transparent;
-  color:var(--ink);
-  border-top:0;
-}
-#principles .principle > .plane{ display:none; }
-#principles .principle .rule{
-  position:absolute;
-  top:0;
-  right:0;
-  left:0;
-  width:100%;
-  margin:0;
-  background:var(--ochre);
-}
-#principles .principle h3,
-#principles .principle.breath h3{
-  padding:0;
-  color:var(--ochre);
-  font-size:clamp(30px,3vw,46px);
-  line-height:1.05;
-}
-#principles .principle p{
-  max-width:32ch;
-  padding:0;
-  color:#38322c;
-  font-size:clamp(15px,1.1vw,17px);
-  line-height:1.7;
-}
-#principles .principle.alt h3,
-#principles .principle.alt p{
-  order:initial;
-  justify-self:auto;
-  text-align:left;
-}
-
-#pause{
-  height:96vh;
-  background:#fff;
-  color:var(--ink);
-}
-#pause .pause-plane{ display:none; }
-#pauseText{ color:var(--ink); }
-#pauseSmall{ color:#8c570c; }
-
-#studio{ padding:14vh var(--pad) 12vh; }
-#studio h2{
-  max-width:14em;
-  margin-bottom:clamp(44px,8vh,84px);
-  color:#fff;
-}
-#studio .rows,#studio .row{ border-color:rgba(255,255,255,.38); }
-#studio .row h3{ color:#fff; }
-#studio .row p{ color:rgba(255,255,255,.9); }
-
-#closing{
-  min-height:100vh;
-  padding-top:clamp(96px,16vh,160px);
-  background:#fff;
-  color:var(--ink);
-  transition:background-color .6s ease,color .6s ease;
-}
-#closing .closing-title,
-#closing .contact,
-#closing .foot,
-#closing .foot b{ transition:color .6s ease; }
-#closing .closing-ornament{
-  display:block;
-  color:var(--ochre);
-  opacity:.3;
-}
-#closing .closing-ornament svg{
-  right:-12%;
-  bottom:0;
-  width:min(88vw,1120px);
-}
-#closing .closing-title{ color:var(--ink); }
-#closing .invite{ color:#fff; background:#8c570c; border:1px solid #8c570c; }
-#closing .contact{ color:#51483e; }
-#closing .foot{ color:#51483e; }
-#closing .foot b{ color:var(--ink); }
-
-html,body,main,#pause,#studio,#about,#closing{
-  transition:background-color .6s ease,color .6s ease;
-}
-html[data-surface="dark"],
-body[data-surface="dark"],
-body[data-surface="dark"] main{ background:#000; color:var(--white); }
-
-body[data-surface="dark"] #about{
-  background:#000;
-  color:var(--white);
-}
-body[data-surface="dark"] #pause,
-body[data-surface="dark"] #studio{
-  background:#000;
-  color:var(--white);
-}
-body[data-surface="dark"] #pauseText{ color:var(--white); }
-body[data-surface="dark"] #about h2{ color:var(--ochre); }
-body[data-surface="dark"] #about .about-copy p,
-body[data-surface="dark"] #about .about-portrait figcaption,
-body[data-surface="dark"] #about .about-portrait figcaption strong{ color:var(--white); }
-body[data-surface="dark"] #about .about-photo-placeholder{
-  border-color:rgba(255,255,255,.24);
-  background:#17130f;
-  color:var(--ochre);
-}
-
-body[data-surface="dark"] #closing{
-  background:#000;
-  color:var(--white);
-}
-body[data-surface="dark"] #closing .closing-title,
-body[data-surface="dark"] #closing .contact,
-body[data-surface="dark"] #closing .foot,
-body[data-surface="dark"] #closing .foot b{ color:var(--white); }
-@media (hover:hover) and (pointer:fine){
-  #closing .invite:hover{ color:#fff; background:#6e4309; border-color:#6e4309; }
-}
-#closing .invite:focus-visible{ outline:2px solid #000; outline-offset:4px; }
-body[data-surface="dark"] #closing .invite:focus-visible{ outline-color:#fff; }
-
-body[data-surface="light"] .nav{ color:var(--ink); }
-body[data-surface="dark"] .nav{ color:var(--white); }
-body[data-surface="light"] .nav a:hover{ color:#8c570c; }
-body[data-surface="dark"] .nav a:hover{ color:var(--ochre); }
-body[data-surface="light"] .whatsapp{
-  color:var(--ink);
-  border-color:var(--ink);
-  background:rgba(255,255,255,.94);
-}
-body[data-surface="dark"] .whatsapp{
-  color:var(--white);
-  border-color:var(--white);
-  background:rgba(0,0,0,.94);
-}
-body[data-surface="light"] .whatsapp:hover{
-  color:#fff;
-  background:var(--ochre);
-}
-body[data-surface="dark"] .whatsapp:hover{
-  color:var(--ink);
-  background:var(--ochre);
-}
-
-/* A abertura usa somente o vídeo, a marca branca e a indicação de rolagem. */
-body[data-surface="hero"] .hero-video,
-body[data-surface="video"] .hero-video{ opacity:1; }
-body[data-surface="hero"] .video-shade{ opacity:0; }
-body[data-surface="hero"] .nav{ color:#fff; }
-#hero .hero-stage > .hero-panel{ display:none; }
-#hero .hero-signature{
-  opacity:0;
-  animation:legacy-logo-reveal 1.15s cubic-bezier(.23,1,.32,1) .15s forwards;
-}
-#hero .hero-signature::before{ display:none; }
-#hero .logo path,#hero .logo rect{ fill:#fff; }
-#hero .tagline{ display:none; }
-#hero .cue{
-  opacity:.72;
-  background:rgba(255,255,255,.52);
-}
-#hero .cue::after{
-  background:#fff;
-  animation:cue 2.6s cubic-bezier(.6,0,.2,1) .55s infinite;
-}
-@keyframes legacy-logo-reveal{
-  from{ opacity:0; transform:translate(-50%,-46%) scale(.96); }
-  to{ opacity:1; transform:translate(-50%,-50%) scale(1); }
-}
-@keyframes cue{
-  0%{ transform:translate3d(0,-100%,0); }
-  60%,100%{ transform:translate3d(0,100%,0); }
-}
-
-/* Manifesto escuro: a leitura se revela ao entrar na tela. */
-#manifesto{
-height:100vh;
-background:#211d18;
-color:#fff;
-}
-#manifesto .manifesto-text{ color:#fff; }
-#manifesto .manifesto-ornament{ opacity:.2; }
-.statement{
-  max-width:20em;
-  font-size:clamp(25px,3.3vw,54px);
-  line-height:1.28;
-}
-.statement .w{ opacity:.22; }
-#manifesto .statement .w{
-  animation:none;
-}
-#manifesto .statement.is-revealed .w{
-  animation:manifesto-word-reveal .65s cubic-bezier(.16,1,.3,1) calc(var(--word-index) * 28ms) both;
-}
-#manifesto .mline{
-  transition:transform .9s cubic-bezier(.16,1,.3,1);
-}
-#manifesto .stick.is-revealed .mline{ transform:scaleX(1); }
-#manifesto{ height:190svh; }
-#manifesto .statement .w{ animation:none !important; transition:opacity .12s linear; }
-@media(max-width:760px){ #manifesto{ height:130svh; } }
-#manifesto .manifesto-ornament path{
-  transition:stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1) calc(var(--path-index) * 24ms);
-}
-@keyframes manifesto-word-reveal{
-  from{ opacity:.22; }
-  to{ opacity:1; }
-}
-@media(prefers-reduced-motion:reduce){
-  #manifesto .statement .w{ opacity:1; animation:none; }
-  #manifesto .mline,#manifesto .manifesto-ornament path{ transition:none; }
-}
-
-body[data-surface="hero"] .nav{ color:#fff; }
-@media(prefers-reduced-motion:reduce){
-  #hero .hero-signature{
-    opacity:1;
-    animation:none;
-    transform:translate(-50%,-50%);
-  }
-  #hero .cue::after{
-    transform:translate3d(0,0,0);
-    animation:none;
-  }
-}
-
-@media(max-width:760px){
-  #principles{
-    grid-template-columns:1fr;
-    row-gap:clamp(28px,5vh,42px);
-    padding-block:52px;
-  }
-  #principles .principles-heading{ margin-bottom:0; }
-  #principles .principle{ gap:14px; }
-  #principles .principle p{ max-width:38ch; }
-  #principles .principle .rule{ display:none; }
-  #principles .principle,
-  #principles .principle.alt{ align-items:flex-start; text-align:left; }
-  #principles .principle:nth-of-type(even),
-  #principles .principle:nth-of-type(even) h3,
-  #principles .principle:nth-of-type(even) p{ align-items:flex-end; text-align:right; }
-  #pause{ height:88vh; }
-  #studio{ padding-block:10vh; }
-  #closing{ min-height:92vh; }
-  #closing .closing-ornament svg{
-    right:-34%;
-    bottom:clamp(100px,20vh,170px);
-    width:118vw;
-  }
-}
-
-/* V5: shorten the intermediate chapters while preserving the opening and closing. */
-#manifesto{ height:82vh; }
-#principles{
-  padding-block:clamp(48px,6vh,68px);
-  row-gap:clamp(20px,3vh,32px);
-}
-#principles .principle{
-  padding-top:clamp(14px,2vh,20px);
-  gap:clamp(10px,1.8vh,16px);
-}
-#pause{ height:74vh; }
-#studio{ padding-block:9vh 8vh; }
-#studio h2{ margin-bottom:clamp(28px,4vh,44px); }
-#studio .row{ padding-block:clamp(20px,3.2vh,34px); }
-@media(max-width:760px){
-  #manifesto{ height:80svh; }
-  #principles{ padding-block:40px; row-gap:20px; }
-  #principles .principle{
-    padding-top:14px;
-    gap:12px;
-  }
-  #pause{ height:70svh; }
-  #studio{ padding-block:8vh; }
-  #studio h2{ margin-bottom:32px; }
-  #studio .row{ padding-block:22px; }
-}
-
-  /* A fotografia substitui o vídeo nesta seção e mantém os tópicos em primeiro plano. */
-  #studio{
-    min-height:100svh;
-    padding:clamp(84px,10vh,120px) var(--pad) clamp(56px,8vh,92px);
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-    background:#211d18;
-  }
-  #studio .studio-visual{
-    position:absolute;
-    z-index:0;
-    inset:0;
-    overflow:hidden;
-    pointer-events:none;
-  }
-  #studio .studio-visual img{
-    position:absolute;
-    top:calc(var(--bg-bleed) * -1);
-    display:block;
-    width:100%;
-    height:calc(100% + var(--bg-bleed) * 2);
-    object-fit:cover;
-    object-position:center 54%;
-    transform:translate3d(0,var(--bg-shift,0px),0);
-    will-change:transform;
-  }
-  #studio .studio-visual::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(90deg,rgba(24,19,14,.58),rgba(24,19,14,.32) 58%,rgba(24,19,14,.16)),
-      linear-gradient(0deg,rgba(24,19,14,.22),transparent 48%,rgba(24,19,14,.12));
-  }
-  #studio > :not(.studio-visual){ position:relative; z-index:1; }
-  #studio h2{
-    max-width:11em;
-    margin-bottom:clamp(32px,5vh,54px);
-    font-size:clamp(24px,2.5vw,36px);
-    line-height:1.2;
-    color:#fff;
-  }
-  #studio .rows{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    column-gap:clamp(28px,6vw,88px);
-    max-width:1100px;
-    border-bottom:1px solid rgba(255,255,255,.38);
-  }
-  #studio .row{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:12px;
-    padding:clamp(20px,3.2vh,34px) 0;
-    border-color:rgba(255,255,255,.38);
-  }
-  #studio .row h3,#studio .row p{ color:#fff; }
-  #studio .row h3{ font-size:clamp(20px,2vw,30px); }
-  #studio .row p{ max-width:32em; color:rgba(255,255,255,.9); }
-  @media(max-width:760px){
-    #studio{
-      min-height:100svh;
-      padding-block:clamp(76px,9vh,100px) clamp(48px,7vh,72px);
-    }
-    #studio .studio-visual img{ object-position:54% center; }
-    #studio .studio-visual::after{
-      background:linear-gradient(90deg,rgba(24,19,14,.46),rgba(24,19,14,.28)),
-        linear-gradient(0deg,rgba(24,19,14,.38),rgba(24,19,14,.12) 70%);
-    }
-    #studio .rows{ grid-template-columns:1fr; }
-    #studio .row{ padding-block:20px; }
-  }
-    #manifesto{
-      height:100svh;
-      background:#000;
-      color:#fff;
-    }
-    #manifesto .stick{
-      align-items:center;
-      text-align:center;
-    }
-    #manifesto .mline{
-      align-self:center;
-      transform-origin:center;
-    }
-    #manifesto .rail{
-      display:none;
-    }
-    #manifesto .statement{
-      width:min(100%,56ch);
-      max-width:56ch;
-      font-size:clamp(18px,2vw,28px);
-      line-height:1.55;
-      letter-spacing:0;
-      text-align:center;
-    }
-    #manifesto .statement-emphasis{
-      color:#e6a550;
-      font-weight:700;
-    }
-    #pause{ height:100svh; }
-    #pause .stick{
-      align-items:center;
-      justify-content:center;
-    }
-    @media(max-width:760px){
-      #manifesto{ height:100svh; }
-      #manifesto .statement{
-        max-width:34ch;
-        font-size:clamp(17px,4.4vw,22px);
-      }
-      #pause{ height:100svh; }
-    }
-
-  /* V6: tópicos leves nas áreas livres da fotografia. */
-  #studio{
-    min-height:100svh;
-    padding:clamp(112px,17vh,168px) var(--pad);
-    justify-content:flex-start;
-  }
-  #studio .studio-visual::after{
-    background:linear-gradient(180deg,rgba(24,19,14,.2),rgba(24,19,14,.08) 58%,rgba(24,19,14,.24));
-  }
-  #studio h2{
-    align-self:center;
-    width:min(80%,18em);
-    max-width:18em;
-    margin:0;
-    font-size:clamp(23px,2.3vw,34px);
-    line-height:1.2;
-    text-align:center;
-    text-wrap:balance;
-  }
-  #studio .rows{
-    position:absolute;
-    inset:0;
-    display:block;
-    width:100%;
-    max-width:none;
-    border:0;
-    pointer-events:none;
-  }
-  #studio .row{
-    position:absolute;
-    display:flex;
-    width:clamp(220px,22vw,320px);
-    gap:7px;
-    padding:0;
-    border:0;
-    pointer-events:auto;
-  }
-  #studio .row:nth-child(1){ top:34%; left:7%; }
-  #studio .row:nth-child(2){ top:43%; right:7%; }
-  #studio .row:nth-child(3){ bottom:10%; left:11%; }
-  #studio .row:nth-child(4){ right:9%; bottom:13%; }
-  #studio .row h3{
-    color:rgba(255,255,255,.92);
-    font-size:clamp(16px,1.35vw,20px);
-    line-height:1.3;
-    transition:color .25s ease;
-  }
-  #studio .row p{
-    max-width:29ch;
-    color:rgba(255,255,255,.78);
-    font-size:clamp(12px,.9vw,14px);
-    line-height:1.55;
-    transition:color .25s ease;
-  }
-  #studio .row:hover h3,
-  #studio .row:hover p{
-    color:var(--ochre);
-  }
-  @media(max-width:1020px) and (min-width:761px){
-    #studio .row{ width:clamp(200px,27vw,260px); }
-    #studio .row:nth-child(1){ left:5%; }
-    #studio .row:nth-child(2){ right:5%; }
-    #studio .row:nth-child(3){ left:7%; }
-    #studio .row:nth-child(4){ right:6%; }
-  }
-  @media(max-width:760px){
-    :root{
-      --bg-speed:.93;
-      --bg-bleed:8vh;
-    }
-    #studio{
-      min-height:0;
-      padding:24px clamp(22px,7vw,36px) 52px;
-    }
-    #studio .studio-visual{
-      height:clamp(320px,54svh,460px);
-    }
-    #studio .studio-visual img{ object-position:center 52%; }
-    #studio h2{
-      align-self:flex-start;
-      width:min(76%,280px);
-      max-width:15ch;
-      min-height:clamp(320px,54svh,460px);
-      padding-top:36px;
-      font-size:clamp(22px,6vw,28px);
-      text-align:left;
-    }
-    #studio .rows{
-      position:relative;
-      inset:auto;
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:26px 18px;
-      margin-top:2px;
-      pointer-events:auto;
-    }
-    #studio .row{
-      position:relative;
-      inset:auto;
-      width:auto;
-      gap:8px;
-      padding-top:14px;
-      border-top:1px solid rgba(255,255,255,.42);
-    }
-    #studio .row:nth-child(1),
-    #studio .row:nth-child(2),
-    #studio .row:nth-child(3),
-    #studio .row:nth-child(4){
-      top:auto;
-      right:auto;
-      bottom:auto;
-      left:auto;
-    }
-    #studio .row h3{ font-size:clamp(15px,4.2vw,18px); }
-    #studio .row p{ font-size:12px; }
-  }
-  @media(max-width:380px){
-    #studio .rows{ grid-template-columns:1fr; gap:20px; }
-  }
-  @media(prefers-reduced-motion:reduce){
-    #studio .studio-visual img{ transform:none; }
-    .text-parallax{ translate:none !important; }
-  }
-  .text-parallax{ translate:0 var(--text-shift,0px); }
-  #principles{
-    display:grid !important;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:4vw;
-    padding:82px clamp(28px,9vw,135px) 42px !important;
-    min-height:300px;
-    background:#fff !important;
-    color:#292522 !important;
-  }
-  #principles::after{
-    content:"";
-    position:absolute;
-    z-index:3;
-    right:0;
-    bottom:0;
-    left:0;
-    height:clamp(28px,6vh,60px);
-    pointer-events:none;
-    background:linear-gradient(to bottom,transparent,#fff);
-  }
-  #principles .principles-heading{ display:none !important; }
-  #principles .principle,
-  #principles .principle.breath,
-  #principles .principle.consciousness,
-  #principles .principle.concentration{
-    display:flex;
-    position:relative;
-    flex-direction:column;
-    gap:0;
-    min-height:0;
-    padding-top:22px;
-    overflow:visible !important;
-    background:#fff !important;
-    color:#292522 !important;
-  }
-  #principles .principle .plane{ display:none !important; }
-  #principles .principle .rule{ background:rgba(192,120,18,.55) !important; }
-  #principles .principle h3,
-  #principles .principle.breath h3{
-    color:#c07812 !important;
-    font-size:clamp(30px,3vw,46px) !important;
-    line-height:1.1;
-    letter-spacing:-.02em;
-    text-transform:none;
-    font-weight:400 !important;
-  }
-  #principles .principle p{ color:#37312d !important; font-size:clamp(15px,1.2vw,17px); line-height:1.6; }
-  #manifesto{ height:220svh !important; }
-  @media(max-width:760px){
-    #principles{ grid-template-columns:1fr; padding-top:56px !important; }
-    #manifesto{ height:200svh !important; }
-  }
-  #manifesto,#principles,.principle{ overflow:visible !important; }
-  #manifesto{ overflow-x:clip !important; }
-  #manifesto .stick{ overflow:visible !important; }
-  #manifesto .text-parallax,#principles .text-parallax{ translate:none !important; }
-  #about{
-    position:relative;
-    z-index:2;
-    padding:clamp(72px,10vh,128px) var(--pad) 24px;
-    background:#fff;
-    color:#292522;
-    isolation:isolate;
-    overflow:hidden;
-  }
-  #about .about-ornament{
-    z-index:0;
-    top:0;
-    right:-12vw;
-    left:auto;
-    width:min(56vw,680px);
-    height:100%;
-    min-height:0;
-    color:#8c570c;
-    opacity:.12;
-  }
-  #about .about-ornament svg{
-    position:absolute;
-    top:-4%;
-    right:0;
-    width:100%;
-    height:auto;
-  }
-  #about .about-layout{
-    position:relative;
-    z-index:1;
-    display:grid;
-    grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);
-    align-items:center;
-    gap:clamp(48px,8vw,112px);
-    max-width:1120px;
-    margin-inline:auto;
-  }
-  #about .about-copy{ max-width:72ch; }
-  #about h2{
-    margin-bottom:clamp(28px,5vh,48px);
-    color:#8c570c;
-    font-size:clamp(34px,5vw,64px);
-    font-weight:400;
-    line-height:1.1;
-  }
-  #about .about-copy p{
-    margin-top:clamp(18px,2.4vh,24px);
-    color:#37312d;
-    line-height:1.75;
-  }
-  #about .about-copy p:first-of-type{ margin-top:0; }
-  #about .about-portrait{
-    width:min(100%,300px);
-    margin:0;
-  }
-  #about .about-photo-placeholder{
-    display:grid;
-    place-items:center;
-    aspect-ratio:4/5;
-    padding:24px;
-    border:1px solid rgba(140,87,12,.24);
-    background:var(--plano-cream);
-    color:#8c570c;
-    text-align:center;
-    font-size:.8rem;
-    letter-spacing:.12em;
-  }
-  #about .about-portrait figcaption{
-    display:grid;
-    gap:4px;
-    margin-top:14px;
-    color:#51483e;
-    font-size:.9rem;
-    line-height:1.5;
-  }
-  #about .about-portrait figcaption strong{ color:#211d18; font-size:1rem; }
-  @media(max-width:760px){
-    #about{ padding:72px clamp(22px,7vw,36px) 20px; }
-    #about h2{ font-size:clamp(34px,10vw,48px); }
-    #about .about-ornament{ right:-12%; width:min(80vw,320px); opacity:.06; }
-    #about .about-ornament svg{ top:8%; }
-    #about .about-layout{ grid-template-columns:1fr; gap:36px; }
-    #about .about-copy{ max-width:none; }
-    #about .about-portrait{ width:min(100%,280px); justify-self:center; }
-  }
-  #pauseText,#pauseSmall,
-  #about h2,#about .about-copy p,
-  #about .about-portrait figcaption,
-  #about .about-portrait figcaption strong{ transition:color .6s ease; }
-  #about .about-photo-placeholder{
-    transition:background-color .6s ease,border-color .6s ease,color .6s ease;
-  }
-
-  /* V7: correções de usabilidade, toque e mobile. */
-  #hero{ height:100vh; height:100svh; }
-  /* Transição de "color" em contêineres grandes é herdada por todo o texto e
-     força recálculo de estilo da página inteira a cada quadro: anima só o fundo. */
-  html,body,main,#pause,#studio,#about,#closing{ transition:background-color .6s ease; }
-  /* As letras do manifesto já são suavizadas pelo JS; a transição CSS por letra só dobrava o trabalho. */
-  #manifesto .statement .w{ transition:none !important; }
-  a,button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-
-  /* Menu com fundo próprio: não se sobrepõe ao texto e mantém contraste em qualquer seção. */
-  .nav{
-    padding:max(clamp(14px,2vw,28px),env(safe-area-inset-top)) max(clamp(20px,3.4vw,56px),env(safe-area-inset-right)) clamp(14px,2vw,28px) max(clamp(20px,3.4vw,56px),env(safe-area-inset-left));
-    transition:opacity .4s ease,visibility .4s ease,color .4s ease;
-  }
-  .nav::before{
-    content:""; position:absolute; inset:0; z-index:-1; opacity:0;
-    background:rgba(0,0,0,.82);
-    -webkit-backdrop-filter:saturate(1.2) blur(12px); backdrop-filter:saturate(1.2) blur(12px);
-    transition:opacity .4s ease,background-color .4s ease;
-  }
-  body[data-surface="ink"] .nav::before,
-  body[data-surface="dark"] .nav::before{ opacity:1; background:rgba(0,0,0,.82); }
-  body[data-surface="light"] .nav::before{ opacity:1; background:rgba(255,255,255,.88); }
-  .nav a{ display:inline-flex; align-items:center; min-height:44px; padding-inline:4px; margin-inline:-4px; }
-  #contato{ scroll-margin-block:35vh; }
-
-  /* Botão flutuante respeita a área segura do iPhone e some perto do botão final. */
-  .whatsapp{
-    right:max(clamp(16px,3vw,36px),env(safe-area-inset-right));
-    bottom:max(clamp(16px,3vw,36px),calc(env(safe-area-inset-bottom) + 12px));
-    transition:color .25s ease,background .25s ease,border-color .25s ease,opacity .3s ease,visibility .3s ease,transform .2s ease;
-  }
-  .whatsapp.is-visible.near-cta{ visibility:hidden; opacity:0; pointer-events:none; }
-  .whatsapp:active,.invite:active,#hero .hero-cta:active{ transform:scale(.97); }
-  #hero .hero-cta,.invite{ transition:transform .15s ease,background-color .18s ease; }
-
-  /* Links de contato com área de toque confortável. */
-  .contact a{ display:inline-block; padding-block:6px; }
-
-  /* Sem "hover grudado" em telas de toque. */
-  @media (hover:none){
-    #studio .row:hover h3{ color:rgba(255,255,255,.92); }
-    #studio .row:hover p{ color:rgba(255,255,255,.78); }
-    body[data-surface] .nav a:hover{ color:inherit; }
-    body[data-surface="light"] .whatsapp:hover{ color:var(--ink); background:rgba(255,255,255,.94); }
-    body[data-surface="dark"] .whatsapp:hover,
-    body[data-surface="ink"] .whatsapp:hover,
-    body[data-surface="hero"] .whatsapp:hover{ color:var(--white); background:rgba(0,0,0,.94); }
-  }
-
-  @media (max-width:760px){
-    .nav{ font-size:.66rem; letter-spacing:.5em; }
-    #hero .hero-cta{ padding:14px 20px; }
-    .invite{ width:min(100%,340px); padding:1.15em 1.2em; font-size:.78rem; }
-    .contact{ font-size:1rem; }
-
-    /* Rodapé empilhado e centralizado em vez de quebrar em duas linhas desalinhadas. */
-    #closing .foot{
-      flex-direction:column; justify-content:center; gap:10px; text-align:center;
-      padding-bottom:max(clamp(48px,7vh,72px),calc(env(safe-area-inset-bottom) + 88px));
-    }
-
-    /* Tópicos do estúdio: texto maior para leitura no celular. */
-    #studio .row p{ font-size:13.5px; line-height:1.6; }
-  }
-  /* Manifesto no celular: leitura alinhada à esquerda, desenho abaixo do texto, rolagem mais curta. */
-  @media (max-width:760px){
-    html body #manifesto{ height:160svh !important; }
-    #manifesto .stick{
-      align-items:flex-start; justify-content:center; text-align:left;
-      padding:0 clamp(24px,7vw,36px) 18svh;
-    }
-    #manifesto .mline{
-      align-self:flex-start; transform-origin:left;
-      width:56px; margin-bottom:28px;
-    }
-    #manifesto .statement{
-      width:100%; max-width:24ch;
-      font-size:clamp(22px,6.2vw,28px); line-height:1.4; letter-spacing:-.005em;
-      text-align:left; text-wrap:pretty;
-    }
-    #manifesto .statement-emphasis{ display:inline; }
-    #manifesto .manifesto-ornament{ opacity:.22; }
-    #manifesto .manifesto-ornament svg{
-      top:auto; left:-8vw; bottom:calc(8vh - 4svh); width:118vw;
-    }
-  }
-  /* V8: rolagem sem tremidas.
-     - sem desfoque atrás do menu (backdrop-filter recalcula a cada quadro no iPhone);
-     - vídeo/película fixos saem da composição fora da abertura;
-     - sem will-change em textos (cada um virava uma camada de GPU);
-     - parallax de texto por JS removido (corrigia a posição um quadro atrasado = tremida);
-     - parallax da foto do estúdio feito pelo próprio navegador (scroll-driven animation). */
-  html,body{ overflow-x:clip; }
-  .nav::before{ -webkit-backdrop-filter:none; backdrop-filter:none; }
-  body[data-surface="ink"] .nav::before,
-  body[data-surface="dark"] .nav::before{ background:rgba(0,0,0,.94); }
-  body[data-surface="light"] .nav::before{ background:rgba(255,255,255,.96); }
-  .video-shade{ display:none; }
-  body[data-surface]:not([data-surface="hero"]) .hero-video{
-    visibility:hidden; transition:opacity .55s ease,visibility 0s linear .55s;
-  }
-  body[data-surface]:not([data-surface="hero"]) #hero .cue::after{ animation-play-state:paused; }
-  .rv,.principle h3,.principle p,#pause p,#pauseText,#pauseSmall,.statement .w,.video,.veil,
-  #studio .studio-visual img,.plane{ will-change:auto; }
-  .text-parallax{ translate:none !important; }
-  #studio .studio-visual img{ transform:none; }
-  @supports (animation-timeline: view()){
-    @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (min-width:761px){
-      #studio{ view-timeline-name:--studio; }
-      #studio .studio-visual img{
-        animation:studio-drift linear both;
-        animation-timeline:--studio;
-        animation-range:cover;
-      }
-    }
-  }
-  @keyframes studio-drift{
-    from{ transform:translate3d(0,-10vh,0); }
-    to{ transform:translate3d(0,10vh,0); }
-  }
-  /* Retrato da Carol: P&B, no mesmo formato 4:5 do quadro anterior. */
-  #about .about-photo{
-    display:block; width:100%; height:auto; aspect-ratio:4/5;
-    object-fit:cover; object-position:center 30%;
-    background:#17130f;
-  }
-  .contact-place{ margin-top:clamp(14px,2.4vh,24px); font-size:.82rem; line-height:1.7; }
-  @media (max-width:480px){
-    #studio .rows{ grid-template-columns:1fr; gap:22px; }
-    #studio .row h3{ font-size:18px; }
-    #studio .row p{ font-size:14.5px; max-width:36ch; }
-  }
-  @media (prefers-reduced-motion:reduce){
-    .whatsapp,.invite,#hero .hero-cta{ transition:none; }
-    .whatsapp:active,.invite:active,#hero .hero-cta:active{ transform:none; }
-  }
-  </style>
+<link rel="canonical" href="https://legacypilates.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/brother1816.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1797440092">
 </head>
-<body>
-
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-<video class="hero-video" id="hero-video" poster="poster.jpg" muted autoplay playsinline loop preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true">
-  <source src="firefly-fixed-20261029.mp4" type="video/mp4">
-</video>
-<div class="video-shade" aria-hidden="true"></div>
-
-<nav class="nav" id="nav">
-  <a href="#hero" aria-label="Início">LEGACY</a>
-  <a href="#contato" class="cta">agendar</a>
-</nav>
-<div class="prog" id="prog" aria-hidden="true"><i></i></div>
-<a class="whatsapp" id="whatsapp-link" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer" aria-label="Agendar minha primeira consulta pelo WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/>
-    <path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z"/>
-  </svg>
-</a>
+<body data-pagina="index">
+<!-- Gerado por montar.py a partir de fonte/index.html. Edite a fonte e rode de novo. -->
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="grao" aria-hidden="true"></div>
+<header class="topo">
+  <a class="topo__marca" href="index.html" aria-label="Legacy Pilates Clássico, página inicial">
+    <img src="assets/marca-reformer.svg" alt="" width="54" height="24"><span>LEGACY</span>
+  </a>
+  <nav class="navegacao" id="navegacao" aria-label="Principal">
+    <ul class="menu">
+      <li><a href="index.html" aria-current="page">Início</a></li>
+      <li><a href="legado.html">Nosso legado</a></li>
+      <li><a href="planos.html">Planos</a></li>
+      <li><a href="corpo-clinico.html">Corpo clínico</a></li>
+      <li><a href="avaliacao.html">Avaliação</a></li>
+    </ul>
+    <a class="botao" href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg> Agendar avaliação</a>
+  </nav>
+  <a class="botao topo__acao" href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg> Agendar avaliação</a>
+  <button class="abre-menu" type="button" aria-controls="navegacao" aria-expanded="false" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+</header>
+<a class="whats-flutuante" href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener" aria-label="Falar com a Legacy no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg><span>Fale com a gente</span></a>
 
 <main id="conteudo">
+<section class="heroi" id="inicio">
+  <video class="heroi__video" poster="assets/poster.jpg" muted autoplay playsinline loop preload="auto" disablepictureinpicture aria-hidden="true">
+    <source src="assets/firefly-fixed-20261029.mp4" type="video/mp4">
+  </video>
+  <div class="heroi__veu" aria-hidden="true"></div>
+  <div class="heroi__conteudo">
+    <!-- Primeira tela no estilo da v1: só o vídeo, a marca e os dois botões. O título fica para leitores de tela e buscadores. -->
+    <h1 class="sr-only">Legacy Pilates Clássico: o primeiro passo para uma vida leve é conhecer a Legacy. Pilates clássico conduzido por fisioterapeutas em Brasília.</h1>
+    <img class="heroi__logo" src="assets/logo-marfim.svg" alt="" width="260" height="130">
+    <div class="botoes">
+      <a class="botao" href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg> Agendar minha avaliação</a>
+      <a class="botao botao--linha" href="legado.html">Conheça o nosso legado</a>
+    </div>
+  </div>
+  <div class="deixa" aria-hidden="true"></div>
+</section>
 
-  <section id="hero">
-    <h1 class="sr-only">Legacy · Pilates Clássico</h1>
-    <div class="hero-stage">
-      <div class="plane hero-plane hero-panel hero-panel--deep" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true"></div>
-      <div class="plane hero-plane hero-panel hero-panel--ochre" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
-      <div class="hero-signature" id="hero-signature">
-      <svg class="logo" id="logo" viewBox="0 0 393.88 197.29" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Legacy Pilates Clássico">
+<section class="faixa" aria-label="A Legacy em números">
+  <ul>
+    <li class="rv"><b>10 anos</b><span>de experiência em Pilates</span></li>
+    <li class="rv rv-2"><b>100%</b><span>do corpo clínico formado por fisioterapeutas</span></li>
+    <li class="rv rv-3"><b>Originais</b><span>aparelhos nas medidas de Joseph Pilates</span></li>
+    <li class="rv rv-4"><b>2 unidades</b><span>Águas Claras e Park Way</span></li>
+    <li class="rv rv-4"><b>12 planos</b><span>de saúde conveniados</span></li>
+  </ul>
+</section>
 
-    <g>
-      <path class="cls-1" d="M22.18,154.98l-.47-.06h-1.7l-1.35.06h-.12l-.82-.18-1.47.18h-.65l-1.35.18h-.12l-.7-.18h-1.35l-.65-.06-.65.18h-.18l-.59-.18-.76.18-.12.06-1.29-.12-.53-.06h-1.47l-.47-.12h-1.47l-.41.18c-.06.06-.18.06-.23.06l-1.41-.12h-.47c-.12,0-.29-.06-.41-.18l-.59-.59c-.06-.12-.12-.24-.12-.35v-2l-.18-.7v-1.29l.12-.82-.06-1.29.12-.82.12-1.47-.06-.7v-1.17l-.06-.7v-1.41l-.06-.76-.06-1.41v-.06l.06-.59v-1.47l-.12-.47-.06-.12.12-1.29.18-.7v-1.35l-.18-.71v-.12l.06-1.47v-.59l.06-.7-.12-.47c0-.12-.06-.12-.06-.23l.12-.53-.06-1.47v-.7l.12-1.47.12-.53v-1.41l-.06-.7v-.06l.12-1.47-.23-.7s-.06-.12-.06-.18l.06-1.12v-.06l.18-.65v-1.58l-.12-.41c0-.06-.06-.12-.06-.18l.12-1.41.06-.59c0-.06.06-.18.12-.23l.47-.47c.06-.06.23-.12.35-.12h.47l1.53-.18h.06l.47.06c.06,0,.18.06.23.12l.53.47c.12.12.23.23.23.41l-.06.59v1.58l-.12.53.06,1.35v.82l.06,1.35.06.65v1.47l.06.65-.12,1.58-.12.65.12,1.47v.65l.12,1.47v.06l-.12.59v1.35l-.06.59-.06,1.53-.12.7v1.23l.18.76v2.05l-.12,1.53.18.71v.12l-.12,1.47.18.35v4.34l-.18,1.35.12.7v.06l.06,1.35.12.94.53.7.76-.06h.12l1.06.18.76-.18h.12l1.29.12.7.12,1.53-.06.47-.12h.06l1.35.06.7-.06h.12l.59.18.53-.06h.7l1.41-.06h2.29l1.64.18.59-.06c.06,0,.23,0,.29.06l.53.29c.12.06.23.18.23.29l.12.41v.18l-.23,1.06v.47c0,.18,0,.29-.12.35l-.53.47c-.12.06-.29.12-.41.12Z"/>
-      <path class="cls-1" d="M92.09,154.74h-.53l-1.29.06-.82.23c-.06,0-.12.06-.18.06l-1.23-.18-.53.12h-.18l-1.12-.12-.7-.12-1.35.06-.41.12-.12.06h-3.4l-1.82.12-2.17-.18-.35.18c-.06.06-.12.06-.18.06l-1.29-.06h-.94l-1.35-.23-.65.06-1.29.12h-1.29l-.76-.23-.18.06c-.18.06-.47,0-.59-.18l-.41-.53c-.06-.12-.12-.18-.12-.24v-.53l-.06-1.47-.18-.82v-1.35l.18-.88-.06-1.35v-.12l.12-.47-.06-1.35v-1.94l-.06-.88v-.06l.12-1.23.06-.7-.12-1.41v-.12l.12-.76-.18-1.35v-.18l.12-.41v-1.47l.06-.59-.06-1.35-.23-.59c0-.06-.06-.12-.06-.18l.06-1.41-.06-.59v-.12l.18-1.17.12-.82-.06-1.35-.12-.88-.06-1.23-.06-.59v-.12l.23-1.35-.12-.7v-.12l.12-1.29.12-.65-.06-1.41-.06-.82v-.12l.06-.47.06-.76-.18-.65v-.12l.06-1.41-.06-.53c0-.12,0-.29.06-.41l.35-.47c.06-.06.18-.12.29-.18l.47-.12h.12l.53.06h2l1.35.06.76.06,1.23-.06h.12l.65.12,1.17-.12h.12l.7.06,1.35-.12.76-.06,1.23-.06h.06l.82.12h1.47l.59-.12h.12l1.29.12.88-.06,1.12.06.12.06.65.18,1.29-.18h.88l1.53.12h.29c.18,0,.41.12.47.23l.47.7q.06.12.06.24l.12,1.12-.06.53c0,.12-.06.29-.18.35l-.41.35c-.12.06-.29.06-.41.06l-.65-.06-1.41-.06-.53.06h-1.41l-.65.18h-.12l-1.35-.12h-.65l-.59.06h-.76l-.59.12h-.12l-1.41-.18-.65.06h-.12l-1.23-.06h-.76l-1.29-.06-.65-.06-1.29.06-.76.06h-2.29l-.53.59-.12.65v.59l.18,1.29v.12l-.06.65v.65l.06.76v.06l-.06.47-.12,1.41-.06.7-.06,1.35v.12l-.18.59.18,1.47.12.65v1.29l.06.88.82.7.65.12,1.47.18.76.12h1.58l.47-.12h.12l1.29.18,3.11-.12,1.47-.12h.82l1.17.12.65-.18h.12l1.35.06.7-.06c.12,0,.29.06.41.18l.47.53c.06.06.18.18.18.23l.06.29v1.35l-.06.41c0,.12-.06.23-.18.35l-.53.41-.12.06-.76.23h-.18l-1.47-.12-.7.12h-.12l-1.17-.18-.59.12h-.12l-1.29-.06-.88-.06-2.05.06-1.35.12c-.06,0-.12-.06-.18-.06l-.59-.18-1.53.06h-.76l-1.41.12-.82.12-.88.65v.94l-.18,1.47.06.59v.12l-.06,1.58v2.11l.12.59v2.23l.06,1.35v.82l-.06,1.41.12.76.59.76.82.12h1.7l.65-.06,1.41.18.65-.18h.18l1.23.12.59-.12h.06l1.64.12.7.06h1.47l.65.06,1.41-.06.53-.12h.12l1.35.06.76-.06,1.41-.06h.7l1.53-.06.06.06.53.06c.06,0,.23.12.29.18l.53.59c.06.12.12.24.12.29l.06.41.06,1.12c0,.18-.06.29-.12.35l-.47.53c-.12.12-.29.12-.41.12Z"/>
-      <path class="cls-1" d="M168.53,153.1s-.12.06-.18.06l-1.06.35-.7.29h-.06l-1.35.29-.7.29-1.23.53h-.12l-.65.12-1.29.29-.53.06h-.7l-.47.12h-2.29l-.65.12-.53.06h-.06l-.76-.06-.65-.12h-1.23c-.06,0-.18.06-.23,0l-.41-.23-1.23-.12h-.12l-.53-.18-1.35-.18h-.06l-.53-.12-.06-.06-1.29-.65-.59-.12-.06-.06-1.17-.47s-.06,0-.12-.06l-.65-.47-1.17-.53-.41-.23-.06-.06-1.12-.94-.59-.41-1-.94-.47-.41-.06-.06-.82-1.12-.41-.41-.82-.88s-.06-.06-.06-.12l-.41-.76-.88-1.17-.29-.41-.06-.12-.41-1.17-.29-.65-.53-1.17-.06-.12-.12-.65-.35-1.23-.18-.65v-1.41l-.06-.76-.12-1.35-.12-.59-.06-.59-.06-.76-.06-.76.06-1.29.12-.59.41-1.53.12-.71.41-1.23.06-.59v-.12l.41-1.17.41-.82.82-1.29.7-1.29.47-.59.82-1.12q0-.06.06-.12l.47-.35.7-1.06c0-.06.06-.06.06-.06l.53-.59.06-.06,1-.7.59-.53,1.06-.71,1.82-1.12.41-.35q.06-.06.18-.12l1.29-.47.47-.23.12-.06,1.23-.29.59-.29h.12l1.29-.35h.06l.65-.06,1.41-.12.7-.12,1.29-.29h3.11l1.23.23.65.06,1.47.29.76.18,1.41.24.59.18,1.35.53.65.12h.12l1.23.53.7.41c.06.06.12.06.18.18l.47.82c.06.12.12.12.12.23l-.06.47.23,1.47v.18l-.12.35c0,.06-.06.18-.12.24l-.18.18c-.12.12-.35.18-.47.12l-.41-.12s-.06,0-.12-.06l-.59-.35-1.06-.41-.7-.23-1.41-.41-.7-.23-1.29-.35-.65-.18-1.47-.24-.76.06-1.35-.12h-.12l-.53-.18-.88.12-.65.06h-.12l-.59-.12-1.47.06-.65.12-1.29.29-.65.23-1.23.53h-.12l-.47.12-1.23.47-1.76.94-.65.53-.88.88-.06.06-.35.18-.88.88-.59.53-.76,1-.35.65-.76,1.29c0,.06-.06.06-.06.06l-.35.47-.65,1.41-.47,1.41-.06.71v.06l-.41,1.35v.88l-.06,1.35-.06.12-.18.53.06.65.12.59v.12l-.12.65.12,1.29.06.47.29,1.35.12.65.53,1.41.18.65.47,1.12.35.53.88,1.12c0,.06.06.06.06.06l.18.53.82,1.12.41.47,1.06.88.59.47.88.65c.06.06.12.06.12.06l.47.59,1.29.76.53.23,1.12.47.59.12,1.29.47.65.12h.06l.53.18.65.06c.06,0,.12,0,.18.06l.53.23h1.35l.59.06.76-.06h.06l.47.06.88-.06,1.35.06,1.58-.41.53-.12,1.41-.24.65-.18,1.17-.24.47-.41.41-.88.18-.76-.12-1.29.06-.18.12-.76-.12-1.35v-.18l.12-.59.06-1.47-.06-.59v-.06l.06-1.41.12-.76-.06-1.47v-.59c0-.18.06-.29.12-.35l.41-.47c.06-.12.23-.18.35-.18h.65l1.41.12h.35c.18,0,.35,0,.47.12l.35.41c.06.12.12.18.12.35l-.06.59.12,1.29.12.7v1.58l-.06,1.47.12.53v.12l-.18,1.29.06.88-.06,1.53-.06,1.64.06.65.12,1.23v.06l-.06.53c0,.06-.06.18-.12.29l-.59.71-.53.47Z"/>
-      <path class="cls-1" d="M209.86,153.92l.12-.35.59-1.47v-.06l.41-.65.65-1.35.18-.59s.06-.06.06-.12l.65-1.12.23-.47.59-1.35.12-.65c0-.06.06,0,.06-.06l.53-1.47.23-.65.59-1.23s.06-.06.06-.12l.35-.41.35-1.23c0-.06.06-.18.06-.18l.35-.47.41-1.17s.06,0,.06-.06l.41-.65.53-1.41c0-.06.06-.12.06-.12l.35-.41.53-1.23.35-.59.47-1.35.29-.65.47-1.35s.06-.06.06-.12l.35-.53.53-1.23.18-.59.29-.76.35-.65.29-.53.65-1.35.35-.59.59-1.35.12-.41.59-1.35.23-.53.59-1.41.06-.06.35-.47.65-1.23.23-.7.41-1.41.29-.65v-.06l.82-1.29.18-.29c.06-.12.23-.29.35-.29h.12c.29-.06.53.18.59.41l.06.12.7,1.35c0,.06.06.06.06.06l.18.65.65,1.29c0,.06.06,0,.06.06l.18.71.76,1.35.23.41.53,1.23.18.53.59,1.35.41.7.06.06.53,1.29.29.7.53,1.06.23.7.47,1.35.29.53.7,1.29c0,.06.06.06.06.12l.06.71.65,1.23.29.7.47,1.29.23.65.7,1.23.35.65.65,1.12c0,.06.06.12.06.12l.18.59.7,1.29v.06l.18.59.7,1.58.53,1.47.41.59c0,.06.06.12.06.12l.35,1.23.35.65.76,1.06s.06.12.06.18l.12.65.65,1.29.29.7.59,1.06.35.65.06.12.35,1.29.18.59.06.12c.12.24.12.41,0,.59l-.12.12c-.06.06-.18.18-.29.23l-.23.06h-.88l-1.17.12c-.06,0-.18-.06-.18-.06l-.41-.12-.76-.23c-.18-.06-.29-.18-.35-.41l-.06-.41-.29-.41-.06-.12-.53-1.06-.35-.7-.53-1.23-.35-.65-.53-1.35-.06-.12-.06-.53-.65-1.23-.23-.53-.47-.76-.88-.59-.65.12h-.12l-1.29-.12-.7.18-.12.06h-1.23l-.18-.06-.47-.18-.7.18h-.65l-.76-.12-1.17.06h-.12l-.65-.06h-.65l-.53-.06-.59.12-1.35.12c-.06,0-.06-.06-.12-.06l-.59-.18-1.47.12-.47.18h-1.23l-2,.06h-.76l-1.23.76-.29.53-.41,1.23-.23.65-.7,1.41-.12.59s-.06.12-.06.18l-.7,1.23-.23.7-.41,1.12s-.06.06-.06.12l-.23.35-.41.53c0,.06,0,0-.06.06l-.76.59c-.06.06-.23.12-.29.12h-.59l-1.47-.12-.53.06c-.18,0-.41-.12-.47-.29l-.18-.35c-.06-.12-.06-.29,0-.47ZM221.77,141.18l1.47-.18h.12l.53.12,1.47-.23h.12l.53.12h1.53l1.53.18.82.06,1.35-.06.7-.12h.12l1.17.06.88-.06,1.29-.12h.23l.53.18.29-.88-.29-.59-.47-1.47-.23-.59-.59-1.41-.35-.65-.41-1.06-.23-.53-.41-1.23-.29-.71-.59-1.17-.41-.82-.53-1.23c0-.06-.06,0-.06-.06l-.12-.7-.59-1.17-.06-.12-.12-.53-.47-1.17-.29-.65-.35-.59-.35-.88-.29-.47-.59-.18-.47.88-.65,1.23-.18.59v.06l-.53,1.17-.18.76v.06l-.47,1.17-.29.59-.7,1.17-.29.59-.41,1.35-.23.53-.47,1.41-.29.53-.65,1.23-.23.65v.12l-.65,1.23-.18.59-.47,1.53-.06.06-.35.65.35.65.82.12Z"/>
-      <path class="cls-1" d="M320.1,116.12l-.06.41.12,1.41v.35c0,.18-.12.35-.29.47l-.29.18c-.12.06-.23.06-.35,0l-.47-.12-.06-.06-1.47-.65-.76-.35-1.35-.47h-.82l-1.29-.29c-.06,0-.12-.06-.18-.06l-.41-.29-1.58-.29-.76.06-1.53-.18-.76-.06h-.82l-.76.12-1.53.12-.76-.06-1.35.47-.65.18-.94.53c-.06.06-.12,0-.12,0l-.65.18-1.17.47-.53.35-1.12.65-.65.29-1.12.82-.47.47-1,1-.35.59-.65,1c0,.06-.12.12-.18.12l-.35.24-.82,1.17-.23.7-.41,1.23-.23.59-.53,1.64-.29,1.29-.18.7-.12,1.41.06.65v.06l-.06.71.12.59v.88l.18,1.41v.53l.41,1.23v.59l.41,1.17.23.65.41,1.17.47.53s.06.06.06.12l.65,1.29v.12l.18.53.76.94.59.35c.06.06.12.06.12.06l.82.94.53.35,1.06.94,2.05,1.23,1.17.59.7.23,1.35.65.53.12,1.29.29.82-.06h1.29l.82-.06h.59l.65.12.76-.06h1.41l.7-.06.65-.12.76-.29c.06-.06.12,0,.18,0l.53.06,1.41-.47.7-.12,1.53-.29.59-.29,1.41-.59.53-.23c.12-.06.29-.06.47.06l.41.23c.12.06.23.18.23.29l.06.41.06.12-.12,1.23-.12.53v.12l-.35.88c-.06.12-.12.18-.23.23l-.41.18-1.47.59-1.35.59h-.06l-.47.06-1.35.35-.88.18-1.29.29-.47.18c-.06,0-.12.06-.18.06h-1.17l-.82.18h-.06l-.65-.06-.88-.06-.53.18h-.12l-.76.06h-.06l-.59-.12h-1.41c-.06,0-.12,0-.18-.06l-.59-.23-.7-.06-.82-.24-.59-.18-1.47-.35-1.58-.47-.12-.06-.7-.35-1.23-.47-.12-.06-.47-.41-1.41-.7-1.29-.88-.53-.24c-.06-.06-.18-.12-.18-.12l-.88-.88-.59-.53q-.06-.06-.06-.12l-.7-1.06-.53-.53-.82-1.23-.88-1.47-.53-.65s-.06,0-.06-.06l-.59-1.17c0-.06-.06-.06-.06-.12l-.06-.53-.59-1.17c0-.06-.06-.12-.06-.12l-.12-.76-.59-1.29v-.12l-.29-1.53v-.12l.06-.7-.12-1.47.06-.59-.06-.82-.12-.47v-.18l.18-.7-.06-1.23v-.18l.23-.59.35-1.29.18-.7.23-1.17c0-.12.06-.12.06-.18l.29-.41.47-1.29.06-.59v-.12l.65-1.23c0-.06.06-.06.06-.06l.41-.53.65-1.17.35-.41.7-1.23c0-.06.06,0,.12-.06l.35-.35.88-1.06.12-.12.53-.35,1-.94.06-.06.47-.35,1.17-.65.29-.47c.06-.12.12-.12.18-.18l1.06-.47.53-.41c.06-.06.06,0,.06,0l1.41-.65c.06-.06.12-.06.12-.06l.59-.12,1.06-.35.53-.35.12-.06,1.29-.35.59-.12,1.35-.29h.18l.7.06,1.41-.29h.12l.53.06.7-.06h.7l.53-.06h.12l1.47.23.7-.06.12.06,1.23.18h.12l2,.7.82.12h.06l1.41.41.7.35h.06l1.17.76.65.41.06.06.65.59c.12.12.12.29.12.41Z"/>
-      <path class="cls-1" d="M359.84,112.71l.53-.12.12-.06,1.47.06.53.06h.18l1.17.53c.06.06.18.06.23.18l.23.35.88,1.29c0,.06.06.12.06.12l.23.7.59,1.23.18.41.76,1.12.35.65.65,1.06.41.53.82,1,.06.12.23.65.53,1.23.41.59.7,1.06.41.47s.06,0,.06.06l.59,1c0,.06.06.12.06.18l.12.41.7,1.06.35.53.7,1.35.29.65.88,1.12.47.59h.7l.41-.47,1.23-1.7.7-1.29.35-.53.53-1.23.29-.47,1.17-1.76.88-1.41.94-1.29.18-.7s.06-.06.06-.12l.94-1.41.82-1.17.29-.59.76-1.29.29-.53.7-1.17.23-.59.06-.06.76-1,.23-.47c0-.06.12-.12.18-.18l.94-.59c.06,0,.12-.06.18-.06l.65-.12h.06l1.47.06.59.06.47.12c.12.06.29.18.35.29l.06.24c.06.18,0,.29-.12.47l-.35.41-.35.59-.18.53c0,.06-.12.06-.12.12l-.47.59-.65,1.17-.12.59c0,.06-.12.18-.12.18l-.7.94-.29.59-.76,1.17-.29.59-.7,1.23-.53.76-.7.94-.59.59-.7,1.12-.29.7-.53,1.12s-.06.06-.06.12l-.35.47-.59,1.23-.47.76-.29.47-.35.7-.35.53-.7,1.17c0,.06-.06.06-.06.06l-.53.59-.59,1.06-.47.76-.65,1.06-.35.59-.41,1.35-.23.7.06,1.47.18.76.06.18-.12,1.41.06.76v.12l-.06.53.18.88v.12l-.06,1.47-.06.76v1.88l.12,1.53-.06.12-.12.53.06,1.53v.12l-.12.47c0,.12-.12.18-.18.24l-.7.53s-.12.06-.18.06l-.47.18h-1.47l-.18-.06-.53-.18c-.06,0-.12-.06-.18-.12l-.47-.41c-.12-.12-.12-.29-.12-.41v-.53l.06-1.53v-.65l-.06-1.29v-.06l.12-.65-.18-1.41v-.76l.23-1.29-.12-.65-.06-1.41-.06-.76-.06-1.35v-.59l.23-1.47-.12-.7-.35-1.17-.23-.71-.7-1.23-.47-.59-.65-1.17-.41-.47-.94-1.41-.29-.41c0-.06-.06-.06-.06-.06l-.41-1.29-.47-.65-.65-1.06-.35-.76-.82-.94s-.06-.06-.06-.12l-.35-.53-.76-1.23-.35-.59-.65-1.17-.41-.47s-.06,0-.06-.06l-.7-1.17c0-.06-.06,0-.06-.06l-.18-.53-.82-1.17c0-.06-.06-.12-.06-.18l-.12-.59-.82-1.12-.06-.12-.18-.53-.88-1.23-.29-.53-.76-1.29c0-.06-.06,0-.06-.06l-.18-.41c-.06-.12,0-.35.06-.47l.23-.35c.06-.06.12-.18.23-.18Z"/>
-    </g>
-    <path class="cls-1" d="M286.17,67.21H91.27v-20.59h194.9v20.59ZM93.27,65.21h190.9v-16.59H93.27v16.59Z"/>
-    <path class="cls-1" d="M275.67,11.5c-3.17,0-5.75-2.58-5.75-5.75s2.58-5.75,5.75-5.75,5.75,2.58,5.75,5.75-2.58,5.75-5.75,5.75ZM275.67,2c-2.07,0-3.75,1.68-3.75,3.75s1.68,3.75,3.75,3.75,3.75-1.68,3.75-3.75-1.68-3.75-3.75-3.75Z"/>
-    <rect class="cls-1" x="179.7" y="23.82" width="98.59" height="2" transform="translate(14.46 108.68) rotate(-27.53)"/>
-    <path class="cls-1" d="M186.29,48.61h-76.42v-6.65h76.42v6.65ZM111.87,46.61h72.42v-2.65h-72.42v2.65Z"/>
-    <path class="cls-1" d="M286.17,48.61h-6.65V4.75h6.65v43.86ZM281.52,46.61h2.65V6.75h-2.65v39.86Z"/>
-    <path class="cls-1" d="M112.43,48.61h-7.68l-13.84-23.97,5.76-3.33,15.76,27.3ZM105.9,46.61h3.06l-13.03-22.56-2.3,1.33,12.26,21.24Z"/>
-    <path class="cls-1" d="M111.87,85.8h-20.59v-20.59h20.59v20.59ZM93.27,83.8h16.59v-16.59h-16.59v16.59Z"/>
-    <path class="cls-1" d="M111.87,67.21h-20.59v-20.59h20.59v20.59ZM93.27,65.21h16.59v-16.59h-16.59v16.59Z"/>
-    <path class="cls-1" d="M286.16,85.8h-20.59v-20.59h20.59v20.59ZM267.56,83.8h16.59v-16.59h-16.59v16.59Z"/>
-    <path class="cls-1" d="M286.16,67.21h-20.59v-20.59h20.59v20.59ZM267.56,65.21h16.59v-16.59h-16.59v16.59Z"/>
-    <path class="cls-1" d="M121.18,43.96h-6.65v-15.95h6.65v15.95ZM116.53,41.96h2.65v-11.95h-2.65v11.95Z"/>
-    <g>
-      <path class="cls-1" d="M2.7,191.31h-.23l-.45.06h-.29l-.16.25-.02.27v.49l.02.23-.02.47.02.21v.04l-.04.39-.06.25.02.45v.25l.08.47v.06l-.04.21.02.41v.02l-.04.23v.49l.02.14c0,.06-.02.08-.04.12l-.17.17s-.06.06-.08.06l-.17.04h-.04l-.49-.02h-.12c-.06.02-.12.02-.16-.04l-.14-.16s-.04-.04-.04-.08l-.02-.14-.04-.21v-.04l.04-.39v-.19l-.04-.49v-.04l.02-.16-.02-.47v-.04l.04-.17-.02-.47-.04-.25v-.45l.04-.19-.04-.5.02-.23-.02-.43v-.02l.02-.25-.02-.47-.02-.21v-.04l.02-.45.02-.19.06-.47-.04-.25v-.06l.06-.43-.04-.19-.02-.06.04-.49-.02-.21-.02-.43v-.06l.06-.14-.04-.43v-.02l.04-.23-.04-.43v-.27l-.02-.49.02-.23.02-.49-.04-.19-.04-.43.02-.29.04-.49.02-.16s.02-.08.04-.1l.17-.19s.1-.06.14-.06h.14l.39.02.66-.02.27.02.49.02.25.02.45.02.17-.06h.45l.23.02h.04l.16.04.47.04.51.02h.21l.45.1.19.08.43.14.23.06s.06.02.06.02l.56.37.39.31.16.17.31.35.02.04.06.16.21.39v.02l.1.27.1.43.06.25.08.47v.19l.02.25-.02.23.04.16v.04l-.02.45v.04l-.12.27-.14.47-.08.17-.21.43s-.02.02-.02.02l-.14.17-.27.35-.14.19s-.02.02-.04.04l-.31.25-.04.02-.21.08-.37.23-.02.02-.21.1-.27.08-.16.06-.29.06-.37.14h-.06l-.23.02-.37.08h-.04l-.27-.04-.14.06h-.29l-.7-.08-.54-.02ZM3.24,184.32l-.14-.04-.45-.04-.56.04h-.04l-.21-.02-.31.27-.04.27-.04.52v.25l.06.43v.91l.04.5-.02.29.02.47.04.23v.43l-.04.25.04.45v.04l-.02.25.21.23.21.02.58.06.52-.06.19.02h.49l.25-.04h.66l.39-.06.23-.08.39-.12.19-.08.35-.21.23-.21.27-.33.16-.23.17-.43.06-.19.12-.49-.02-.16v-.02l.02-.27v-.19l-.04-.27-.02-.43-.12-.27-.23-.39-.12-.21-.33-.35-.14-.06-.6-.43-.43-.12-.02-.02-.21-.1-.52-.02h-.25l-.29-.02-.19-.02-.45.04s-.04-.02-.06-.02Z"/>
-      <path class="cls-1" d="M28.04,196.96l-.16.06s-.04.02-.06.02l-.43.02-.21-.04s-.06-.02-.08-.02l-.14-.08c-.06-.04-.08-.1-.08-.17v-.1l.02-.21-.06-.45v-.17l.02-.45v-.27l.04-.49-.02-.21-.04-.43s.02-.04.02-.06l.06-.21-.02-.45v-.23l.02-.47-.06-.16v-.06l.02-.43.04-.23-.04-.54-.02-.17v-.02l.02-.5.02-.23-.06-.43-.02-.17v-.49l.04-.25v-.7l-.06-.41v-.06l.02-.14.06-.5-.02-.23.02-.5-.04-.19v-.47l.04-.23v-.68l-.04-.43-.02-.21v-.54l.04-.17s.02-.06.04-.08l.17-.19s.08-.04.12-.04l.17-.02.47.02.02.02.16.04s.06,0,.08.02l.17.16s.06.1.06.14v.1l.02.52.02.27v.47l.02.21-.02.47-.04.25-.02.43v.64l.04.19.04.52-.02.19.04.51v.23l-.04.49v.25l-.06.45v.21l-.02.21.04.23.02.21v.04l-.06.25.04.23.02.17v.02l-.04.43.02.21v.52l-.04.25.06.37v.06l-.04.16.06.47v.06l-.04.21.04.45v.25l.04.45v.02l-.02.21v.43l-.02.21-.02.47v.02l-.06.23s-.02.06-.04.08l-.17.16s-.02,0-.04.02Z"/>
-      <path class="cls-1" d="M54.93,197.04l-.16-.02h-.56l-.45.02h-.04l-.27-.06-.49.06h-.21l-.45.06h-.04l-.23-.06h-.45l-.21-.02-.21.06h-.06l-.19-.06-.25.06-.04.02-.43-.04-.17-.02h-.49l-.16-.04h-.49l-.14.06s-.06.02-.08.02l-.47-.04h-.16s-.1-.02-.14-.06l-.19-.19s-.04-.08-.04-.12v-.66l-.06-.23v-.43l.04-.27-.02-.43.04-.27.04-.49-.02-.23v-.39l-.02-.23v-.47l-.02-.25-.02-.47v-.02l.02-.19v-.49l-.04-.16-.02-.04.04-.43.06-.23v-.45l-.06-.23v-.04l.02-.49v-.19l.02-.23-.04-.16s-.02-.04-.02-.08l.04-.17-.02-.49v-.23l.04-.49.04-.17v-.47l-.02-.23v-.02l.04-.49-.08-.23s-.02-.04-.02-.06l.02-.37v-.02l.06-.21v-.52l-.04-.14s-.02-.04-.02-.06l.04-.47.02-.19s.02-.06.04-.08l.16-.16s.08-.04.12-.04h.16l.51-.06h.02l.16.02s.06.02.08.04l.17.16s.08.08.08.14l-.02.19v.53l-.04.17.02.45v.27l.02.45.02.21v.49l.02.21-.04.52-.04.21.04.49v.21l.04.49v.02l-.04.19v.45l-.02.19-.02.5-.04.23v.41l.06.25v.68l-.04.51.06.23v.04l-.04.49.06.12v1.44l-.06.45.04.23v.02l.02.45.04.31.17.23.25-.02h.04l.35.06.25-.06h.04l.43.04.23.04.51-.02.16-.04h.02l.45.02.23-.02h.04l.19.06.17-.02h.23l.47-.02h.76l.54.06.19-.02s.08,0,.1.02l.17.1s.08.06.08.1l.04.14v.06l-.08.35v.16c0,.06,0,.1-.04.12l-.17.16s-.1.04-.14.04Z"/>
-      <path class="cls-1" d="M71.37,196.69l.04-.12.19-.49v-.02l.14-.21.21-.45.06-.19s.02-.02.02-.04l.21-.37.08-.16.19-.45.04-.21s.02,0,.02-.02l.17-.49.08-.21.19-.41s.02-.02.02-.04l.12-.14.12-.41s.02-.06.02-.06l.12-.16.14-.39s.02,0,.02-.02l.14-.21.17-.47s.02-.04.02-.04l.12-.14.17-.41.12-.19.16-.45.1-.21.16-.45s.02-.02.02-.04l.12-.17.17-.41.06-.19.1-.25.12-.21.1-.17.21-.45.12-.19.19-.45.04-.14.19-.45.08-.17.19-.47.02-.02.12-.16.21-.41.08-.23.14-.47.1-.21v-.02l.27-.43.06-.1s.08-.1.12-.1h.04c.1-.02.17.06.19.14l.02.04.23.45s.02.02.02.02l.06.21.21.43s.02,0,.02.02l.06.23.25.45.08.14.17.41.06.17.19.45.14.23.02.02.17.43.1.23.17.35.08.23.16.45.1.17.23.43s.02.02.02.04l.02.23.21.41.1.23.16.43.08.21.23.41.12.21.21.37s.02.04.02.04l.06.19.23.43v.02l.06.19.23.52.17.49.14.19s.02.04.02.04l.12.41.12.21.25.35s.02.04.02.06l.04.21.21.43.1.23.19.35.12.21.02.04.12.43.06.19.02.04c.04.08.04.14,0,.19l-.04.04s-.06.06-.1.08l-.08.02h-.29l-.39.04s-.06-.02-.06-.02l-.14-.04-.25-.08c-.06-.02-.1-.06-.12-.14l-.02-.14-.1-.14-.02-.04-.17-.35-.12-.23-.17-.41-.12-.21-.17-.45-.02-.04-.02-.17-.21-.41-.08-.17-.16-.25-.29-.19-.21.04h-.04l-.43-.04-.23.06-.04.02h-.41l-.06-.02-.16-.06-.23.06h-.21l-.25-.04-.39.02h-.04l-.21-.02h-.21l-.17-.02-.19.04-.45.04s-.02-.02-.04-.02l-.19-.06-.49.04-.16.06h-.41l-.66.02h-.25l-.41.25-.1.17-.14.41-.08.21-.23.47-.04.19s-.02.04-.02.06l-.23.41-.08.23-.14.37s-.02.02-.02.04l-.08.12-.14.17s0,0-.02.02l-.25.19s-.08.04-.1.04h-.19l-.49-.04-.17.02c-.06,0-.14-.04-.16-.1l-.06-.12s-.02-.1,0-.16ZM75.31,192.48l.49-.06h.04l.17.04.49-.08h.04l.17.04h.51l.51.06.27.02.45-.02.23-.04h.04l.39.02.29-.02.43-.04h.08l.17.06.1-.29-.1-.19-.16-.49-.08-.19-.19-.47-.12-.21-.14-.35-.08-.17-.14-.41-.1-.23-.19-.39-.14-.27-.17-.41s-.02,0-.02-.02l-.04-.23-.19-.39-.02-.04-.04-.18-.16-.39-.1-.21-.12-.19-.12-.29-.1-.16-.19-.06-.16.29-.21.41-.06.19v.02l-.17.39-.06.25v.02l-.16.39-.1.19-.23.39-.1.19-.14.45-.08.17-.16.47-.1.17-.21.41-.08.21v.04l-.21.41-.06.19-.16.5-.02.02-.12.21.12.21.27.04Z"/>
-      <path class="cls-1" d="M108.07,184.3l-.19-.02-.41.04h-.31l-.47.02h-.04l-.19-.02-.58.02h-.45l-.29-.02-.37.04s-.06,0-.08-.02l-.14-.06-.27-.02-.14.21v.25l-.04.19.04.39.04.19v.02l-.04.47-.04.27-.02.41-.02.27-.04.47v.23l.02.43.04.27.06.45v.74l-.06.19.04.5.04.19v.72l.02.49v.02l-.04.17-.04.49.06.19v.06l-.06.41.02.17v.02l-.02.5.06.27v.02l-.04.43-.02.23v.66l.04.49v.04l-.04.25.02.51v.14s-.02.06-.04.1l-.16.17s-.08.06-.1.06l-.19.02h-.02l-.49-.04-.14.02c-.06,0-.12,0-.16-.06l-.16-.17s-.04-.06-.04-.12v-.16l-.02-.43.02-.29v-.5l-.02-.23-.02-.49v-.16l-.02-.52.02-.21.06-.43v-.25l-.02-.41-.02-.25v-.72l-.04-.49v-.04l.04-.19-.02-.49.02-.19-.02-.5-.02-.19v-.02l.08-.47-.02-.27v-.66l-.08-.45v-.19l.06-.47-.02-.27.02-.47-.06-.21v-.08l.08-.41-.04-.27v-.02l.08-.45-.04-.21-.31-.25-.23-.04-.51-.04-.17-.02h-.45l-.23.06-.47.02h-.06l-.21-.06h-.47l-.25-.02-.47.02h-.14s-.08.02-.12-.02l-.16-.14s-.06-.06-.06-.14v-.16l.02-.39v-.1s.02-.08.06-.12l.14-.12s.1-.06.14-.06l.14.04.43-.04h.21l.51-.04.21-.02.45.02.19.02.43-.02h.17l.47.02.27-.04.41.02.21-.02h.04l.49.06.17-.02h.43s.02.02.04.02l.16.06.43-.06h.66l.19-.04h.49l.02.02.19.04.43-.02.19-.04.04.02.39.06.19-.04h.04l.52.02.17-.02s.1.02.14.04l.16.14s.06.06.06.12l.02.12v.04l-.02.39s-.02.04-.02.06l-.06.14s-.04,0-.04.02l-.12.14s-.1.06-.14.06Z"/>
-      <path class="cls-1" d="M134.43,196.96h-.17l-.43.02-.27.08s-.04.02-.06.02l-.41-.06-.17.04h-.06l-.37-.04-.23-.04-.45.02-.14.04-.04.02h-1.13l-.6.04-.72-.06-.12.06s-.04.02-.06.02l-.43-.02h-.31l-.45-.08-.21.02-.43.04h-.43l-.25-.08-.06.02c-.06.02-.16,0-.19-.06l-.14-.17s-.04-.06-.04-.08v-.17l-.02-.49-.06-.27v-.45l.06-.29-.02-.45v-.04l.04-.16-.02-.45v-.64l-.02-.29v-.02l.04-.41.02-.23-.04-.47v-.04l.04-.25-.06-.45v-.06l.04-.14v-.49l.02-.19-.02-.45-.08-.19s-.02-.04-.02-.06l.02-.47-.02-.19v-.04l.06-.39.04-.27-.02-.45-.04-.29-.02-.41-.02-.19v-.04l.08-.45-.04-.23v-.04l.04-.43.04-.21-.02-.47-.02-.27v-.04l.02-.16.02-.25-.06-.21v-.04l.02-.47-.02-.17s0-.1.02-.14l.12-.16s.06-.04.1-.06l.16-.04h.04l.17.02h.66l.45.02.25.02.41-.02h.04l.21.04.39-.04h.04l.23.02.45-.04.25-.02.41-.02h.02l.27.04h.49l.19-.04h.04l.43.04.29-.02.37.02.04.02.21.06.43-.06h.29l.51.04h.1c.06,0,.14.04.16.08l.16.23s.02.04.02.08l.04.37-.02.17s-.02.1-.06.12l-.14.12s-.1.02-.14.02l-.21-.02-.47-.02-.17.02h-.47l-.21.06h-.04l-.45-.04h-.21l-.19.02h-.25l-.19.04h-.04l-.47-.06-.21.02h-.04l-.41-.02h-.25l-.43-.02-.21-.02-.43.02-.25.02h-.76l-.17.19-.04.21v.19l.06.43v.04l-.02.21v.21l.02.25v.02l-.02.16-.04.47-.02.23-.02.45v.04l-.06.19.06.49.04.21v.43l.02.29.27.23.21.04.49.06.25.04h.52l.16-.04h.04l.43.06,1.03-.04.49-.04h.27l.39.04.21-.06h.04l.45.02.23-.02s.1.02.14.06l.16.17s.06.06.06.08l.02.1v.45l-.02.14s-.02.08-.06.12l-.17.14-.04.02-.25.08h-.06l-.49-.04-.23.04h-.04l-.39-.06-.19.04h-.04l-.43-.02-.29-.02-.68.02-.45.04s-.04-.02-.06-.02l-.19-.06-.51.02h-.25l-.47.04-.27.04-.29.21v.31l-.06.49.02.19v.04l-.02.52v.7l.04.19v.74l.02.45v.27l-.02.47.04.25.19.25.27.04h.56l.21-.02.47.06.21-.06h.06l.41.04.19-.04h.02l.54.04.23.02h.49l.21.02.47-.02.17-.04h.04l.45.02.25-.02.47-.02h.23l.51-.02.02.02.17.02s.08.04.1.06l.17.19s.04.08.04.1l.02.14.02.37c0,.06-.02.1-.04.12l-.16.17s-.1.04-.14.04Z"/>
-      <path class="cls-1" d="M154.9,197.2l-.19-.06h-.74l-.37-.08-.62-.21-.27-.14-.39-.12-.19-.02s-.12-.04-.14-.08l-.14-.21s-.04-.04-.04-.08v-.17l.06-.49v-.16c0-.08.04-.14.08-.16l.14-.08c.06-.04.1-.04.14-.02l.14.06.41.17.17.06.43.16.21.06.41.14.72.12.19.02.47-.02.17-.02h.27l.19-.04.64-.02h.29l.43-.14.23-.14.43-.25.27-.16.27-.27.14-.19.12-.47v-.47l.06-.23-.06-.25v-.02l-.02-.39-.04-.21-.21-.35-.12-.21-.33-.29-.23-.08s-.06-.02-.06-.02l-.37-.27-.19-.12-.43-.27-.23-.1-.47-.16-.16-.04h-.04l-.21-.12-.21-.06h-.04l-.16-.1-.47-.16-.16-.08-.39-.16-.04-.02-.19-.17-.37-.21-.21-.1-.37-.23s-.04-.04-.04-.04l-.16-.21-.31-.35s-.02,0-.02-.02l-.06-.12-.19-.21-.14-.17-.08-.17s-.02,0-.02-.02l-.14-.41v-.04l-.02-.17-.06-.45-.02-.21-.04-.27-.02-.41v-.06l.12-.45.1-.21.21-.47.21-.39.16-.21.21-.25s.04-.02.06-.04l.19-.08.17-.16.02-.02.19-.12.12-.12s.02,0,.04-.02l.41-.23.14-.1.04-.02.49-.16h.02l.49-.08h.02l.89-.02.25-.04.19-.02h.02l.25.02h.45l.19.06.47.1.17.06.49.1.21.08.45.16.14.04s.06.04.08.06l.19.25s.04.06.04.12l-.02.14.04.47v.02l-.02.16s-.02.1-.08.14l-.14.08s-.06.04-.12.02l-.14-.02s-.04-.04-.06-.04l-.16-.12-.25-.06s-.02,0-.04-.02l-.17-.1-.51-.12-.19-.06-.52-.04-.52-.04-.23-.04-.16.06s-.06,0-.08,0l-.19-.02-.25.02h-.52l-.64.16-.21.12-.41.25-.14.19-.33.37-.1.17-.19.45-.04.21.02.21-.02.04-.02.17v.25l.08.43.14.16.25.41.14.16.29.25.21.12.02.02.37.29.25.12.35.21.16.08.41.17.27.12.17.1.23.1.19.06.45.16.25.06h.02l.41.19h.02l.17.12.37.27.19.08.04.02.31.27.23.19.02.02.25.31.16.16.29.35s.02,0,.02.02l.14.23.14.33v.04l.04.23.04.49v.04l-.04.17.02.25.02.19-.02.25-.06.41s-.02.06-.02.08l-.08.12-.12.39s-.02.04-.02.06l-.14.16-.19.37s-.02.06-.02.06l-.16.14-.33.35-.02.02-.41.23-.19.16s-.04,0-.04,0l-.41.17-.1.1s-.06.04-.08.04l-.41.08-.19.04-.47.16h-.04l-.17.02-.43.06h-.27l-.23-.04h-.25l-.21-.04h-.41Z"/>
-    </g>
-    <path class="cls-1" d="M177.75,190.72c-.17-.18-.25-.41-.25-.68s.08-.49.25-.66c.18-.18.41-.27.7-.27s.51.09.68.27c.18.17.27.39.27.66s-.09.5-.27.68c-.17.17-.4.25-.68.25s-.52-.08-.7-.25Z"/>
-    <g>
-      <path class="cls-1" d="M208.13,184.18l-.02.14.04.47v.12c0,.06-.04.12-.1.16l-.1.06s-.08.02-.12,0l-.16-.04-.02-.02-.49-.21-.25-.12-.45-.16h-.27l-.43-.1s-.04-.02-.06-.02l-.14-.1-.52-.1-.25.02-.51-.06-.25-.02h-.27l-.25.04-.51.04-.25-.02-.45.16-.21.06-.31.17s-.04,0-.04,0l-.21.06-.39.16-.17.12-.37.21-.21.1-.37.27-.16.16-.33.33-.12.19-.21.33s-.04.04-.06.04l-.12.08-.27.39-.08.23-.14.41-.08.19-.17.54-.1.43-.06.23-.04.47.02.21v.02l-.02.23.04.19v.29l.06.47v.17l.14.41v.19l.14.39.08.21.14.39.16.17s.02.02.02.04l.21.43v.04l.06.17.25.31.19.12s.04.02.04.02l.27.31.17.12.35.31.68.41.39.19.23.08.45.21.17.04.43.1.27-.02h.43l.27-.02h.19l.21.04.25-.02h.47l.23-.02.21-.04.25-.1s.04,0,.06,0l.17.02.47-.16.23-.04.51-.1.19-.1.47-.19.17-.08s.1-.02.16.02l.14.08s.08.06.08.1l.02.14.02.04-.04.41-.04.17v.04l-.12.29s-.04.06-.08.08l-.14.06-.49.19-.45.19h-.02l-.16.02-.45.12-.29.06-.43.1-.16.06s-.04.02-.06.02h-.39l-.27.06h-.02l-.21-.02-.29-.02-.17.06h-.04l-.25.02h-.02l-.19-.04h-.47s-.04,0-.06-.02l-.19-.08-.23-.02-.27-.08-.19-.06-.49-.12-.52-.16-.04-.02-.23-.12-.41-.16-.04-.02-.16-.14-.47-.23-.43-.29-.17-.08s-.06-.04-.06-.04l-.29-.29-.19-.17s-.02-.02-.02-.04l-.23-.35-.17-.17-.27-.41-.29-.49-.17-.21s-.02,0-.02-.02l-.19-.39s-.02-.02-.02-.04l-.02-.17-.19-.39s-.02-.04-.02-.04l-.04-.25-.19-.43v-.04l-.1-.5v-.04l.02-.23-.04-.49.02-.19-.02-.27-.04-.16v-.06l.06-.23-.02-.41v-.06l.08-.19.12-.43.06-.23.08-.39s.02-.04.02-.06l.1-.14.16-.43.02-.19v-.04l.21-.41s.02-.02.02-.02l.14-.17.21-.39.12-.14.23-.41s.02,0,.04-.02l.12-.12.29-.35.04-.04.17-.12.33-.31.02-.02.16-.12.39-.21.1-.16s.04-.04.06-.06l.35-.16.17-.14s.02,0,.02,0l.47-.21s.04-.02.04-.02l.19-.04.35-.12.17-.12.04-.02.43-.12.19-.04.45-.1h.06l.23.02.47-.1h.04l.17.02.23-.02h.23l.17-.02h.04l.49.08.23-.02.04.02.41.06h.04l.66.23.27.04h.02l.47.14.23.12h.02l.39.25.21.14.02.02.21.19s.04.1.04.14Z"/>
-      <path class="cls-1" d="M233.47,197.04l-.16-.02h-.56l-.45.02h-.04l-.27-.06-.49.06h-.21l-.45.06h-.04l-.23-.06h-.45l-.21-.02-.21.06h-.06l-.19-.06-.25.06-.04.02-.43-.04-.17-.02h-.49l-.16-.04h-.49l-.14.06s-.06.02-.08.02l-.47-.04h-.16s-.1-.02-.14-.06l-.19-.19s-.04-.08-.04-.12v-.66l-.06-.23v-.43l.04-.27-.02-.43.04-.27.04-.49-.02-.23v-.39l-.02-.23v-.47l-.02-.25-.02-.47v-.02l.02-.19v-.49l-.04-.16-.02-.04.04-.43.06-.23v-.45l-.06-.23v-.04l.02-.49v-.19l.02-.23-.04-.16s-.02-.04-.02-.08l.04-.17-.02-.49v-.23l.04-.49.04-.17v-.47l-.02-.23v-.02l.04-.49-.08-.23s-.02-.04-.02-.06l.02-.37v-.02l.06-.21v-.52l-.04-.14s-.02-.04-.02-.06l.04-.47.02-.19s.02-.06.04-.08l.16-.16s.08-.04.12-.04h.16l.51-.06h.02l.16.02s.06.02.08.04l.17.16s.08.08.08.14l-.02.19v.53l-.04.17.02.45v.27l.02.45.02.21v.49l.02.21-.04.52-.04.21.04.49v.21l.04.49v.02l-.04.19v.45l-.02.19-.02.5-.04.23v.41l.06.25v.68l-.04.51.06.23v.04l-.04.49.06.12v1.44l-.06.45.04.23v.02l.02.45.04.31.17.23.25-.02h.04l.35.06.25-.06h.04l.43.04.23.04.51-.02.16-.04h.02l.45.02.23-.02h.04l.19.06.17-.02h.23l.47-.02h.76l.54.06.19-.02s.08,0,.1.02l.17.1s.08.06.08.1l.04.14v.06l-.08.35v.16c0,.06,0,.1-.04.12l-.17.16s-.1.04-.14.04Z"/>
-      <path class="cls-1" d="M249.93,196.67l.06-.19.17-.41.04-.19s.02-.04.02-.06l.23-.37.1-.23.19-.41.12-.19.17-.41s.02-.02.02-.02l.12-.19.14-.49.1-.21.21-.43.08-.19.14-.39s.02,0,.02-.02l.1-.19.16-.43.1-.19.21-.35.08-.27s.02,0,.02-.02l.19-.39s.02-.02.02-.02l.16-.21.17-.45.04-.16.14-.43s.02-.06.02-.06l.14-.17.19-.47.1-.19.06-.19v-.04l.12-.19.06-.14.21-.45.1-.23.16-.43s.02-.02.02-.04l.14-.21.19-.43.08-.17.17-.45.1-.17.23-.43.06-.21v-.04l.21-.39.02-.17v-.06l.19-.37s.02,0,.02-.02l.16-.17s.06-.06.08-.06h.04c.08-.02.17,0,.21.1l.04.08.08.17.17.33v.04l.06.21.19.37.1.21.16.39.14.16.02.04.17.43.08.25.19.37v.02l.08.21.19.45.08.17.21.45.08.19.25.45.1.16s.02.02.02.02l.12.45.1.14s.04.02.04.04l.12.47.14.17s.02.02.02.04l.16.37.12.27.14.41.14.17s.02.02.02.04l.12.47.16.19s.02.04.02.04l.14.39.14.21s.02,0,.02.02l.17.43.12.23.08.23.1.21.25.54.06.19.21.45v.02l.06.19.19.45.16.12s.04.04.04.06l.19.35v.04l.08.21.16.45.04.17c.02.06-.02.1-.04.14l-.1.14s-.04.06-.1.08l-.17.04h-.06l-.43-.06-.17.02s-.08-.02-.1-.04l-.23-.16s-.06-.06-.06-.1l-.04-.19-.27-.41s-.02-.04-.02-.04l-.08-.23-.17-.45-.12-.17-.21-.41-.1-.25-.23-.45-.08-.21-.33-.25-.19.04h-.04l-.41.02-.21-.02h-.45l-.23-.06-.41-.04-.23.06-.04.02-.43-.02-.21-.04-.47-.02-.17-.02h-.47l-.23.02h-.02l-.16-.02-.27.02h-.19l-.41.02h-.04l-.16-.02-.47.08h-.02l-.23-.02-.35.29-.1.23-.19.41-.08.19-.19.43-.02.02-.12.16-.19.47-.08.23-.19.47s-.02,0-.02.02l-.12.17s-.02.04-.04.04l-.21.16s-.06.04-.08.04l-.25.02-.51.02-.14-.02s-.1-.04-.12-.08l-.1-.14c-.02-.06-.02-.08,0-.14ZM254.07,192.4l.27.02.17-.02h.27l.25.06.19-.02.43-.02s.04-.02.06,0l.16.06.49-.02.16-.02h.04l.23.04.39-.04.41-.02.23-.02.47.02.27-.04.19-.23-.12-.16-.02-.04-.19-.45-.1-.21-.12-.43-.1-.21-.17-.39-.1-.21-.02-.02-.16-.52-.23-.41s-.02-.04-.02-.06l-.04-.25-.21-.41-.06-.19-.23-.43s-.02-.04-.02-.04l-.02-.14-.21-.43-.14-.17s-.02-.04-.02-.04l-.16-.43-.14-.21-.19-.02-.1.23-.21.47-.08.17-.19.41-.1.27-.17.37-.02.19s-.02.02-.02.04l-.17.35-.14.23-.12.39-.02.02-.1.19-.16.45-.14.23-.06.19-.08.16v.02l-.16.23-.17.51-.12.43-.02.02-.1.17-.06.23.14.14h.45ZM255.54,181.44l.04-.19.02-.04.19-.39v-.02l.14-.16.19-.39.16-.23.21-.39.16-.23.25-.41.06-.14.02-.02.31-.43.06-.1s.04-.04.06-.06l.35-.19s.04-.02.04-.02l.17-.04h.06l.16.02.41-.02.31.04.1-.02c.08-.02.14.04.17.1.04.08.02.14-.02.19l-.08.12-.31.45-.16.19-.21.31-.14.17-.35.37-.27.39-.17.19-.21.35s-.02,0-.04.02l-.14.14-.23.39-.06.12s-.04.04-.06.06l-.31.17s-.04.02-.04.02l-.17.02h-.02l-.43-.04s-.1-.04-.12-.08l-.08-.1s-.02-.1-.02-.14Z"/>
-      <path class="cls-1" d="M282.24,197.2l-.19-.06h-.74l-.37-.08-.62-.21-.27-.14-.39-.12-.19-.02s-.12-.04-.14-.08l-.14-.21s-.04-.04-.04-.08v-.17l.06-.49v-.16c0-.08.04-.14.08-.16l.14-.08c.06-.04.1-.04.14-.02l.14.06.41.17.17.06.43.16.21.06.41.14.72.12.19.02.47-.02.17-.02h.27l.19-.04.64-.02h.29l.43-.14.23-.14.43-.25.27-.16.27-.27.14-.19.12-.47v-.47l.06-.23-.06-.25v-.02l-.02-.39-.04-.21-.21-.35-.12-.21-.33-.29-.23-.08s-.06-.02-.06-.02l-.37-.27-.19-.12-.43-.27-.23-.1-.47-.16-.16-.04h-.04l-.21-.12-.21-.06h-.04l-.16-.1-.47-.16-.16-.08-.39-.16-.04-.02-.19-.17-.37-.21-.21-.1-.37-.23s-.04-.04-.04-.04l-.16-.21-.31-.35s-.02,0-.02-.02l-.06-.12-.19-.21-.14-.17-.08-.17s-.02,0-.02-.02l-.14-.41v-.04l-.02-.17-.06-.45-.02-.21-.04-.27-.02-.41v-.06l.12-.45.1-.21.21-.47.21-.39.16-.21.21-.25s.04-.02.06-.04l.19-.08.17-.16.02-.02.19-.12.12-.12s.02,0,.04-.02l.41-.23.14-.1.04-.02.49-.16h.02l.49-.08h.02l.89-.02.25-.04.19-.02h.02l.25.02h.45l.19.06.47.1.17.06.49.1.21.08.45.16.14.04s.06.04.08.06l.19.25s.04.06.04.12l-.02.14.04.47v.02l-.02.16s-.02.1-.08.14l-.14.08s-.06.04-.12.02l-.14-.02s-.04-.04-.06-.04l-.16-.12-.25-.06s-.02,0-.04-.02l-.17-.1-.51-.12-.19-.06-.52-.04-.52-.04-.23-.04-.16.06s-.06,0-.08,0l-.19-.02-.25.02h-.52l-.64.16-.21.12-.41.25-.14.19-.33.37-.1.17-.19.45-.04.21.02.21-.02.04-.02.17v.25l.08.43.14.16.25.41.14.16.29.25.21.12.02.02.37.29.25.12.35.21.16.08.41.17.27.12.17.1.23.1.19.06.45.16.25.06h.02l.41.19h.02l.17.12.37.27.19.08.04.02.31.27.23.19.02.02.25.31.16.16.29.35s.02,0,.02.02l.14.23.14.33v.04l.04.23.04.49v.04l-.04.17.02.25.02.19-.02.25-.06.41s-.02.06-.02.08l-.08.12-.12.39s-.02.04-.02.06l-.14.16-.19.37s-.02.06-.02.06l-.16.14-.33.35-.02.02-.41.23-.19.16s-.04,0-.04,0l-.41.17-.1.1s-.06.04-.08.04l-.41.08-.19.04-.47.16h-.04l-.17.02-.43.06h-.27l-.23-.04h-.25l-.21-.04h-.41Z"/>
-      <path class="cls-1" d="M307.79,197.2l-.19-.06h-.74l-.37-.08-.62-.21-.27-.14-.39-.12-.19-.02s-.12-.04-.14-.08l-.14-.21s-.04-.04-.04-.08v-.17l.06-.49v-.16c0-.08.04-.14.08-.16l.14-.08c.06-.04.1-.04.14-.02l.14.06.41.17.17.06.43.16.21.06.41.14.72.12.19.02.47-.02.17-.02h.27l.19-.04.64-.02h.29l.43-.14.23-.14.43-.25.27-.16.27-.27.14-.19.12-.47v-.47l.06-.23-.06-.25v-.02l-.02-.39-.04-.21-.21-.35-.12-.21-.33-.29-.23-.08s-.06-.02-.06-.02l-.37-.27-.19-.12-.43-.27-.23-.1-.47-.16-.16-.04h-.04l-.21-.12-.21-.06h-.04l-.16-.1-.47-.16-.16-.08-.39-.16-.04-.02-.19-.17-.37-.21-.21-.1-.37-.23s-.04-.04-.04-.04l-.16-.21-.31-.35s-.02,0-.02-.02l-.06-.12-.19-.21-.14-.17-.08-.17s-.02,0-.02-.02l-.14-.41v-.04l-.02-.17-.06-.45-.02-.21-.04-.27-.02-.41v-.06l.12-.45.1-.21.21-.47.21-.39.16-.21.21-.25s.04-.02.06-.04l.19-.08.17-.16.02-.02.19-.12.12-.12s.02,0,.04-.02l.41-.23.14-.1.04-.02.49-.16h.02l.49-.08h.02l.89-.02.25-.04.19-.02h.02l.25.02h.45l.19.06.47.1.17.06.49.1.21.08.45.16.14.04s.06.04.08.06l.19.25s.04.06.04.12l-.02.14.04.47v.02l-.02.16s-.02.1-.08.14l-.14.08s-.06.04-.12.02l-.14-.02s-.04-.04-.06-.04l-.16-.12-.25-.06s-.02,0-.04-.02l-.17-.1-.51-.12-.19-.06-.52-.04-.52-.04-.23-.04-.16.06s-.06,0-.08,0l-.19-.02-.25.02h-.52l-.64.16-.21.12-.41.25-.14.19-.33.37-.1.17-.19.45-.04.21.02.21-.02.04-.02.17v.25l.08.43.14.16.25.41.14.16.29.25.21.12.02.02.37.29.25.12.35.21.16.08.41.17.27.12.17.1.23.1.19.06.45.16.25.06h.02l.41.19h.02l.17.12.37.27.19.08.04.02.31.27.23.19.02.02.25.31.16.16.29.35s.02,0,.02.02l.14.23.14.33v.04l.04.23.04.49v.04l-.04.17.02.25.02.19-.02.25-.06.41s-.02.06-.02.08l-.08.12-.12.39s-.02.04-.02.06l-.14.16-.19.37s-.02.06-.02.06l-.16.14-.33.35-.02.02-.41.23-.19.16s-.04,0-.04,0l-.41.17-.1.1s-.06.04-.08.04l-.41.08-.19.04-.47.16h-.04l-.17.02-.43.06h-.27l-.23-.04h-.25l-.21-.04h-.41Z"/>
-      <path class="cls-1" d="M332.56,196.96l-.16.06s-.04.02-.06.02l-.43.02-.21-.04s-.06-.02-.08-.02l-.14-.08c-.06-.04-.08-.1-.08-.17v-.1l.02-.21-.06-.45v-.17l.02-.45v-.27l.04-.49-.02-.21-.04-.43s.02-.04.02-.06l.06-.21-.02-.45v-.23l.02-.47-.06-.16v-.06l.02-.43.04-.23-.04-.54-.02-.17v-.02l.02-.5.02-.23-.06-.43-.02-.17v-.49l.04-.25v-.7l-.06-.41v-.06l.02-.14.06-.5-.02-.23.02-.5-.04-.19v-.47l.04-.23v-.68l-.04-.43-.02-.21v-.54l.04-.17s.02-.06.04-.08l.17-.19s.08-.04.12-.04l.17-.02.47.02.02.02.16.04s.06,0,.08.02l.17.16s.06.1.06.14v.1l.02.52.02.27v.47l.02.21-.02.47-.04.25-.02.43v.64l.04.19.04.52-.02.19.04.51v.23l-.04.49v.25l-.06.45v.21l-.02.21.04.23.02.21v.04l-.06.25.04.23.02.17v.02l-.04.43.02.21v.52l-.04.25.06.37v.06l-.04.16.06.47v.06l-.04.21.04.45v.25l.04.45v.02l-.02.21v.43l-.02.21-.02.47v.02l-.06.23s-.02.06-.04.08l-.17.16s-.02,0-.04.02Z"/>
-      <path class="cls-1" d="M362.66,184.18l-.02.14.04.47v.12c0,.06-.04.12-.1.16l-.1.06s-.08.02-.12,0l-.16-.04-.02-.02-.49-.21-.25-.12-.45-.16h-.27l-.43-.1s-.04-.02-.06-.02l-.14-.1-.52-.1-.25.02-.51-.06-.25-.02h-.27l-.25.04-.51.04-.25-.02-.45.16-.21.06-.31.17s-.04,0-.04,0l-.21.06-.39.16-.17.12-.37.21-.21.1-.37.27-.16.16-.33.33-.12.19-.21.33s-.04.04-.06.04l-.12.08-.27.39-.08.23-.14.41-.08.19-.17.54-.1.43-.06.23-.04.47.02.21v.02l-.02.23.04.19v.29l.06.47v.17l.14.41v.19l.14.39.08.21.14.39.16.17s.02.02.02.04l.21.43v.04l.06.17.25.31.19.12s.04.02.04.02l.27.31.17.12.35.31.68.41.39.19.23.08.45.21.17.04.43.1.27-.02h.43l.27-.02h.19l.21.04.25-.02h.47l.23-.02.21-.04.25-.1s.04,0,.06,0l.17.02.47-.16.23-.04.51-.1.19-.1.47-.19.17-.08s.1-.02.16.02l.14.08s.08.06.08.1l.02.14.02.04-.04.41-.04.17v.04l-.12.29s-.04.06-.08.08l-.14.06-.49.19-.45.19h-.02l-.16.02-.45.12-.29.06-.43.1-.16.06s-.04.02-.06.02h-.39l-.27.06h-.02l-.21-.02-.29-.02-.17.06h-.04l-.25.02h-.02l-.19-.04h-.47s-.04,0-.06-.02l-.19-.08-.23-.02-.27-.08-.19-.06-.49-.12-.52-.16-.04-.02-.23-.12-.41-.16-.04-.02-.16-.14-.47-.23-.43-.29-.17-.08s-.06-.04-.06-.04l-.29-.29-.19-.17s-.02-.02-.02-.04l-.23-.35-.17-.17-.27-.41-.29-.49-.17-.21s-.02,0-.02-.02l-.19-.39s-.02-.02-.02-.04l-.02-.17-.19-.39s-.02-.04-.02-.04l-.04-.25-.19-.43v-.04l-.1-.5v-.04l.02-.23-.04-.49.02-.19-.02-.27-.04-.16v-.06l.06-.23-.02-.41v-.06l.08-.19.12-.43.06-.23.08-.39s.02-.04.02-.06l.1-.14.16-.43.02-.19v-.04l.21-.41s.02-.02.02-.02l.14-.17.21-.39.12-.14.23-.41s.02,0,.04-.02l.12-.12.29-.35.04-.04.17-.12.33-.31.02-.02.16-.12.39-.21.1-.16s.04-.04.06-.06l.35-.16.17-.14s.02,0,.02,0l.47-.21s.04-.02.04-.02l.19-.04.35-.12.17-.12.04-.02.43-.12.19-.04.45-.1h.06l.23.02.47-.1h.04l.17.02.23-.02h.23l.17-.02h.04l.49.08.23-.02.04.02.41.06h.04l.66.23.27.04h.02l.47.14.23.12h.02l.39.25.21.14.02.02.21.19s.04.1.04.14Z"/>
-      <path class="cls-1" d="M379.68,189.12l.06-.21.08-.41s.02-.02.02-.04l.06-.17.12-.41v-.02l.1-.17.14-.47.08-.21.19-.47.25-.43s.04-.04.04-.04l.16-.16.27-.37.1-.21s.04-.04.04-.04l.27-.29.14-.12.35-.33.12-.12.37-.27.02-.02.25-.12.35-.25.14-.12s.04-.02.06-.02l.39-.12.19-.12.37-.16.17-.08.45-.16.23-.08.56-.1.49-.06h.27l.21.04.19-.02.25-.02h.04l.39.08.25.08.39.06.23.06.41.1.23.06.39.12s.02,0,.04.02l.21.12.35.21.23.1.02.02.29.19.19.1s.06.04.06.04l.29.31.17.14.37.29.02.02.14.16.21.31.16.16.29.29.17.17s.02.02.02.04l.19.41.1.21.14.39.12.19v.02l.17.41.08.19.16.45v.08l-.02.12.12.45v.06l-.02.16.06.47v.04l-.02.17.02.23v.06l-.06.19.02.25-.02.41v.25l-.06.41-.02.21v.04l-.12.37v.02l-.12.23-.1.33s-.02.06-.02.06l-.14.16-.17.41-.14.19-.17.41v.02l-.14.19-.25.35s-.02.02-.04.04l-.14.1-.21.33s-.02.04-.02.04l-.19.19-.35.27-.02.02-.12.06-.37.29-.21.16-.41.27s-.04.02-.04.02l-.45.19-.25.12-.37.17h-.02l-.21.04-.33.12h-.02l-.27.04-.39.08-.29.04-.41.1h-.06l-.23-.02-.21.02h-.45l-.02-.02-.43-.06-.19-.06-.35-.04-.23-.02-.43-.12s-.02,0-.04-.02l-.23-.12-.52-.19-.02-.02-.39-.21-.19-.17-.39-.17-.25-.14-.37-.27-.17-.1-.04-.04-.25-.31s-.02,0-.02-.02l-.1-.16-.27-.29-.17-.17s-.04,0-.04-.02l-.23-.37-.16-.19s-.02,0-.02-.02l-.19-.29v-.02l-.08-.19-.17-.39-.02-.04-.02-.12-.23-.47-.08-.25-.08-.41-.04-.23-.04-.41-.02-.27-.02-.41-.02-.27-.04-.17-.02-.04.02-.21-.02-.25-.02-.35v-.06ZM381.3,191.23l.1.41.08.25.14.41v.04l.02.25.23.39.16.17s.02.02.02.04l.23.35.1.17.29.37.12.17.39.37.14.1.37.23.25.14.37.19.23.1.02.02.37.23.27.04.47.1.25.02.45.06.19-.04h.06l.19.02.23-.02h.02l.25.02.47-.06.21-.02.39-.12h.06l.23-.02.45-.17.19-.12.41-.19.19-.08.37-.25.14-.19s.02,0,.04-.02l.37-.27.14-.21.16-.21.27-.39.27-.39.08-.16.1-.43.02-.02.1-.19.17-.47.06-.17.04-.43v-.04l.08-.23.06-.5.02-.17v-.7l-.04-.47-.1-.21v-.02l-.1-.41v-.04l.02-.21-.19-.43v-.04l-.02-.17-.25-.43-.12-.25-.23-.41-.14-.19-.29-.33-.17-.19-.33-.31-.16-.14-.37-.23-.02-.02-.14-.14-.43-.16s-.02,0-.04-.02l-.17-.16-.47-.14h-.02l-.17-.1-.49-.06-.04-.02-.14-.06h-.45l-.21-.02-.27-.02-.23-.04-.25.04-.47.04-.21.06-.45.08-.29.16-.39.16h-.04l-.19.06-.41.19-.21.1-.37.31-.1.16s-.02.04-.04.04l-.35.27-.16.17-.35.31-.06.23s-.02.02-.02.04l-.21.37-.37.58-.04.21s-.02.02-.02.04l-.16.41-.06.23-.06.49-.04.27-.08.47.04.19.02.19-.02.21v.04l-.04.21.04.45.04.27Z"/>
-    </g>
-  
-      </svg>
-      <a class="hero-cta" id="hero-cta" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
-      <div class="tagline" id="tagline">leve ∙ vida</div>
+<section class="secao manifesto">
+  <div class="miolo">
+    <img class="marca-ornamento rv" src="assets/marca-reformer.svg" alt="">
+    <p class="frase rv rv-2">Leve vida. Uma vida leve. Há dez anos a gente cuida do corpo inteiro para que você <span class="metal">leve a vida com mais leveza</span>.</p>
+    <span class="assinatura rv rv-3">pilates · clássico</span>
+  </div>
+</section>
+
+<section class="secao secao--escura2" aria-labelledby="caminhos-titulo">
+  <div class="miolo">
+    <div class="cabeca-secao rv">
+      <span class="olho">Conheça a Legacy</span>
+      <h2 class="titulo-l" id="caminhos-titulo">Tudo o que você precisa saber antes do primeiro passo.</h2>
+    </div>
+    <div class="grade grade--4">
+      <a class="cartao-foto rv" href="legado.html">
+        <img src="assets/fotos/leve-vida-instrutora.webp" alt="Instrutora acompanhando uma aluna no aparelho" loading="lazy">
+        <div class="cartao-foto__texto"><small>Nosso legado</small><h3>10 anos de Pilates com olhar clínico</h3><span class="link-seta">Conhecer</span></div>
+      </a>
+      <a class="cartao-foto rv rv-2" href="planos.html">
+        <img src="assets/fotos/estudio-cores.webp" alt="Sala de aparelhos do estúdio" loading="lazy">
+        <div class="cartao-foto__texto"><small>Planos</small><h3>Particular, plano de saúde, Wellhub e TotalPass</h3><span class="link-seta">Ver opções</span></div>
+      </a>
+      <a class="cartao-foto rv rv-3" href="corpo-clinico.html">
+        <img src="assets/carol-carvalho-960.jpg" alt="Carol Carvalho, fisioterapeuta da Legacy" loading="lazy">
+        <div class="cartao-foto__texto"><small>Corpo clínico</small><h3>Fisioterapeutas, da ponta do pé à cabeça</h3><span class="link-seta">Conhecer a equipe</span></div>
+      </a>
+      <a class="cartao-foto rv rv-4" href="avaliacao.html">
+        <img src="assets/fotos/estudio-cadillac.webp" alt="Aparelhos Cadillac do estúdio" loading="lazy">
+        <div class="cartao-foto__texto"><small>Avaliação</small><h3>O encontro que define o seu plano</h3><span class="link-seta">Como funciona</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--clara" aria-labelledby="praquem-titulo">
+  <div class="miolo par">
+    <div class="rv">
+      <span class="olho">Pra quem é o Pilates</span>
+      <p class="idades metal" aria-hidden="true">0 → 120<small>anos</small></p>
+      <h2 class="titulo-l" id="praquem-titulo" style="margin-top:18px">Pra qualquer pessoa, em qualquer fase da vida.</h2>
+    </div>
+    <div class="texto rv rv-2">
+      <p>Em uma só aula, o Pilates trabalha todos os músculos do corpo e conecta mente, corpo e espírito: abdômen forte, estrutura sustentada, consciência corporal, coordenação e energia realinhada.</p>
+      <p>Com fisioterapeutas conduzindo, o método se adapta a quem sente dor, a quem chega com indicação médica, a quem quer prevenir e a quem já treina e quer ir além.</p>
+      <div class="botoes"><a class="link-seta" href="corpo-clinico.html#pra-quem">Entender os benefícios</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--clara secao--clara2" aria-labelledby="unidades-titulo">
+  <div class="miolo">
+    <div class="cabeca-secao rv">
+      <span class="olho">Duas unidades</span>
+      <h2 class="titulo-l" id="unidades-titulo">Escolha onde começar.</h2>
+    </div>
+    <div class="grade grade--2">
+      <a class="cartao-foto rv" href="legado.html#aguas-claras" style="aspect-ratio:4/3">
+        <img src="assets/fotos/estudio-vista.webp" alt="Unidade Águas Claras, sala de aparelhos com vista para a cidade" loading="lazy">
+        <div class="cartao-foto__texto"><small>A primeira unidade</small><h3>Águas Claras</h3><p>Unidade completa no coração de Águas Claras. Atlantis Trade Center, Rua 9 Norte, Sala 1009.</p><span class="link-seta">Ver a unidade</span></div>
+      </a>
+      <a class="cartao-foto rv rv-2" href="legado.html#park-way" style="aspect-ratio:4/3">
+        <img src="assets/fotos/estudio-madeira.webp" alt="Unidade Park Way, sala de aparelhos com teto de madeira" loading="lazy">
+        <div class="cartao-foto__texto"><small>Dentro do CrossFit Selva</small><h3>Park Way</h3><p>Pilates dentro de um ecossistema de saúde e qualidade de vida. SMPW Quadra 5.</p><span class="link-seta">Ver a unidade</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="foto-larga" aria-labelledby="origem-titulo">
+  <img src="assets/studio-reformer.jpg" srcset="assets/studio-reformer-mobile.jpg 780w, assets/studio-reformer.jpg 1376w" sizes="100vw" alt="Aluna em exercício no Reformer, em silhueta" loading="lazy">
+  <div class="miolo">
+    <span class="olho rv">Aparelhos originais</span>
+    <h2 class="titulo-l rv rv-2" id="origem-titulo" style="max-width:18ch">Venha conhecer o movimento em sua origem.</h2>
+    <p class="lead rv rv-3" style="margin-top:20px">Reformer, Cadillac, Chair e Barrel nas medidas originais de Joseph Pilates. É o Pilates real, no modelo em que o método foi criado.</p>
+    <div class="botoes rv rv-4"><a class="botao" href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg> Agendar minha avaliação</a></div>
+  </div>
+</section>
+<section class="secao chamada" id="agendar" aria-labelledby="agendar-titulo">
+  <img class="chamada__fundo" src="assets/studio-reformer.jpg" alt="" loading="lazy">
+  <div class="miolo">
+    <div class="rv">
+      <span class="olho">O primeiro passo</span>
+      <h2 class="titulo-l" id="agendar-titulo">Leve a vida mais leve.<br><span class="metal">Comece pela avaliação.</span></h2>
+      <p class="lead" style="margin-top:22px">O primeiro passo para mudar de vida é conhecer a Legacy e carregar esse legado com a gente. Chame no WhatsApp ou deixe seu pré-cadastro: a equipe entra em contato para marcar sua avaliação.</p>
+      <div class="botoes"><a class="botao" href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg> Agendar pelo WhatsApp</a></div>
+      <ul class="contatos-rapidos">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg><a href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener">(61) 99173-6126</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b style="font-weight:400;color:var(--ivory)">Águas Claras</b> · Atlantis Trade Center, Rua 9 Norte, Sala 1009</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b style="font-weight:400;color:var(--ivory)">Park Way</b> · CrossFit Selva, SMPW Quadra 5</span></li>
+      </ul>
+    </div>
+    <div class="form rv rv-2">
+      <div class="form__conteudo">
+        <h3>Pré-cadastro</h3>
+        <p>Leva menos de um minuto. A gente te chama para marcar a avaliação.</p>
+        <form novalidate data-destino="">
+          <div class="campos">
+            <div class="campo campo--inteiro">
+              <label for="f-nome">Nome</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required>
+              <span class="erro" data-erro="nome" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label for="f-whats">WhatsApp</label>
+              <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000" required>
+              <span class="erro" data-erro="whatsapp" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label for="f-unidade">Unidade</label>
+              <select id="f-unidade" name="unidade" required>
+                <option value="">Escolha</option>
+                <option>Águas Claras</option>
+                <option>Park Way (CrossFit Selva)</option>
+                <option>Tanto faz</option>
+              </select>
+              <span class="erro" data-erro="unidade" aria-live="polite"></span>
+            </div>
+            <fieldset class="campo campo--inteiro">
+              <legend>Como prefere fazer</legend>
+              <div class="opcoes">
+                <label><input type="radio" name="pagamento" value="Particular"><span>Particular</span></label>
+                <label><input type="radio" name="pagamento" value="Plano de saúde"><span>Plano de saúde</span></label>
+                <label><input type="radio" name="pagamento" value="Wellhub"><span>Wellhub</span></label>
+                <label><input type="radio" name="pagamento" value="TotalPass"><span>TotalPass</span></label>
+              </div>
+              <small style="font-size:.76rem;color:var(--muted-ink);margin-top:6px">Wellhub e TotalPass: só na unidade Park Way, nas aulas de Mat Pilates.</small>
+            </fieldset>
+            <div class="campo campo--inteiro" data-plano hidden>
+              <label for="f-plano">Qual plano?</label>
+              <select id="f-plano" name="plano">
+                <option value="">Escolha o seu plano</option>
+              <option>FASCAL</option>
+              <option>PF Saúde (Polícia Federal)</option>
+              <option>Plan Assiste (MPU)</option>
+              <option>PLAS/JMU (STM)</option>
+              <option>Pró-Saúde (Câmara dos Deputados)</option>
+              <option>Pró-Saúde (TJDFT)</option>
+              <option>Pró-Social (TRF)</option>
+              <option>Saúde Caixa</option>
+              <option>SIS Senado</option>
+              <option>STF-Med (STF)</option>
+              <option>TRE Saúde</option>
+              <option>TRT Saúde</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="f-periodo">Melhor período</label>
+              <select id="f-periodo" name="periodo">
+                <option value="">Qualquer um</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+              </select>
+            </div>
+            <div class="campo campo--inteiro">
+              <label for="f-objetivo">O que te traz à Legacy? <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+              <textarea id="f-objetivo" name="objetivo" rows="3" placeholder="Uma dor, uma indicação médica, um objetivo..."></textarea>
+            </div>
+            <div class="campo campo--inteiro">
+              <label class="consentimento"><input type="checkbox" name="consentimento" required> Autorizo a Legacy a entrar em contato comigo pelo WhatsApp para agendar a avaliação. Meus dados não serão compartilhados.</label>
+              <span class="erro" data-erro="consentimento" aria-live="polite"></span>
+            </div>
+            <div class="campo campo--inteiro">
+              <button class="botao" type="submit">Quero minha avaliação</button>
+            </div>
+          </div>
+        </form>
       </div>
-      <div class="cue" id="cue"></div>
-    </div>
-  </section>
-
-  <section id="manifesto">
-    <h2 class="sr-only">Manifesto Legacy</h2>
-    <div class="stick">
-      <div class="plane manifesto-ornament" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true">
-        <svg viewBox="0 0 1200 800" role="presentation">
-          <g fill="none" stroke="currentColor" stroke-width="1">
-            <path d="M92 648h1018M138 610h927M194 574h815"/>
-            <path d="M168 648v54m864-54v54M128 702h949"/>
-            <path d="M250 574v36m690-36v36M282 610v38m624-38v38"/>
-            <path d="M224 574l-58-88m810 88 58-88"/>
-            <path d="M165 486h116m696 0h116M281 486v-22m696 22v-22"/>
-            <path d="M468 574v-64m260 64v-64M468 510h260"/>
-            <path d="M520 510l-36-72m232 72 36-72M484 438h268"/>
-            <path d="M562 610v38m72-38v38m-72-38h72"/>
-            <path d="M340 648l-28 54m546-54 28 54"/>
-          </g>
-        </svg>
+      <div class="form__ok" role="status">
+        <img class="marca-ornamento" src="assets/marca-reformer.svg" alt="">
+        <h3>Recebemos, <span data-nome></span>.</h3>
+        <p>Nossa equipe vai te chamar no WhatsApp para marcar a avaliação. Se preferir adiantar, é só enviar seus dados agora mesmo.</p>
+        <a class="botao" data-seguir-whats href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c.5 1 1.3 1.8 2.4 2.3l.7-.7c.2-.2.5-.3.8-.1l1.7.8c.3.1.4.3.4.6-.1.8-.5 1.4-1.1 1.7-.5.3-1.2.4-2 .2-1.1-.3-2.4-1-3.6-2.2-1.2-1.2-1.9-2.5-2.2-3.6-.2-.8-.1-1.5.2-2Z" fill="currentColor" stroke="none"/></svg> Enviar pelo WhatsApp</a>
       </div>
-      <div class="plane rail" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
-      <div class="mline" id="mline"></div>
-      <p class="sr-only">Na Legacy, preservamos o Pilates como foi concebido: sem pressa, sem atalhos, sem ruído. Com fisioterapeutas especializados, transformamos vidas através do movimento.</p>
-      <p class="statement manifesto-text" id="statement" aria-hidden="true">Na Legacy, <strong class="statement-emphasis">preservamos o Pilates como foi concebido</strong>: sem pressa, sem atalhos, sem ruído. Com fisioterapeutas especializados, transformamos vidas através do movimento.</p>
     </div>
-  </section>
-
-  <section id="principles">
-    <article class="principle breath">
-      <div class="plane motion-plane" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true"></div>
-      <div class="plane edge-plane" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
-      <div class="rule"></div>
-      <div class="plane" data-rhythm="MEDIO" data-speed="0.6" data-lag="5" aria-hidden="true"></div>
-      <h3>Respiração</h3>
-      <p>O ar acompanha cada gesto: chega com suavidade e conduz o movimento até o seu repouso.</p>
-    </article>
-    <article class="principle alt consciousness">
-      <div class="plane medium-plane" data-rhythm="MEDIO" data-speed="0.6" data-lag="5" aria-hidden="true"></div>
-      <div class="plane edge-plane" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
-      <div class="rule"></div>
-      <div class="plane" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true"></div>
-      <h3>Consciência</h3>
-      <p>Presença em cada detalhe. Quando escutamos o corpo, o movimento encontra seu próprio caminho.</p>
-    </article>
-    <article class="principle concentration">
-      <div class="plane motion-plane" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true"></div>
-      <div class="plane medium-plane" data-rhythm="MEDIO" data-speed="0.6" data-lag="5" aria-hidden="true"></div>
-      <div class="rule"></div>
-      <div class="plane edge-plane" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
-      <h3>Concentração</h3>
-      <p>Um gesto de cada vez, inteiro e atento. A calma abre espaço para descobrir novas possibilidades.</p>
-    </article>
-  </section>
-
-  <section id="pause">
-    <h2 class="sr-only">Uma pausa para sentir</h2>
-    <div class="plane pause-plane" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true"></div>
-    <div class="plane pause-plane pause-plane--slow" data-rhythm="MEDIO" data-speed="0.6" data-lag="5" aria-hidden="true"></div>
-    <div class="stick">
-      <p id="pauseText">A leveza nasce quando o corpo encontra seu ritmo.</p>
-      <small id="pauseSmall">leve ∙ vida</small>
-    </div>
-  </section>
-
-  <section id="studio">
-    <div class="studio-visual" aria-hidden="true">
-      <img
-        src="studio-reformer.jpg"
-        srcset="studio-reformer-mobile.jpg 780w, studio-reformer.jpg 1376w"
-        sizes="100vw"
-        width="1376"
-        height="768"
-        loading="lazy"
-        decoding="async"
-        alt="">
-    </div>
-    <h2 class="rv">Um espaço onde cada detalhe serve <strong>ao movimento</strong>.</h2>
-    <div class="rows">
-      <div class="row rv"><h3>Acompanhamento individual</h3><p>Atenção integral do instrutor, com uma progressão desenhada para o seu corpo e o seu tempo.</p></div>
-      <div class="row rv"><h3>Duplas e pequenos grupos</h3><p>No máximo três pessoas por sala, para que nenhum detalhe se perca pelo caminho.</p></div>
-      <div class="row rv"><h3>Aparelhos originais</h3><p>Reformer, Cadillac, Chair e Barrel, em madeira e molas fiéis ao projeto de Joseph Pilates.</p></div>
-      <div class="row rv"><h3>Primeira consulta</h3><p>Uma primeira conversa, sem pressa, para ouvir antes de propor qualquer movimento.</p></div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="plane about-ornament" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true">
-      <svg viewBox="0 0 1200 800" role="presentation">
-        <g fill="none" stroke="currentColor" stroke-width="1">
-          <path d="M92 648h1018M138 610h927M194 574h815"/>
-          <path d="M168 648v54m864-54v54M128 702h949"/>
-          <path d="M250 574v36m690-36v36M282 610v38m624-38v38"/>
-          <path d="M224 574l-58-88m810 88 58-88"/>
-          <path d="M165 486h116m696 0h116M281 486v-22m696 22v-22"/>
-          <path d="M468 574v-64m260 64v-64M468 510h260"/>
-          <path d="M520 510l-36-72m232 72 36-72M484 438h268"/>
-          <path d="M562 610v38m72-38v38m-72-38h72"/>
-          <path d="M340 648l-28 54m546-54 28 54"/>
-        </g>
-      </svg>
-    </div>
-    <div class="about-layout">
-      <div class="about-copy">
-        <h2>Sobre</h2>
-        <p>A Legacy Pilates atende em <strong>Águas Claras</strong>, com um <strong>acompanhamento personalizado</strong> para cada paciente.</p>
-        <p>Nossa prática segue os <strong>ensinamentos de Joseph Pilates</strong> e é conduzida por <strong>fisioterapeutas credenciados</strong>. O plano de exercícios é adaptado às necessidades e aos objetivos de cada paciente.</p>
-        <p>Mais do que aulas padronizadas, propomos um trabalho de <strong>reconexão com o corpo</strong>, voltado ao desenvolvimento de maior <strong>independência, confiança e tranquilidade</strong>.</p>
-      </div>
-      <figure class="about-portrait">
-        <img class="about-photo"
-          src="carol-carvalho-640.jpg"
-          srcset="carol-carvalho-640.jpg 640w, carol-carvalho-960.jpg 960w"
-          sizes="(max-width:760px) min(280px, 86vw), 300px"
-          width="640" height="857"
-          loading="lazy" decoding="async"
-          alt="Retrato de Carol Carvalho, instrutora-chefe da Legacy Pilates, sorrindo">
-        <figcaption><strong>Carol Carvalho</strong><span>Instrutora-chefe da Legacy Pilates</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="closing">
-    <div class="plane motion-plane" data-rhythm="MEDIO" data-speed="0.6" data-lag="5" aria-hidden="true"></div>
-    <div class="plane edge-plane" data-rhythm="RAPIDO" data-speed="1.15" data-lag="9" aria-hidden="true"></div>
-    <div class="plane closing-ornament" data-rhythm="LENTO" data-speed="0.25" data-lag="2.5" aria-hidden="true">
-      <svg viewBox="0 0 1200 800" role="presentation">
-        <g fill="none" stroke="currentColor" stroke-width="1">
-          <path d="M92 648h1018M138 610h927M194 574h815"/>
-          <path d="M168 648v54m864-54v54M128 702h949"/>
-          <path d="M250 574v36m690-36v36M282 610v38m624-38v38"/>
-          <path d="M224 574l-58-88m810 88 58-88"/>
-          <path d="M165 486h116m696 0h116M281 486v-22m696 22v-22"/>
-          <path d="M468 574v-64m260 64v-64M468 510h260"/>
-          <path d="M520 510l-36-72m232 72 36-72M484 438h268"/>
-          <path d="M562 610v38m72-38v38m-72-38h72"/>
-          <path d="M340 648l-28 54m546-54 28 54"/>
-        </g>
-      </svg>
-    </div>
-    <h2 class="closing-title rv">Venha conhecer o movimento em sua origem.</h2>
-    <a class="invite rv" id="contato" href="https://wa.me/5561983024859?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20consulta%20na%20Legacy." target="_blank" rel="noopener noreferrer">agendar minha primeira consulta</a>
-    <p class="contact rv">
-      <a href="tel:+5561983024859" id="phone-link">(61) 98302-4859</a>
-    </p>
-    <p class="contact contact-place rv">
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Atlantis%20Trade%20Center%2C%20R.%209%20Norte%2C%201%20-%20%C3%81guas%20Claras%2C%20Bras%C3%ADlia%20-%20DF%2C%2071908-540" target="_blank" rel="noopener noreferrer">Atlantis Trade Center · R. 9 Norte, 1<br>Águas Claras, Brasília – DF</a><br>
-      <a href="https://www.instagram.com/legacy_pilatesclassico/" target="_blank" rel="noopener noreferrer">@legacy_pilatesclassico</a>
-    </p>
-    <!-- PREENCHER --><!-- Horário real; este bloco fica oculto até a confirmação.
-    <p>Horário de funcionamento</p>
-    -->
-    <div class="foot rv">
-      <b>LEGACY</b><span>pilates · clássico</span><span>Brasília</span>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
+<footer class="rodape">
+  <div class="rodape__grade">
+    <div>
+      <img class="rodape__logo" src="assets/logo-marfim.svg" alt="Legacy Pilates Clássico">
+      <p>Pilates clássico conduzido por fisioterapeutas.<br>Há 10 anos levando a vida mais leve.</p>
+      <p class="assinatura" style="margin-top:18px">leve · vida</p>
+    </div>
+    <div>
+      <h4>Unidades</h4>
+      <p><b style="font-weight:400;color:var(--ivory)">Águas Claras</b><br>Atlantis Trade Center<br>Rua 9 Norte, Sala 1009</p>
+      <p style="margin-top:14px"><b style="font-weight:400;color:var(--ivory)">Park Way</b><br>CrossFit Selva<br>SMPW Quadra 5</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5561991736126?text=Ol%C3%A1%21%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20na%20Legacy." target="_blank" rel="noopener">WhatsApp (61) 99173-6126</a></li>
+        <li><a href="https://www.instagram.com/legacy_pilatesclassico/" target="_blank" rel="noopener">@legacy_pilatesclassico</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="legado.html">Nosso legado</a></li>
+        <li><a href="planos.html">Planos</a></li>
+        <li><a href="corpo-clinico.html">Corpo clínico</a></li>
+        <li><a href="avaliacao.html">Avaliação</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>Movimento que transforma. Pilates que cuida. Legado que inspira.</span>
+    <span>© 2026 Legacy Pilates Clássico</span>
+  </div>
+</footer>
 
-<script>
-(() => {
-  const $  = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const ease  = t => t * t * (3 - 2 * t);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) document.documentElement.classList.add('static');
-
-  /* Dados de contato reutilizados da versão anterior. */
-  const contact = {
-    phoneDisplay: '(61) 98302-4859',
-    phoneDigits: '5561983024859'
-  };
-  const whatsappHref = `https://wa.me/${contact.phoneDigits}?text=${encodeURIComponent('Olá! Quero agendar minha primeira consulta na Legacy.')}`;
-  $('#phone-link').textContent = contact.phoneDisplay;
-  $('#phone-link').href = `tel:+${contact.phoneDigits}`;
-  $('#whatsapp-link').href = whatsappHref;
-  $('#contato').href = whatsappHref;
-  $('#hero-cta').href = whatsappHref;
-  $('#business-schema').textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'HealthAndBeautyBusiness',
-    name: 'Legacy · Pilates Clássico',
-    slogan: 'leve ∙ vida',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Atlantis Trade Center, R. 9 Norte, 1 - Águas Claras',
-      addressLocality: 'Brasília',
-      addressRegion: 'DF',
-      postalCode: '71908-540',
-      addressCountry: 'BR'
-    },
-    sameAs: ['https://www.instagram.com/legacy_pilatesclassico/'],
-    telephone: `+${contact.phoneDigits}`
-  });
-
-  document.documentElement.classList.add('v3-ready');
-
-  /* v3: os três ritmos controlam velocidade e inércia de cada plano. */
-  const RITMOS = {
-    LENTO: { speed: .25, lag: 2.5 },
-    MEDIO: { speed: .6, lag: 5 },
-    RAPIDO: { speed: 1.15, lag: 9 }
-  };
-  const planes = $$('.plane[data-rhythm]').filter(element => element.closest('#hero,#manifesto,#principles,#pause,#about')).map(element => {
-    const rhythm = RITMOS[element.dataset.rhythm];
-    const speed = Number(element.dataset.speed);
-    const lag = Number(element.dataset.lag);
-    if (!rhythm || speed !== rhythm.speed || lag !== rhythm.lag) {
-      throw new Error(`Ritmo inválido no plano ${element.className}`);
-    }
-    return { element, speed, lag, value: 0 };
-  });
-  const reformerPaths = $$('.manifesto-ornament svg path').map((path, index) => {
-    const length = path.getTotalLength();
-    path.style.setProperty('--path-index', index);
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-    return path;
-  });
-
-  /* O manifesto revela texto e traço assim que entram na tela. */
-  const statement = $('#statement');
-  const statementWalker = document.createTreeWalker(statement, NodeFilter.SHOW_TEXT);
-  const statementTextNodes = [];
-  const letterWord = [];
-  let wordCounter = 0;
-  while (statementWalker.nextNode()) statementTextNodes.push(statementWalker.currentNode);
-  for (const textNode of statementTextNodes) {
-    const fragment = document.createDocumentFragment();
-    for (const part of textNode.textContent.match(/\s+|\S+/g) || []) {
-      if (/^\s+$/.test(part)) {
-        fragment.append(document.createTextNode(part));
-      } else {
-        for (const character of Array.from(part)) {
-          const letter = document.createElement('span');
-          letter.className = 'w';
-          letter.textContent = character;
-          fragment.append(letter);
-          letterWord.push(wordCounter);
-        }
-        wordCounter++;
-      }
-    }
-    textNode.replaceWith(fragment);
-  }
-  $$('.w', statement).forEach((word, index) => word.style.setProperty('--word-index', index));
-  const manifestoWords = $$('.w', statement);
-  const manifestoStick = statement.closest('.stick');
-  function revealManifesto() {
-    statement.classList.add('is-revealed');
-    manifestoStick.classList.add('is-revealed');
-    for (const path of reformerPaths) path.style.strokeDashoffset = '0';
-  }
-  if (reduce) {
-    revealManifesto();
-  } else {
-    const manifestoObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        revealManifesto();
-        manifestoObserver.disconnect();
-      }
-    }, { threshold: .15 });
-    manifestoObserver.observe(statement);
-  }
-  const playbackFailed = new WeakSet();
-
-  /* v3: referências do palco, dos vídeos e dos controles. */
-  const el = {
-    heroVideo: $('#hero-video'),
-    nav: $('#nav'), whatsapp: $('#whatsapp-link'), prog: $('#prog'), progFill: $('#prog i'),
-    pauseText: $('#pauseText'), pauseSmall: $('#pauseSmall')
-  };
-  const sec = {
-    hero: $('#hero'), manifesto: $('#manifesto'), principles: $('#principles'),
-    pause: $('#pause'), studio: $('#studio'), about: $('#about'), closing: $('#closing')
-  };
-  const principles = $$('.principle').map(root => ({
-    root, rule: $('.rule', root), heading: $('h3', root), text: $('p', root)
-  }));
-  const reveals = $$('.rv');
-  const textSelector = 'h1:not(.sr-only),h2:not(.sr-only),h3,h4,h5,h6,p,small,a,button,li,.foot,.hero-signature';
-  const textLayers = $$(textSelector).filter(element =>
-    !element.parentElement?.closest(textSelector) &&
-    !element.closest('.nav,.whatsapp,.skip-link,#manifesto,#principles,#about')
-  );
-  for (const element of textLayers) element.classList.add('text-parallax');
-  const textShifts = new WeakMap();
-
-  /* V7: métricas medidas uma vez (resize/load/fontes) e reaproveitadas a cada quadro,
-     para o rAF nunca alternar leitura e escrita de layout. */
-  const mobile = matchMedia('(max-width: 760px)');
-  const touch = matchMedia('(hover: none), (pointer: coarse)');
-  /* No celular a rolagem é nativa: parallax via JS gera tremor (o scroll roda fora da thread principal). */
-  const isLite = () => mobile.matches || touch.matches;
-  const saveData = !!(navigator.connection && navigator.connection.saveData);
-  if (saveData) { el.heroVideo.removeAttribute('autoplay'); el.heroVideo.preload = 'none'; }
-
-  let vh = innerHeight, docH = 0, metrics = {}, principleMetrics = [];
-  let textMetrics = [], revealMetrics = [], rootBgSpeed = .88, studioBgSpeed = .88, studioBleed = 0;
-  const lastReveal = new Array(reveals.length).fill(-1);
-  const lastWord = new Array(manifestoWords.length).fill(-1);
-  let textZeroed = false, liteSettled = false;
-  for (const plane of planes) plane.host = plane.element.closest('.principle') || plane.element.closest('section');
-
-  function measure() {
-    vh = innerHeight;
-    for (const element of textLayers) element.style.setProperty('--text-shift', '0px');
-    textZeroed = true;
-    for (const [name, section] of Object.entries(sec)) {
-      const rect = section.getBoundingClientRect();
-      metrics[name] = { top: rect.top + scrollY, height: rect.height };
-    }
-    principleMetrics = principles.map(({ root }) => {
-      const rect = root.getBoundingClientRect();
-      return { top: rect.top + scrollY, height: rect.height };
-    });
-    for (const plane of planes) {
-      const rect = plane.host.getBoundingClientRect();
-      plane.top = rect.top + scrollY;
-      plane.height = rect.height;
-      plane.hidden = plane.element.getClientRects().length === 0;
-    }
-    textMetrics = textLayers.map(element => {
-      const rect = element.getBoundingClientRect();
-      return { top: rect.top + scrollY, height: rect.height, strength: element.matches('#studio h2') ? 1.5 : 1 };
-    });
-    revealMetrics = reveals.map(node => node.getBoundingClientRect().top + scrollY);
-    rootBgSpeed = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bg-speed')) || .88;
-    const studioStyle = getComputedStyle(sec.studio);
-    studioBgSpeed = parseFloat(studioStyle.getPropertyValue('--bg-speed')) || .88;
-    studioBleed = (parseFloat(studioStyle.getPropertyValue('--bg-bleed')) || 0) * vh / 100;
-    docH = document.documentElement.scrollHeight;
-  }
-  let resizeQueued = false, lastW = innerWidth, lastH = innerHeight;
-  addEventListener('resize', () => {
-    /* No celular a barra de endereço aparece/some ao rolar e dispara resize:
-       remedir aí faz a página "pular". Só remede quando a largura muda ou a altura muda muito. */
-    if (touch.matches && innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
-    lastW = innerWidth; lastH = innerHeight;
-    if (resizeQueued) return;
-    resizeQueued = true;
-    requestAnimationFrame(() => { resizeQueued = false; measure(); scheduleFrame(); });
-  }, { passive: true });
-  addEventListener('load', () => { measure(); scheduleFrame(); }, { once: true });
-  if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); scheduleFrame(); });
-  measure();
-
-  /* Esconde o botão flutuante quando o botão de agendamento final está na tela. */
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      for (const entry of entries) el.whatsapp.classList.toggle('near-cta', entry.isIntersecting);
-    }, { rootMargin: '0px 0px -10% 0px' }).observe($('#contato'));
-  }
-
-  /* v3: entrada rápida e assentamento lento imitam o ritmo da respiração. */
-  const breathe = (current, target, lag, dt) => {
-    const direction = target > current ? 1.45 : .68;
-    return current + (target - current) * (1 - Math.exp(-lag * direction * dt));
-  };
-  function setPlayback(video, active) {
-    if (saveData) return;
-    if (!active && !video.paused) {
-      video.pause();
-      return;
-    }
-    if (active && !playbackFailed.has(video) && video.error) {
-      playbackFailed.add(video);
-      console.error('Não foi possível decodificar o vídeo local:', video.error);
-      return;
-    }
-    if (active && !playbackFailed.has(video) && video.paused) {
-      const playback = video.play();
-      if (playback) {
-        playback.catch(error => {
-          if (error.name !== 'AbortError') {
-            playbackFailed.add(video);
-            console.error('Não foi possível reproduzir o vídeo local:', error);
-          }
-        });
-      }
-    }
-  }
-  function surfaceAt(y) {
-    const center = y + vh / 2;
-    if (center < metrics.manifesto.top) return 'hero';
-    if (center < metrics.manifesto.top + metrics.manifesto.height) return 'ink';
-    if (center >= metrics.principles.top && center < metrics.studio.top) return 'light';
-    if (center >= metrics.studio.top && center < metrics.closing.top) return 'dark';
-    return 'light';
-  }
-
-  /* requestAnimationFrame coordena as camadas; o laço para sozinho quando tudo assenta. */
-  let sy = scrollY, last = performance.now(), frameId = null;
-
-  function scheduleFrame() {
-    if (frameId === null && !document.hidden) frameId = requestAnimationFrame(frame);
-  }
-
-  function frame(now) {
-    frameId = null;
-    const dt = Math.min(.05, (now - last) / 1000);
-    last = now;
-    const target = scrollY;
-    sy = reduce ? target : sy + (target - sy) * (1 - Math.exp(-dt * 6.5));
-    let settled = Math.abs(target - sy) < .05;
-    if (settled) sy = target;
-    const lite = isLite();
-
-    /* O vídeo só roda enquanto o palco da abertura permanece visível. */
-    setPlayback(el.heroVideo, !reduce && target < metrics.manifesto.top);
-
-    /* Planos com inércia própria (só em desktop; ocultos são ignorados). */
-    const maxShift = mobile.matches ? 4 : 12;
-    for (const plane of planes) {
-      if (plane.hidden) continue;
-      const top = plane.top - target;
-      const visible = top + plane.height > -vh * .2 && top < vh * 1.2;
-      if (!visible || reduce || lite) {
-        if (plane.value !== 0) { plane.value = 0; plane.element.style.transform = ''; }
-        continue;
-      }
-      const progress = clamp((target - plane.top + vh) / (plane.height + vh));
-      const targetShift = clamp((progress - .5) * 2 * maxShift * plane.speed, -maxShift, maxShift);
-      plane.value = breathe(plane.value, targetShift, plane.lag, dt);
-      if (Math.abs(plane.value - targetShift) > .01) settled = false;
-      plane.element.style.transform = `translate3d(0,${plane.value.toFixed(2)}vh,0)`;
-    }
-
-    /* Manifesto: letras acendem conforme a rolagem; só recalcula perto da seção. */
-    const man = metrics.manifesto;
-    if (target + vh * 1.5 > man.top && target - vh < man.top + man.height) {
-      const manifestoTravel = Math.max(1, man.height - vh);
-      const manifestoProgress = clamp((sy - man.top) / manifestoTravel);
-      /* No celular a frase acende palavra por palavra (sem cortar palavras ao meio). */
-      const byWord = mobile.matches;
-      const units = byWord ? wordCounter : manifestoWords.length;
-      const revealCursor = manifestoProgress * (units + 2) - 1;
-      for (let i = 0; i < manifestoWords.length; i++) {
-        const unit = byWord ? letterWord[i] : i;
-        const value = Math.round((reduce ? 1 : .22 + .78 * ease(clamp(revealCursor - unit))) * 100);
-        if (value !== lastWord[i]) { lastWord[i] = value; manifestoWords[i].style.opacity = value / 100; }
-      }
-    }
-
-    /* Navegação e WhatsApp surgem assim que o visitante começa a rolar. */
-    const visibleUi = target > vh * .18 * .1;
-    el.nav.classList.toggle('is-visible', visibleUi);
-    el.whatsapp.classList.toggle('is-visible', visibleUi);
-    const surface = surfaceAt(target);
-    if (document.body.dataset.surface !== surface) document.body.dataset.surface = surface;
-    if (document.documentElement.dataset.surface !== surface) document.documentElement.dataset.surface = surface;
-    el.prog.style.opacity = ease(clamp(target / (vh * .35))).toFixed(3);
-    el.progFill.style.transform = `scaleY(${clamp(target / Math.max(1, docH - vh)).toFixed(4)})`;
-
-    if (lite) {
-      if (!liteSettled) {
-        for (const { heading, text } of principles) { heading.style.opacity = ''; text.style.opacity = ''; }
-        for (const node of reveals) node.style.opacity = '';
-        el.pauseText.style.opacity = ''; el.pauseSmall.style.opacity = '';
-        lastReveal.fill(-1);
-        liteSettled = true;
-      }
-      if (!settled) scheduleFrame();
-      return;
-    }
-    liteSettled = false;
-    const pause = metrics.pause;
-    const pauseProgress = clamp((sy - pause.top) / Math.max(1, pause.height - vh));
-    const pauseOpacity = reduce ? 1 : .9 + .1 * clamp(Math.sin(pauseProgress * Math.PI) * 1.9);
-    el.pauseText.style.opacity = pauseOpacity.toFixed(3);
-    el.pauseSmall.style.opacity = (reduce ? 1 : .9 + .1 * clamp((pauseOpacity - .6) * 2.5)).toFixed(3);
-    for (let i = 0; i < principles.length; i++) {
-      const { rule, heading, text } = principles[i];
-      const part = principleMetrics[i];
-      const center = (part.top + part.height / 2 - sy) / vh;
-      const opacity = ease(clamp(1 - (Math.abs(center - .5) - .1) / .42));
-      heading.style.opacity = (.8 + .2 * opacity).toFixed(3);
-      text.style.opacity = (.8 + .2 * opacity * opacity).toFixed(3);
-      const top = part.top - sy;
-      rule.style.transform = `scaleX(${ease(clamp((vh * .88 - top) / (vh * .38))).toFixed(3)})`;
-    }
-
-    /* Conteúdo aparece por opacidade, sem deslocamento tipográfico. */
-    for (let i = 0; i < reveals.length; i++) {
-      const top = revealMetrics[i] - target;
-      const value = Math.round((.8 + .2 * ease(clamp((vh * .93 - top) / (vh * .26)))) * 100);
-      if (value !== lastReveal[i]) { lastReveal[i] = value; reveals[i].style.opacity = value / 100; }
-    }
-    if (!settled) scheduleFrame();
-  }
-  addEventListener('scroll', scheduleFrame, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && frameId !== null) {
-      cancelAnimationFrame(frameId);
-      frameId = null;
-    } else {
-      scheduleFrame();
-    }
-  });
-  scheduleFrame();
-})();
-</script>
+<script src="site.js?v=1797440092" defer></script>
 </body>
 </html>

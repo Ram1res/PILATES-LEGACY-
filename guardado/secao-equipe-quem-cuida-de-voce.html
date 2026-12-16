@@ -1,0 +1,33 @@
+<!--
+  SEÇÃO GUARDADA: "Quem cuida de você." (equipe de fisioterapeutas)
+  Retirada do site em 16/12/2026 a pedido do cliente: por enquanto só existe a foto da Carol,
+  e a seção mostrava três molduras vazias ("Foto, nome e CREFITO da fisioterapeuta").
+
+  QUANDO VOLTAR
+  - Quando houver foto, nome e CREFITO das outras fisioterapeutas da equipe.
+  - Para cada uma, trocar uma <div class="equipe-vaga">…</div> por um retrato igual ao da Carol:
+      <figure class="retrato rv"><img src="assets/NOME-640.jpg" alt="NOME" loading="lazy">
+        <figcaption><b>NOME</b><span>Fisioterapeuta · CREFITO 00000-F</span></figcaption></figure>
+    Fotos em preto e branco, como a da Carol (assets/carol-carvalho-640.jpg), retrato vertical.
+  - Se forem menos de três, apagar as molduras que sobrarem (a grade se ajusta).
+
+  ONDE ENTRA
+  - Página fonte/corpo-clinico.html, entre a seção clara "clinico-titulo" (por que fisioterapeutas)
+    e a seção "pra-quem" (pra quem é o Pilates). Colar o bloco abaixo ali e rodar: python3 montar.py
+  - O estilo (.retrato, .equipe-vaga, .grade--4, .secao--escura2) continua em estilo.css; não precisa mexer.
+-->
+<section class="secao secao--escura2" aria-labelledby="equipe-titulo">
+  <div class="miolo">
+    <div class="cabeca-secao rv">
+      <span class="olho">Equipe</span>
+      <h2 class="titulo-l" id="equipe-titulo">Quem cuida de você.</h2>
+      <p class="lead">Todas as profissionais da Legacy são fisioterapeutas formadas no método clássico.</p>
+    </div>
+    <div class="grade grade--4">
+      <figure class="retrato rv"><img src="assets/carol-carvalho-640.jpg" alt="Carol Carvalho" loading="lazy"><figcaption><b>Carol Carvalho</b><span>Fisioterapeuta</span></figcaption></figure>
+      <div class="rv rv-2"><div class="equipe-vaga">Foto, nome e CREFITO<br>da fisioterapeuta</div></div>
+      <div class="rv rv-3"><div class="equipe-vaga">Foto, nome e CREFITO<br>da fisioterapeuta</div></div>
+      <div class="rv rv-4"><div class="equipe-vaga">Foto, nome e CREFITO<br>da fisioterapeuta</div></div>
+    </div>
+  </div>
+</section>
