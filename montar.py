@@ -96,7 +96,7 @@ def chamada():
       <div class="form__conteudo">
         <h3>Pré-cadastro</h3>
         <p>Leva menos de um minuto. A gente te chama para marcar a avaliação.</p>
-        <form novalidate data-destino="">
+        <form novalidate data-destino="https://formsubmit.co/ajax/levevidarecepcao@gmail.com">
           <div class="campos">
             <div class="campo campo--inteiro">
               <label for="f-nome">Nome</label>

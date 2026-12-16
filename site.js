@@ -52,9 +52,9 @@
   }
 
   /* Pré-cadastro
-     O protótipo não grava em servidor. Para ligar ao CRM, preencha data-destino no <form>
-     com o endereço que recebe um POST em JSON (a agência define). Sem destino, o formulário
-     mostra a confirmação e oferece seguir pelo WhatsApp com os dados já escritos. */
+     data-destino no <form> (em montar.py) aponta para o FormSubmit, que manda cada pré-cadastro
+     para o email da recepção (levevidarecepcao@gmail.com). Sem destino, o formulário só mostra a
+     confirmação e oferece seguir pelo WhatsApp com os dados já escritos. */
   var form = document.querySelector(".form form");
   if(!form) return;
   var caixa = form.closest(".form");
@@ -122,7 +122,21 @@
 
     var destino = form.getAttribute("data-destino");
     if(destino){
-      fetch(destino, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(dados) })
+      /* Envia por email (FormSubmit) com os campos já em português, num formato fácil de ler */
+      var email = {
+        "_subject": "Novo pré-cadastro no site: " + dados.nome,
+        "_template": "table",
+        "_captcha": "false",
+        "Nome": dados.nome,
+        "WhatsApp": dados.whatsapp,
+        "Unidade": dados.unidade,
+        "Forma de atendimento": (dados.pagamento || "Não informou") + (dados.plano ? " (" + dados.plano + ")" : ""),
+        "Melhor período": dados.periodo || "Qualquer um",
+        "O que traz à Legacy": dados.objetivo || "Não informou",
+        "Autorizou contato pelo WhatsApp": dados.consentimento ? "Sim" : "Não",
+        "Chamar no WhatsApp": "https://wa.me/55" + soDigitos(dados.whatsapp)
+      };
+      fetch(destino, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body:JSON.stringify(email) })
         .catch(function(){ /* a confirmação aparece mesmo assim; o WhatsApp é o plano B */ });
     }
     caixa.classList.add("enviado");
