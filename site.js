@@ -53,7 +53,8 @@
 
   /* Pré-cadastro
      data-destino no <form> (em montar.py) aponta para o FormSubmit, que manda cada pré-cadastro
-     para o email da recepção (levevidarecepcao@gmail.com). Sem destino, o formulário só mostra a
+     para o email da recepção (levevidarecepcao@gmail.com), com cópia para os
+     emails de data-copia (legacypilatesmkt@gmail.com). Sem destino, o formulário só mostra a
      confirmação e oferece seguir pelo WhatsApp com os dados já escritos. */
   var form = document.querySelector(".form form");
   if(!form) return;
@@ -136,6 +137,9 @@
         "Autorizou contato pelo WhatsApp": dados.consentimento ? "Sim" : "Não",
         "Chamar no WhatsApp": "https://wa.me/55" + soDigitos(dados.whatsapp)
       };
+      /* data-copia no <form>: outros emails que recebem cópia (separados por vírgula) */
+      var copia = form.getAttribute("data-copia");
+      if(copia) email._cc = copia;
       fetch(destino, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body:JSON.stringify(email) })
         .catch(function(){ /* a confirmação aparece mesmo assim; o WhatsApp é o plano B */ });
     }
