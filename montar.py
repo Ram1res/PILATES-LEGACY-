@@ -70,9 +70,9 @@ def cabecalho(atual):
 
 
 CONVENIOS = [
-    "FASCAL", "PF Saúde (Polícia Federal)", "Plan Assiste (MPU)", "PLAS/JMU (STM)",
-    "Pró-Saúde (Câmara dos Deputados)", "Pró-Saúde (TJDFT)", "Pró-Social (TRF)", "Saúde Caixa",
-    "SIS Senado", "STF-Med (STF)", "TRE Saúde", "TRT Saúde",
+    "Plan Assiste (MPU)", "Pró-Saúde (Câmara dos Deputados)", "Pró-Saúde (TJDFT)",
+    "Pró-Social (TRF)", "Saúde Caixa", "SIS Senado",
+    "FASCAL", "PF Saúde (Polícia Federal)", "PLAS/JMU (STM)", "Real Grandeza",
 ]
 
 

@@ -517,3 +517,7 @@ fieldset.campo{ border:0; }
 .topo.solido{ background:rgba(5,4,3,.95); -webkit-backdrop-filter:none; backdrop-filter:none; }
 .grao{ inset:0; width:100%; height:100%; }
 @media (hover:none), (pointer:coarse), (max-width:760px){ .grao{ display:none; } }
+
+/* Equipe com duas profissionais (corpo-clinico.html) */
+.equipe{max-width:860px;gap:clamp(28px,4vw,56px)}
+.equipe .retrato figcaption span{display:block;margin-top:6px;line-height:1.55}

@@ -22,8 +22,8 @@ e acesse `http://localhost:8000`. Qualquer servidor estático serve (Live Server
 |---|---|---|
 | Início | `index.html` | Primeira tela da v1 com o botão de WhatsApp ("O primeiro passo para uma vida leve..."), números, manifesto "leve vida", atalhos para as abas, pra quem é o Pilates, as duas unidades, a foto do Reformer da v1 |
 | Nosso legado | `legado.html` | Conteúdo do site atual (manifesto e princípios), 10 anos, história do Espaço Leve Vida, diferenciais, aparelhos nas medidas originais, unidades Águas Claras e Park Way com fotos, endereço e mapa |
-| Planos | `planos.html` | Particular, plano de saúde e Wellhub/TotalPass (exclusivo Park Way, só Mat Pilates); grade com os 12 convênios |
-| Corpo clínico | `corpo-clinico.html` | Carol com foto, por que fisioterapeutas, pra quem é o Pilates (0 a 120 anos) e os cinco ganhos de uma aula |
+| Planos | `planos.html` | Particular, plano de saúde e Wellhub/TotalPass (exclusivo Park Way, só Mat Pilates); grade com os 10 convênios |
+| Corpo clínico | `corpo-clinico.html` | Carol com foto, por que fisioterapeutas, equipe (Carol e Ana Beatriz), pra quem é o Pilates (0 a 120 anos) e os cinco ganhos de uma aula |
 | Avaliação | `avaliacao.html` | O que é a avaliação (dois olhares), como funciona em 4 passos, modalidades individual, dupla e grupo |
 
 Em todas as páginas: botão "Agendar avaliação" no topo, WhatsApp flutuante e, no fim, a chamada
@@ -54,9 +54,9 @@ No miolo, `{{WA:mensagem}}` vira link de WhatsApp com a mensagem pronta.
    a linha do tempo de `legado.html` pode ganhar datas.
 5. **Carol:** cargo ("fisioterapeuta à frente da Legacy"), formação e CREFITO. A primeira versão a
    chamava de "instrutora-chefe".
-6. **Equipe:** a seção "Quem cuida de você." saiu do site em 16/12 (só há a foto da Carol). Está
-   guardada, pronta para voltar, em `guardado/secao-equipe-quem-cuida-de-voce.html`, com as
-   instruções no topo. Falta: fotos, nomes e CREFITO das outras fisioterapeutas.
+6. **Equipe:** a seção "Quem cuida de você." voltou em 18/12 com a Carol e a Ana Beatriz Cacais (Bia).
+   Faltam os CREFITOs e as demais fisioterapeutas. Para incluir mais alguém, copiar um
+   `<figure class="retrato">` em `fonte/corpo-clinico.html`. Fotos antigas em `guardado/fotos-antigas/`.
 7. **Logos dos convênios:** hoje são monogramas. Trocar pelos logos oficiais (arquivo e permissão de
    uso); basta pôr um `<img>` dentro de cada `.convenio__logo`.
 8. **Promessas de saúde:** "do zero aos 120 anos", "neurodesenvolvimento motor" e "energia
